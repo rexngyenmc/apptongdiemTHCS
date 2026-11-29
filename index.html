@@ -236,7 +236,7 @@ function displayDate(value){if(!value)return "—";const d=new Date(value);retur
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]))}
 function csvCell(value){let s=String(value??"");if(typeof value==="string"&&/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
 function newClass(total=100){return {total}}
-function defaultDB(){const classes={};LOPS.forEach(l=>classes[l]=newClass());return {schemaVersion:SCHEMA_VERSION,revision:0,updatedAt:null,meta:{closedWeeksTotal:0,monthsCreatedTotal:0,yearsCreatedTotal:0},activeWeek:{id:"week_1",number:1,startedAt:new Date().toISOString()},classes,sessions:[],weeks:[],months:[],years:[],legacy:null}}
+function defaultDB(){const classes={};LOPS.forEach(l=>classes[l]=newClass());return {schemaVersion:SCHEMA_VERSION,revision:0,updatedAt:null,meta:{closedWeeksTotal:0,monthsCreatedTotal:0,yearsCreatedTotal:0},activeWeek:{id:"week_1",number:1,startedAt:new Date().toISOString()},classes,sessions:[],weeks:[],monthQueue:[],months:[],years:[],legacy:null}}
 
 function migrateClass(raw){const c=isObject(raw)?raw:{};const score=safeNumber(c.total,100);return newClass(score)}
 function migrateLegacy(parsed,sourceKey){
@@ -255,7 +255,7 @@ function validateDB(candidate){
   if(!isObject(candidate.activeWeek)||typeof candidate.activeWeek.id!=="string"||!candidate.activeWeek.id||candidate.activeWeek.number!==candidate.meta.closedWeeksTotal+1)throw new Error("Kỳ tuần hiện tại không hợp lệ.");
   if(!isObject(candidate.classes))throw new Error("Thiếu dữ liệu các lớp.");
   for(const l of LOPS){if(!isObject(candidate.classes[l])||!Number.isFinite(Number(candidate.classes[l].total)))throw new Error("Điểm lớp "+l+" không hợp lệ.")}
-  for(const key of ["sessions","weeks","months","years"]){if(!Array.isArray(candidate[key]))throw new Error("Danh sách "+key+" không hợp lệ.")}
+  for(const key of ["sessions","weeks","months","years"]){if(!Array.isArray(candidate[key]))throw new Error("Danh sách "+key+" không hợp lệ.")}if(candidate.monthQueue!==undefined&&(!Array.isArray(candidate.monthQueue)||candidate.monthQueue.length>3))throw new Error("Hàng đợi tuần tạo tháng không hợp lệ.");
   const ids=new Set(),sessionById=new Map();
   for(const session of candidate.sessions){if(!isObject(session)||typeof session.id!=="string"||!session.id||ids.has("s:"+session.id))throw new Error("ID phiên chấm bị thiếu hoặc trùng.");ids.add("s:"+session.id);if(!LOPS.includes(session.className)||typeof session.periodId!=="string"||!session.periodId||!Number.isFinite(Number(session.delta))||!Array.isArray(session.details))throw new Error("Phiên chấm có dữ liệu không hợp lệ.");for(const detail of session.details){if(!isObject(detail)||!Number.isInteger(Number(detail.count))||Number(detail.count)<0||!Number.isFinite(Number(detail.point)))throw new Error("Chi tiết phiên chấm không hợp lệ.")}sessionById.set(session.id,session)}
   const snapshotPeriods=new Set(),linkedSessions=new Set();
@@ -379,11 +379,34 @@ function closeWeek(){
   const scores=Object.fromEntries(LOPS.map(l=>[l,DB.classes[l].total]));const periodSessions=DB.sessions.filter(s=>s.periodId===DB.activeWeek.id);const weekNo=DB.meta.closedWeeksTotal+1;
   const confirmed=window.confirm("XÁC NHẬN CHỐT TUẦN TOÀN TRƯỜNG\n\nKỳ: Tuần "+weekNo+" ("+key+")\nLưu điểm cuối của đủ "+LOPS.length+" lớp, sau đó khởi tạo điểm tuần mới về 100 cho mọi lớp.\n\nThao tác này chỉ có thể chốt một lần cho kỳ tuần đang mở.");if(!confirmed)return false;
   saveBusy=true;const candidate=cloneForUpdate();const snapshot={id:newId("week"),activePeriodId:candidate.activeWeek.id,number:weekNo,weekKey:key,label:"Tuần "+weekNo,closedAt:new Date().toISOString(),scores,sessionIds:periodSessions.map(s=>s.id),closedBy:auditIdentity()};candidate.weeks.push(snapshot);candidate.meta.closedWeeksTotal=weekNo;
-  let createdMonth=null,createdYear=null;
-  if(weekNo%4===0){const lastFour=candidate.weeks.slice(-4);if(lastFour.length!==4){saveBusy=false;toast("Không đủ bốn ảnh chụp tuần để tạo kỳ tháng.","danger");return false}const monthNo=candidate.meta.monthsCreatedTotal+1;createdMonth={id:newId("month"),number:monthNo,label:"Kỳ tháng "+String(monthNo).padStart(2,"0"),createdAt:new Date().toISOString(),weekIds:lastFour.map(w=>w.id),weeks:deepClone(lastFour),scores:Object.fromEntries(LOPS.map(l=>[l,sumWeekScores(lastFour,l)]))};candidate.months.push(createdMonth);candidate.meta.monthsCreatedTotal=monthNo;while(candidate.months.length>12)candidate.months.shift();}
+  let createdMonth=null,createdYear=null,monthCycleSkipped=false;
+  // Hàng đợi tháng độc lập với lịch sử tuần: xóa tuần trong danh sách không làm mất dữ liệu đang chờ.
+  if(!Array.isArray(candidate.monthQueue))candidate.monthQueue=[];
+  // Nâng cấp mềm: nếu đang chốt tuần thứ 4 của chu kỳ và chưa có hàng đợi,
+  // lấy lại 3 tuần liền trước từ lịch sử nếu chúng vẫn còn đầy đủ.
+  if(candidate.monthQueue.length===0&&weekNo%4===0){
+    const expected=[weekNo-3,weekNo-2,weekNo-1];
+    const previous=expected.map(number=>candidate.weeks.find(w=>w.number===number)).filter(Boolean);
+    if(previous.length===3)candidate.monthQueue=deepClone(previous);
+  }
+  candidate.monthQueue.push(deepClone(snapshot));
+  if(weekNo%4===0){
+    if(candidate.monthQueue.length===4){
+      const monthWeeks=candidate.monthQueue.slice();
+      const monthNo=candidate.meta.monthsCreatedTotal+1;
+      createdMonth={id:newId("month"),number:monthNo,label:"Kỳ tháng "+String(monthNo).padStart(2,"0"),createdAt:new Date().toISOString(),weekIds:monthWeeks.map(w=>w.id),weeks:deepClone(monthWeeks),scores:Object.fromEntries(LOPS.map(l=>[l,sumWeekScores(monthWeeks,l)]))};
+      candidate.months.push(createdMonth);candidate.meta.monthsCreatedTotal=monthNo;
+      while(candidate.months.length>12)candidate.months.shift();
+    }else{
+      // Dữ liệu cũ có thể đã thiếu tuần do thao tác xóa trước khi nâng cấp.
+      // Bỏ qua chu kỳ không đầy đủ thay vì chặn việc chốt tuần.
+      monthCycleSkipped=true;
+    }
+    candidate.monthQueue=[];
+  }
   if(createdMonth&&candidate.meta.monthsCreatedTotal%12===0){const lastTwelve=candidate.months.slice(-12);if(lastTwelve.length===12){const yearNo=candidate.meta.yearsCreatedTotal+1;createdYear={id:newId("year"),number:yearNo,label:"Kỳ năm "+String(yearNo).padStart(2,"0"),createdAt:new Date().toISOString(),monthIds:lastTwelve.map(m=>m.id),months:deepClone(lastTwelve),scores:Object.fromEntries(LOPS.map(l=>[l,lastTwelve.reduce((sum,m)=>sum+safeNumber(m.scores[l]),0)]))};candidate.years.push(createdYear);candidate.meta.yearsCreatedTotal=yearNo;while(candidate.years.length>5)candidate.years.shift();}}
   while(candidate.weeks.length>35)candidate.weeks.shift();LOPS.forEach(l=>candidate.classes[l].total=100);candidate.activeWeek={id:newId("week_live"),number:weekNo+1,startedAt:new Date().toISOString()};
-  const ok=saveAndRender(candidate);saveBusy=false;if(!ok)return false;let message="Đã chốt tuần "+weekNo+" cho toàn trường; điểm 13 lớp đã trở về 100.";if(createdMonth)message+=" Đã tạo "+createdMonth.label+".";if(createdYear)message+=" Đã tạo "+createdYear.label+".";toast(message);return true;
+  const ok=saveAndRender(candidate);saveBusy=false;if(!ok)return false;let message="Đã chốt tuần "+weekNo+" cho toàn trường; điểm 13 lớp đã trở về 100.";if(createdMonth)message+=" Đã tạo "+createdMonth.label+".";if(createdYear)message+=" Đã tạo "+createdYear.label+".";if(monthCycleSkipped)message+=" Chu kỳ tháng cũ chưa đủ 4 tuần nên được bỏ qua; 4 tuần tiếp theo sẽ tạo kỳ tháng mới.";toast(message);return true;
 }
 
 function getLegacyRoot(){const original=DB.legacy?.original;if(!isObject(original))return null;return isObject(original.data)?original.data:original}
