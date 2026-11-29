@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#27664d">
 <title>TH &amp; THCS PHƯỚC AN – SAO ĐỎ</title>
 <style>
 :root{--bg:#0b1220;--card:#162033;--card2:#1e293b;--text:#f8fafc;--muted:#94a3b8;--primary:#3b82f6;--primary2:#2563eb;--success:#22c55e;--danger:#ef4444;--warning:#f59e0b;--border:#334155;--shadow:0 12px 35px rgba(0,0,0,.25)}
@@ -28,13 +28,113 @@ body{min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:po
 @media(max-width:700px){#app{padding:10px}.topbar{align-items:stretch}.brand{width:100%}.menu .btn{flex:1 1 30%;padding:9px 8px;font-size:13px}.rule-list{grid-template-columns:1fr}.tool-grid{grid-template-columns:1fr}.card{padding:13px}.modal{padding:9px}.modal-content{margin:12px auto;padding:16px}.rank-title{font-size:19px}.toolbar input{flex:1 1 190px}}
 @media(max-width:420px){.grid{gap:8px}.stat{padding:11px}.stat b{font-size:20px}.menu .btn{flex:1 1 44%}.rule .row{grid-template-columns:minmax(0,1fr) 66px 30px}.rule .remove-student{width:30px;height:32px;padding:0}.big-score{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Giao diện mới: bảng điều khiển trường học, tiết chế và ưu tiên khả năng đọc */
+:root{
+  --bg:#f3f5f2;--card:#ffffff;--card2:#f7f8f6;--text:#202b26;--muted:#69766e;
+  --primary:#27664d;--primary2:#1f533e;--success:#dceee4;--danger:#b64b45;
+  --warning:#f2e5bd;--border:#dfe5df;--shadow:0 2px 10px rgba(27,47,36,.055);
+}
+html,body{background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.5}
+body{background:#f3f5f2}
+#app{max-width:1440px;padding:24px 28px 40px}
+#login{background:#f2f5f1;padding:22px}
+.login-box{width:min(440px,100%);background:#fff;border:1px solid #dfe6df;border-radius:14px;padding:34px;box-shadow:0 16px 45px rgba(32,54,41,.10);text-align:left;backdrop-filter:none}
+.login-box .logo{display:grid;place-items:center;width:52px;height:52px;margin:0 0 22px;border-radius:12px;background:#e7f0e9;color:#27664d;font-size:16px;font-weight:800;letter-spacing:.06em}
+.login-box h1{font-size:22px;line-height:1.25;letter-spacing:-.025em;margin:0 0 7px;color:#1e3026}
+.login-box p{color:#68756d}
+.login-box label{color:#35443b;font-weight:600;font-size:13px}
+.login-box input,.pin-change-grid input{background:#fff;color:#202b26;border:1px solid #d7dfd8;border-radius:8px;padding:11px 12px;transition:border-color .15s,box-shadow .15s}
+.login-box input:focus,.pin-change-grid input:focus,.toolbar input:focus,.toolbar select:focus,.form-control:focus,.rule input:focus{border-color:#458365;box-shadow:0 0 0 3px rgba(39,102,77,.11);outline:0}
+.login-help,.footer-note{color:#748078;line-height:1.55}
+.login-actions{margin-top:18px}
+#loginMsg{color:#a9403b}
+.topbar{align-items:flex-start;padding:17px 19px;margin:0 0 18px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+.brand h2{font-size:19px;line-height:1.25;letter-spacing:-.02em;color:#1f3027}
+.brand small{display:block;margin-top:4px;color:#718077;font-size:12px;letter-spacing:.045em;text-transform:uppercase}
+.menu{align-items:center;gap:5px}
+.btn{background:var(--primary);border-radius:8px;padding:9px 12px;font-size:13px;font-weight:650;letter-spacing:.005em;box-shadow:none;transition:background-color .15s,border-color .15s,color .15s}
+.btn:hover{filter:none;transform:none;background:var(--primary2);box-shadow:0 2px 6px rgba(31,83,62,.12)}
+.btn:active{transform:none;filter:brightness(.96)}
+.btn.secondary{background:#f0f3f0;color:#34443a;border:1px solid #e0e6e0}
+.btn.secondary:hover{background:#e7ede8;border-color:#d3ddd5}
+.btn.success{background:#e2efe6;color:#245a3f;border:1px solid #d3e6d9}
+.btn.success:hover{background:#d6e9dc}
+.btn.danger{background:#f8e8e5;color:#9b3934;border:1px solid #f0d7d3}
+.btn.danger:hover{background:#f2d9d5}
+.btn.warning{background:#f4edda;color:#715720;border:1px solid #eadfbe}
+.btn.warning:hover{background:#ece2c4}
+.btn.ghost{color:#43534a;border-color:#dce3dd;background:#fff}
+.btn.ghost:hover{background:#f3f6f3}
+.btn.small{padding:6px 9px;font-size:12px}
+.menu .btn:not(.success){background:transparent;border-color:transparent;color:#4e5e54}
+.menu .btn:not(.success):hover{background:#f0f4f0;border-color:#e5ebe5;color:#214b36}
+.menu #logoutBtn{border-color:#e0e6e0;background:#f7f8f6}
+.user-badge{color:#536258;font-size:12px;padding:7px 4px}
+.grid{gap:12px;margin-bottom:16px}
+.stat,.card{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+.stat{padding:17px 18px}
+.stat .muted{font-size:12px;letter-spacing:.02em}
+.stat b{font-size:25px;line-height:1.2;color:#213a2c}
+.stat small{display:block;margin-top:5px;color:#738078}
+.card{padding:21px;margin-bottom:16px;animation:none}
+.rank-title{font-size:18px;font-weight:750;letter-spacing:-.015em;color:#263f31;margin-bottom:13px}
+.notice{background:#f5f7f4;border:1px solid #e3e9e3;border-radius:9px;padding:11px 13px;color:#48574d;line-height:1.55}
+.notice.danger-notice{background:#fcf1ef;border-color:#f0d7d3;color:#8d3833}
+.notice.success-notice{background:#edf6ef;border-color:#d4e7d8;color:#2e6444}
+.danger-text{color:#a4413b}.success-text{color:#34704c}.plus{color:#34704c;font-weight:700}
+.toolbar{gap:8px;margin:13px 0 14px}
+.toolbar input,.toolbar select,.form-control,textarea.form-control{background:#fff;color:#26332a;border:1px solid #d9e1da;border-radius:8px;padding:9px 11px}
+.toolbar input::placeholder,.rule input::placeholder{color:#8a958d}
+.table-wrap{border:1px solid #e1e7e1;border-radius:9px;background:#fff}
+table{min-width:630px;border-collapse:collapse}
+th,td{border:0;border-bottom:1px solid #e8ece8;padding:10px 12px}
+th{background:#f4f6f3;color:#546259;font-size:11px;font-weight:700;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap}
+td{font-size:13px;color:#344139}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#f7f9f6}
+td b{color:#26382d}
+.medal{font-size:13px}
+.rank-1{color:#956f1d}
+.score-layout{gap:18px}
+.rule-list{gap:10px}
+.rule{background:#f8faf7;border:1px solid #e1e7e1;border-radius:9px;padding:12px}
+.rule strong{color:#35453b;font-size:13px}
+.rule .row{gap:7px}
+.rule input{background:#fff;color:#25332a;border:1px solid #d9e1da;border-radius:7px;padding:8px}
+.rule .muted{color:#748078;font-size:12px}
+.total-box{top:18px}
+.score-total-card{background:#f8faf7;padding:19px}
+.big-score{font-size:39px;color:#27664d;letter-spacing:-.04em}
+.score-total-card hr{border-color:#dfe6df}
+.score-note{line-height:1.6}
+.tabs{gap:6px;margin:13px 0}
+.modal{background:rgba(24,36,28,.48);backdrop-filter:blur(2px);padding:18px}
+.modal-content{background:#fff;border:1px solid #dfe5df;border-radius:13px;padding:22px;box-shadow:0 20px 55px rgba(20,35,25,.18)}
+.close{color:#536158;font-size:25px}
+.close:hover{color:#18271e}
+.toast-item{background:#fff;border:1px solid #dce4dc;border-radius:9px;color:#304238;box-shadow:0 8px 25px rgba(30,47,36,.12)}
+.tool-grid{gap:12px}
+.tool-card{padding:18px}
+.tool-card b{font-size:16px}
+.tool-card p{line-height:1.6}
+.account-create-form{background:#f6f8f5;border-color:#e1e7e1;border-radius:10px}
+.draft-indicator{color:#8b681f}
+.empty{padding:28px;color:#768179}
+.footer-note{font-size:12px}
+:focus-visible{outline:3px solid rgba(48,119,81,.32);outline-offset:2px}
+@media(max-width:1000px){#app{padding:16px}.score-layout{gap:12px}}
+@media(max-width:700px){#app{padding:10px}.topbar{padding:14px;gap:12px}.menu{width:100%;gap:5px}.menu .btn{flex:1 1 30%;padding:9px 7px;font-size:12px}.menu .user-badge{flex:1 0 100%;padding:4px 2px}.card{padding:14px}.stat{padding:13px}.rank-title{font-size:17px}.login-box{padding:26px 22px}}
+@media(max-width:420px){.grid{gap:8px}.stat{padding:11px}.stat b{font-size:19px}.menu .btn{flex:1 1 42%}.big-score{font-size:34px}.modal-content{padding:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
 <div id="login" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <div class="login-box">
-    <div class="logo" aria-hidden="true">⭐</div>
-    <h1 id="loginTitle">SAO ĐỎ PHƯỚC AN</h1>
+    <div class="logo" aria-hidden="true">PA</div>
+    <h1 id="loginTitle">Đội Sao Đỏ Phước An</h1>
     <p id="loginSubtitle">Đăng nhập tài khoản của bạn</p>
     <p id="pinMigrationNote" class="notice hidden">Thiết lập mã PIN Tổng phụ trách mặc định 12345.</p>
     <p id="cryptoWarning" class="notice danger-notice hidden">Web Crypto không khả dụng. Hãy mở trang qua HTTPS hoặc trình duyệt hiện đại.</p>
@@ -59,7 +159,7 @@ body{min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:po
 
 <div id="app" class="hidden">
   <header class="topbar">
-    <div class="brand"><h2>TH &amp; THCS PHƯỚC AN</h2><small>ĐỘI SAO ĐỎ • Quản lý nề nếp học sinh</small></div>
+    <div class="brand"><h2>TH &amp; THCS PHƯỚC AN</h2><small>Hệ thống quản lý nề nếp học sinh</small></div>
     <nav class="menu" aria-label="Điều hướng chính">
       <button class="btn" data-section="week">BXH Tuần</button><button class="btn" data-section="month">BXH Tháng</button><button class="btn" data-section="year">BXH Năm</button><button id="scoreNavButton" class="btn success" data-section="score">Chấm điểm</button><button class="btn secondary" data-section="tools">Tiện ích</button><span id="userBadge" class="user-badge"></span><button id="logoutBtn" class="btn secondary" data-action="logout">Đăng xuất</button>
     </nav>
@@ -198,7 +298,7 @@ function toast(message,type="ok"){const box=document.createElement("div");box.cl
 function canWrite(){return !loadIssue&&can("scoring")}
 
 function rankClasses(scoreMap){return [...LOPS].sort((a,b)=>safeNumber(scoreMap[b],0)-safeNumber(scoreMap[a],0)||LOPS.indexOf(a)-LOPS.indexOf(b))}
-function medals(index){return index===0?"🥇":index===1?"🥈":index===2?"🥉":""}
+function medals(index){return ""}
 function currentWeekKey(date=new Date()){
   const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));const day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-day);const yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1));const week=Math.ceil((((d-yearStart)/86400000)+1)/7);return d.getUTCFullYear()+"-W"+String(week).padStart(2,"0");
 }
@@ -214,20 +314,20 @@ function renderDataAlert(){
 }
 function renderStats(){
   const scores={};LOPS.forEach(l=>scores[l]=DB.classes[l].total);const ordered=rankClasses(scores);const activeSessions=DB.sessions.filter(s=>s.periodId===DB.activeWeek.id).length;const monthProgress=DB.meta.closedWeeksTotal%4;const top=ordered[0];
-  $("stats").innerHTML='<div class="stat"><span class="muted">🥇 Dẫn đầu tuần</span><b>'+escapedName(top)+'</b><small>'+safeNumber(DB.classes[top].total)+' điểm</small></div><div class="stat"><span class="muted">📝 Phiên kỳ hiện tại</span><b>'+activeSessions+'</b><small>Tuần '+DB.activeWeek.number+'</small></div><div class="stat"><span class="muted">📆 Tiến độ tháng</span><b>'+monthProgress+'/4 tuần</b><small>'+DB.meta.monthsCreatedTotal+' kỳ tháng đã chốt</small></div><div class="stat"><span class="muted">🏆 Lớp quản lý</span><b>'+LOPS.length+'</b><small>Điểm mới: 100 điểm/lớp</small></div>';
+  $("stats").innerHTML='<div class="stat"><span class="muted">Dẫn đầu tuần</span><b>'+escapedName(top)+'</b><small>'+safeNumber(DB.classes[top].total)+' điểm</small></div><div class="stat"><span class="muted">Phiên kỳ hiện tại</span><b>'+activeSessions+'</b><small>Tuần '+DB.activeWeek.number+'</small></div><div class="stat"><span class="muted">Tiến độ tháng</span><b>'+monthProgress+'/4 tuần</b><small>'+DB.meta.monthsCreatedTotal+' kỳ tháng đã chốt</small></div><div class="stat"><span class="muted">Lớp quản lý</span><b>'+LOPS.length+'</b><small>Điểm mới: 100 điểm/lớp</small></div>';
 }
 function renderRank(){
   const rows=rankClasses(Object.fromEntries(LOPS.map(l=>[l,DB.classes[l].total])));
   const alreadyClosed=DB.weeks.some(w=>w.activePeriodId===DB.activeWeek.id);
-  let html='<div class="rank-title" id="weekHeading">📊 BẢNG XẾP HẠNG TUẦN</div><div class="notice">Kỳ tuần đang mở: <b>Tuần '+DB.activeWeek.number+'</b> · '+DB.sessions.filter(s=>s.periodId===DB.activeWeek.id).length+' phiên đã lưu. Mỗi kỳ tuần của ứng dụng chỉ chốt một lần; sau khi chốt, hệ thống tự mở kỳ tuần mới và đặt điểm các lớp về 100.</div>';
+  let html='<div class="rank-title" id="weekHeading">BẢNG XẾP HẠNG TUẦN</div><div class="notice">Kỳ tuần đang mở: <b>Tuần '+DB.activeWeek.number+'</b> · '+DB.sessions.filter(s=>s.periodId===DB.activeWeek.id).length+' phiên đã lưu. Mỗi kỳ tuần của ứng dụng chỉ chốt một lần; sau khi chốt, hệ thống tự mở kỳ tuần mới và đặt điểm các lớp về 100.</div>';
   if(alreadyClosed)html+='<div class="notice success-notice">Kỳ tuần này đã được chốt. Hệ thống đã chuyển sang kỳ tuần tiếp theo.</div>';
-  html+='<div class="toolbar"><input id="weekSearch" type="search" placeholder="Tìm kiếm lớp..." aria-label="Tìm kiếm lớp">'+(can("exportCSV")?'<button class="btn secondary" data-action="export-week">⬇ Xuất BXH CSV</button>':'')+'<button class="btn secondary" data-action="open-weekly-archive">🗂 Lịch sử tuần đã chốt</button><span class="toolbar-spacer"></span>'+(can("closeWeek")&&!alreadyClosed?'<button class="btn warning" data-action="close-week">CHỐT TUẦN MỚI</button>':'')+'</div><div class="table-wrap"><table id="weekTable"><thead><tr><th>Hạng</th><th>Lớp</th><th>Điểm BXH</th><th>Phiên kỳ này</th><th>Lịch sử</th></tr></thead><tbody>';
+  html+='<div class="toolbar"><input id="weekSearch" type="search" placeholder="Tìm kiếm lớp..." aria-label="Tìm kiếm lớp">'+(can("exportCSV")?'<button class="btn secondary" data-action="export-week">Xuất BXH CSV</button>':'')+'<button class="btn secondary" data-action="open-weekly-archive">Lịch sử tuần đã chốt</button><span class="toolbar-spacer"></span>'+(can("closeWeek")&&!alreadyClosed?'<button class="btn warning" data-action="close-week">CHỐT TUẦN MỚI</button>':'')+'</div><div class="table-wrap"><table id="weekTable"><thead><tr><th>Hạng</th><th>Lớp</th><th>Điểm BXH</th><th>Phiên kỳ này</th><th>Lịch sử</th></tr></thead><tbody>';
   rows.forEach((l,i)=>{const medal=medals(i);const count=DB.sessions.filter(s=>s.periodId===DB.activeWeek.id&&s.className===l).length;html+='<tr><td class="'+(i===0?'rank-1':'')+'">'+(medal?'<span class="medal">'+medal+'</span> ':'')+(i+1)+'</td><td><b>'+escapedName(l)+'</b></td><td><b class="'+(DB.classes[l].total>0?'':'minus')+'">'+safeNumber(DB.classes[l].total)+'</b></td><td>'+count+'</td><td><button class="btn secondary small" data-action="open-history" data-class="'+l+'">Xem chi tiết</button></td></tr>'});
   html+='</tbody></table></div><p class="footer-note">Số phiên chấm không làm tăng số tuần. Việc chốt tuần là thao tác riêng và có xác nhận.</p>';$(("week")).innerHTML=html;
 }
 function renderPeriodRank(type){
-  const isMonth=type==="month";const period=isMonth?currentMonth():currentYear();const list=isMonth?DB.months:DB.years;const label=period?period.label:(isMonth?"Chưa có kỳ tháng":"Chưa có kỳ năm");const scoreMap=period?period.scores:Object.fromEntries(LOPS.map(l=>[l,0]));const rows=rankClasses(scoreMap);const title=isMonth?"📆 BẢNG XẾP HẠNG THÁNG":"🏆 BẢNG XẾP HẠNG NĂM";const id=isMonth?"month":"year";const heading=isMonth?"monthHeading":"yearHeading";const exp=isMonth?"export-month":"export-year";
-  let html='<div class="rank-title" id="'+heading+'">'+title+'</div><div class="notice">Đang hiển thị: <b>'+escapeHTML(label)+'</b> · '+list.length+' kỳ được lưu. '+(isMonth?'Một kỳ tháng được tạo sau 4 tuần toàn trường đã chốt.':'Một kỳ năm được tạo sau 12 kỳ tháng toàn trường.')+'</div><div class="toolbar">'+(can("exportCSV")?'<button class="btn secondary" data-action="'+exp+'">⬇ Xuất BXH '+(isMonth?'tháng':'năm')+'</button>':'')+'</div>';
+  const isMonth=type==="month";const period=isMonth?currentMonth():currentYear();const list=isMonth?DB.months:DB.years;const label=period?period.label:(isMonth?"Chưa có kỳ tháng":"Chưa có kỳ năm");const scoreMap=period?period.scores:Object.fromEntries(LOPS.map(l=>[l,0]));const rows=rankClasses(scoreMap);const title=isMonth?"BẢNG XẾP HẠNG THÁNG":"BẢNG XẾP HẠNG NĂM";const id=isMonth?"month":"year";const heading=isMonth?"monthHeading":"yearHeading";const exp=isMonth?"export-month":"export-year";
+  let html='<div class="rank-title" id="'+heading+'">'+title+'</div><div class="notice">Đang hiển thị: <b>'+escapeHTML(label)+'</b> · '+list.length+' kỳ được lưu. '+(isMonth?'Một kỳ tháng được tạo sau 4 tuần toàn trường đã chốt.':'Một kỳ năm được tạo sau 12 kỳ tháng toàn trường.')+'</div><div class="toolbar">'+(can("exportCSV")?'<button class="btn secondary" data-action="'+exp+'">Xuất BXH '+(isMonth?'tháng':'năm')+'</button>':'')+'</div>';
   if(!period)html+='<div class="empty">Chưa có dữ liệu kỳ '+(isMonth?'tháng':'năm')+' mới. Dữ liệu tháng/năm của phiên bản cũ vẫn nằm trong lịch sử lưu trữ.</div>';
   html+='<div class="table-wrap"><table><thead><tr><th>Hạng</th><th>Lớp</th><th>Điểm '+(isMonth?'tháng':'năm')+'</th><th>Số kỳ đã lưu</th></tr></thead><tbody>';
   rows.forEach((l,i)=>{html+='<tr><td>'+(medals(i)?'<span class="medal">'+medals(i)+'</span> ':'')+(i+1)+'</td><td><b>'+escapedName(l)+'</b></td><td><b>'+ (period?safeNumber(period.scores[l]):"—")+'</b></td><td>'+ (isMonth?DB.meta.monthsCreatedTotal:DB.meta.yearsCreatedTotal)+'</td></tr>'});
@@ -239,8 +339,8 @@ function renderMonthRank(){renderPeriodRank("month")}
 function renderYearRank(){renderPeriodRank("year")}
 
 function renderScore(){
-  const lop=selectedScoreClass;const score=DB.classes[lop]?.total??100;let html='<div class="rank-title" id="scoreHeading">📝 SỔ CHẤM ĐIỂM</div><div class="toolbar"><label for="lopSelect"><b>Chọn lớp:</b></label><select id="lopSelect" class="form-control" data-role="score-class">'+LOPS.map(l=>'<option value="'+l+'" '+(l===lop?'selected':'')+'>'+l+'</option>').join("")+'</select><button class="btn ghost" data-action="reset-score">Làm mới phiếu</button><span class="toolbar-spacer"></span><span id="draftIndicator" class="draft-indicator" aria-live="polite"></span></div><div class="score-layout"><div><div class="notice">Điểm nền mỗi lớp đầu kỳ là <b>100</b>. Nhập số lần vi phạm hoặc thành tích. Mỗi tiêu chí có thể ghi nhận riêng nhiều học sinh.</div><form id="scoreForm" novalidate><div class="rule-list">';
-  LOIS.forEach((rule,i)=>{const nameId='student-'+i+'-0-name',countId='student-'+i+'-0-count';html+='<div class="rule" data-rule-card data-rule-index="'+i+'"><strong>'+escapeHTML(rule.n)+' <span class="'+(rule.d>=0?'plus':'minus')+'">('+(rule.d>0?'+':'')+rule.d+')</span></strong><div class="student-entries" id="entries'+i+'"><div class="row student-entry" data-student-entry><label class="sr-only" for="'+nameId+'">Tên học sinh – '+escapeHTML(rule.n)+'</label><input id="'+nameId+'" class="student-name" type="text" maxlength="120" autocomplete="off" placeholder="Tên HS (nếu có)" aria-label="Tên học sinh – '+escapeHTML(rule.n)+'"><label class="sr-only" for="'+countId+'">Số lần – '+escapeHTML(rule.n)+'</label><input id="'+countId+'" class="student-count" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Số lần – '+escapeHTML(rule.n)+'"><button type="button" class="btn ghost small remove-student" data-action="remove-student-row" data-rule-index="'+i+'" aria-label="Xóa dòng học sinh" hidden>×</button></div></div><button type="button" class="btn ghost small add-student" data-action="add-student-row" data-rule-index="'+i+'" '+(!canWrite()?'disabled':'')+'>＋ Thêm học sinh</button><div class="muted" id="diemHint'+i+'">Tổng điểm tiêu chí: <span id="diem'+i+'">0</span></div></div>'});
+  const lop=selectedScoreClass;const score=DB.classes[lop]?.total??100;let html='<div class="rank-title" id="scoreHeading">SỔ CHẤM ĐIỂM</div><div class="toolbar"><label for="lopSelect"><b>Chọn lớp:</b></label><select id="lopSelect" class="form-control" data-role="score-class">'+LOPS.map(l=>'<option value="'+l+'" '+(l===lop?'selected':'')+'>'+l+'</option>').join("")+'</select><button class="btn ghost" data-action="reset-score">Làm mới phiếu</button><span class="toolbar-spacer"></span><span id="draftIndicator" class="draft-indicator" aria-live="polite"></span></div><div class="score-layout"><div><div class="notice">Điểm nền mỗi lớp đầu kỳ là <b>100</b>. Nhập số lần vi phạm hoặc thành tích. Mỗi tiêu chí có thể ghi nhận riêng nhiều học sinh.</div><form id="scoreForm" novalidate><div class="rule-list">';
+  LOIS.forEach((rule,i)=>{const nameId='student-'+i+'-0-name',countId='student-'+i+'-0-count';html+='<div class="rule" data-rule-card data-rule-index="'+i+'"><strong>'+escapeHTML(rule.n)+' <span class="'+(rule.d>=0?'plus':'minus')+'">('+(rule.d>0?'+':'')+rule.d+')</span></strong><div class="student-entries" id="entries'+i+'"><div class="row student-entry" data-student-entry><label class="sr-only" for="'+nameId+'">Tên học sinh – '+escapeHTML(rule.n)+'</label><input id="'+nameId+'" class="student-name" type="text" maxlength="120" autocomplete="off" placeholder="Tên HS (nếu có)" aria-label="Tên học sinh – '+escapeHTML(rule.n)+'"><label class="sr-only" for="'+countId+'">Số lần – '+escapeHTML(rule.n)+'</label><input id="'+countId+'" class="student-count" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Số lần – '+escapeHTML(rule.n)+'"><button type="button" class="btn ghost small remove-student" data-action="remove-student-row" data-rule-index="'+i+'" aria-label="Xóa dòng học sinh" hidden>×</button></div></div><button type="button" class="btn ghost small add-student" data-action="add-student-row" data-rule-index="'+i+'" '+(!canWrite()?'disabled':'')+'>Thêm học sinh</button><div class="muted" id="diemHint'+i+'">Tổng điểm tiêu chí: <span id="diem'+i+'">0</span></div></div>'});
   html+='</div><p id="scoreError" class="danger-text" aria-live="polite"></p></form></div><aside class="total-box"><div class="stat score-total-card"><span class="muted">Lớp đang chọn</span><b>'+lop+'</b><div class="muted">Điểm hiện tại: <span id="currentScore">'+score+'</span></div><hr><span class="muted">Điểm phiên chấm</span><div id="tongPhien" class="big-score">0</div><div class="muted">Điểm dự kiến sau khi lưu: <b id="afterScore">'+score+'</b></div><button id="saveSessionBtn" class="btn success" data-action="save-session" style="width:100%;margin-top:12px;padding:12px" '+(!canWrite()?'disabled':'')+'>XÁC NHẬN LƯU PHIÊN</button><p class="score-note muted">Mỗi học sinh được lưu thành dòng riêng. Phiếu trống không tạo phiên. Lưu phiên không đồng nghĩa chốt tuần; BXH tuần cập nhật ngay sau khi lưu.</p></div></aside></div>';
   $("score").innerHTML=html;updateStudentRemoveButtons();calc();
 }
@@ -313,11 +413,11 @@ function periodLabelForSession(periodId){const w=DB.weeks.find(x=>x.activePeriod
 function showSessionDetail(id){
   const record=sessionsForClass(currentClass).find(s=>s.id===id);if(!record)return;currentHistoryDetail={type:"session",id};const savedWeek=record.legacy?null:DB.weeks.find(w=>w.activePeriodId===record.periodId);const weekLabel=record.legacy?"Dữ liệu cũ":(savedWeek?.label||"Tuần chưa có ảnh chụp trong phạm vi giữ");let html='<h3>Chi tiết phiên chấm · '+escapeHTML(currentClass)+'</h3><div class="notice">Lớp: <b>'+escapeHTML(currentClass)+'</b><br>Tuần: <b>'+escapeHTML(weekLabel)+'</b><br>Thời gian: <b>'+escapeHTML(record.legacy?String(record.savedAt||"Ngày cũ không rõ"):displayDate(record.savedAt))+'</b><br>Điểm phiên: <b class="'+(record.delta>=0?'plus':'minus')+'">'+(record.delta>=0?'+':'')+safeNumber(record.delta)+'</b><br>Người chấm: <b>'+escapeHTML(record.savedBy?.displayName||"Không rõ")+'</b><br>Điểm trước/sau: <b>'+(record.before===null||record.before===undefined?'Không có trong dữ liệu cũ':escapeHTML(String(record.before))+" → "+escapeHTML(String(record.after)))+'</b></div>';
   html+=record.details.length?'<div class="table-wrap"><table><thead><tr><th>Nội dung</th><th>Học sinh</th><th>Số lần</th><th>Điểm</th></tr></thead><tbody>'+record.details.map(d=>'<tr><td class="text-left">'+escapeHTML(d.rule)+'</td><td>'+escapeHTML(d.student||"Không ghi tên")+'</td><td>'+safeNumber(d.count)+'</td><td class="'+(safeNumber(d.point)>=0?'plus':'minus')+'">'+(safeNumber(d.point)>=0?'+':'')+safeNumber(d.point)+'</td></tr>').join("")+'</tbody></table></div>':'<div class="notice">Phiên không có chi tiết tiêu chí.</div>';
-  html+='<br><button class="btn secondary" data-action="history-back">← Quay lại danh sách</button>';$("modalBody").innerHTML=html;
+  html+='<br><button class="btn secondary" data-action="history-back">Quay lại danh sách</button>';$("modalBody").innerHTML=html;
 }
 function showWeekDetail(id){const w=DB.weeks.find(x=>x.id===id);if(!w)return;currentHistoryDetail={type:"week",id};const matching=DB.sessions.filter(s=>s.className===currentClass&&w.sessionIds.includes(s.id));let html='<h3>'+escapeHTML(w.label)+' · Lớp '+escapeHTML(currentClass)+'</h3><div class="notice">Tuần lịch '+escapeHTML(w.weekKey)+' · Chốt '+escapeHTML(displayDate(w.closedAt))+' · Người chốt: <b>'+escapeHTML(w.closedBy?.displayName||"Không rõ")+'</b> · Điểm cuối: <b>'+safeNumber(w.scores[currentClass])+'</b></div>';
   html+=matching.length?'<div class="table-wrap"><table><thead><tr><th>Thời gian</th><th>Điểm phiên</th><th>Điểm trước → sau</th><th>Chi tiết</th></tr></thead><tbody>'+matching.map(s=>'<tr><td>'+escapeHTML(displayDate(s.savedAt))+'</td><td class="'+(s.delta>=0?'plus':'minus')+'">'+(s.delta>=0?'+':'')+safeNumber(s.delta)+'</td><td>'+safeNumber(s.before)+' → '+safeNumber(s.after)+'</td><td><button class="btn secondary small" data-action="session-detail" data-id="'+escapeHTML(s.id)+'">Xem</button></td></tr>').join("")+'</tbody></table></div>':'<div class="notice">Không có phiên chấm mới trong tuần đã chốt; điểm cuối của lớp vẫn được lưu.</div>';
-  html+='<br><button class="btn secondary" data-action="history-back">← Quay lại danh sách</button>';$("modalBody").innerHTML=html;
+  html+='<br><button class="btn secondary" data-action="history-back">Quay lại danh sách</button>';$("modalBody").innerHTML=html;
 }
 
 function weekArchiveSessions(week,className=null){
@@ -372,15 +472,15 @@ function renderWeeklyArchive(){
 }
 function renderTools(){
   const count=DB.sessions.length;const state=loadIssue?'<span class="danger-text">Chưa xác nhận an toàn</span>':'<span class="success-text">Đang hoạt động</span>';const cards=[];
-  if(can("backup"))cards.push('<div class="stat tool-card"><b>💾 Sao lưu dữ liệu</b><p class="muted">Tải JSON dữ liệu điểm; tệp không chứa mã PIN hoặc hash tài khoản.</p><button class="btn success" data-action="backup-json" '+(!canWrite()?'disabled':'')+'>Tải file sao lưu (.JSON)</button></div>');
-  if(can("restore"))cards.push('<div class="stat tool-card"><b>📥 Khôi phục dữ liệu</b><p class="muted">Kiểm tra cấu trúc trước khi ghi đè dữ liệu điểm; tài khoản không bị thay đổi.</p><button class="btn secondary" data-action="choose-restore">Chọn tệp JSON</button><p class="footer-note">Hỗ trợ tệp sao lưu phiên bản này và cấu trúc cũ TH &amp; THCS PHƯỚC AN.</p></div>');
-  if(can("exportCSV"))cards.push('<div class="stat tool-card"><b>📊 Xuất báo cáo Excel</b><p class="muted">Xuất bảng tổng hợp, phiên chấm và các kỳ đã chốt ra CSV UTF‑8.</p><button class="btn" data-action="export-all">Xuất CSV toàn bộ</button></div>');
-  if(can("changeOwnPIN"))cards.push('<div class="stat tool-card"><b>👤 Tài khoản của tôi</b><p class="muted">Đổi mã PIN của tài khoản đang đăng nhập.</p><button class="btn secondary" data-action="own-pin">Đổi mã PIN</button></div>');
-  if(can("manageAccounts"))cards.push('<div class="stat tool-card"><b>👥 Quản lý tài khoản</b><p class="muted">Tạo, sửa vai trò, khóa, đặt lại mã PIN hoặc xóa tài khoản.</p><button class="btn secondary" data-action="manage-accounts">Mở quản lý tài khoản</button></div>');
-  if(can("reset"))cards.push('<div class="stat tool-card"><b>🧹 Reset hệ thống</b><p class="muted">Chỉ xóa dữ liệu điểm trên trình duyệt này; không xóa tài khoản.</p><button class="btn danger" data-action="reset-all" '+(!canWrite()?'disabled':'')+'>Xóa tất cả dữ liệu điểm</button></div>');
-  if(can("integrity"))cards.push('<div class="stat tool-card"><b>🔎 Kiểm tra cấu trúc dữ liệu</b><p class="muted">Lớp: '+LOPS.length+' · Phiên mới: '+count+' · Tuần đã chốt: '+DB.meta.closedWeeksTotal+' · Tháng: '+DB.meta.monthsCreatedTotal+' · Năm: '+DB.meta.yearsCreatedTotal+'</p><p class="muted">Trạng thái lưu trữ: '+state+'</p><button class="btn secondary" data-action="integrity">Kiểm tra toàn vẹn</button></div>');
+  if(can("backup"))cards.push('<div class="stat tool-card"><b>Sao lưu dữ liệu</b><p class="muted">Tải JSON dữ liệu điểm; tệp không chứa mã PIN hoặc hash tài khoản.</p><button class="btn success" data-action="backup-json" '+(!canWrite()?'disabled':'')+'>Tải file sao lưu (.JSON)</button></div>');
+  if(can("restore"))cards.push('<div class="stat tool-card"><b>Khôi phục dữ liệu</b><p class="muted">Kiểm tra cấu trúc trước khi ghi đè dữ liệu điểm; tài khoản không bị thay đổi.</p><button class="btn secondary" data-action="choose-restore">Chọn tệp JSON</button><p class="footer-note">Hỗ trợ tệp sao lưu phiên bản này và cấu trúc cũ TH &amp; THCS PHƯỚC AN.</p></div>');
+  if(can("exportCSV"))cards.push('<div class="stat tool-card"><b>Xuất báo cáo Excel</b><p class="muted">Xuất bảng tổng hợp, phiên chấm và các kỳ đã chốt ra CSV UTF‑8.</p><button class="btn" data-action="export-all">Xuất CSV toàn bộ</button></div>');
+  if(can("changeOwnPIN"))cards.push('<div class="stat tool-card"><b>Tài khoản của tôi</b><p class="muted">Đổi mã PIN của tài khoản đang đăng nhập.</p><button class="btn secondary" data-action="own-pin">Đổi mã PIN</button></div>');
+  if(can("manageAccounts"))cards.push('<div class="stat tool-card"><b>Quản lý tài khoản</b><p class="muted">Tạo, sửa vai trò, khóa, đặt lại mã PIN hoặc xóa tài khoản.</p><button class="btn secondary" data-action="manage-accounts">Mở quản lý tài khoản</button></div>');
+  if(can("reset"))cards.push('<div class="stat tool-card"><b>Đặt lại hệ thống</b><p class="muted">Chỉ xóa dữ liệu điểm trên trình duyệt này; không xóa tài khoản.</p><button class="btn danger" data-action="reset-all" '+(!canWrite()?'disabled':'')+'>Xóa tất cả dữ liệu điểm</button></div>');
+  if(can("integrity"))cards.push('<div class="stat tool-card"><b>Kiểm tra cấu trúc dữ liệu</b><p class="muted">Lớp: '+LOPS.length+' · Phiên mới: '+count+' · Tuần đã chốt: '+DB.meta.closedWeeksTotal+' · Tháng: '+DB.meta.monthsCreatedTotal+' · Năm: '+DB.meta.yearsCreatedTotal+'</p><p class="muted">Trạng thái lưu trữ: '+state+'</p><button class="btn secondary" data-action="integrity">Kiểm tra toàn vẹn</button></div>');
   const accountWarning=accountIssue?'<div class="notice danger-notice">'+escapeHTML(accountIssue.message)+'</div>':'';
-  $("tools").innerHTML='<div class="rank-title" id="toolsHeading">🧰 Trung tâm quản trị &amp; Tiện ích</div>'+accountWarning+'<div class="tool-grid">'+cards.join("")+'</div><div class="notice danger-notice"><b>Cảnh báo bảo mật quan trọng:</b> Đây là ứng dụng tĩnh, tài khoản và phân quyền chỉ ngăn thao tác nhầm trên giao diện. Người có quyền truy cập trình duyệt/DevTools vẫn có thể đọc hoặc sửa localStorage. Tài khoản chỉ có hiệu lực trên thiết bị/trình duyệt hiện tại; không có máy chủ, đồng bộ hoặc bảo mật thật sự. Hãy dùng HTTPS và không dùng mã PIN quan trọng ở nơi khác.</div><div class="notice"><b>Lưu trữ dữ liệu điểm:</b> Dữ liệu nằm trong localStorage của trình duyệt/thiết bị hiện tại. Sao lưu định kỳ. Reset chỉ xóa dữ liệu điểm, không xóa tài khoản.</div>';
+  $("tools").innerHTML='<div class="rank-title" id="toolsHeading">Trung tâm quản trị và tiện ích</div>'+accountWarning+'<div class="tool-grid">'+cards.join("")+'</div><div class="notice danger-notice"><b>Cảnh báo bảo mật quan trọng:</b> Đây là ứng dụng tĩnh, tài khoản và phân quyền chỉ ngăn thao tác nhầm trên giao diện. Người có quyền truy cập trình duyệt/DevTools vẫn có thể đọc hoặc sửa localStorage. Tài khoản chỉ có hiệu lực trên thiết bị/trình duyệt hiện tại; không có máy chủ, đồng bộ hoặc bảo mật thật sự. Hãy dùng HTTPS và không dùng mã PIN quan trọng ở nơi khác.</div><div class="notice"><b>Lưu trữ dữ liệu điểm:</b> Dữ liệu nằm trong localStorage của trình duyệt/thiết bị hiện tại. Sao lưu định kỳ. Reset chỉ xóa dữ liệu điểm, không xóa tài khoản.</div>';
 }
 
 function updateRoleUI(){
@@ -659,3 +759,5 @@ initializeAuth();
 </body>
 </html>
 +
+
+                                
