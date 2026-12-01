@@ -192,16 +192,75 @@ const APP_FORMAT = "PHUOCAN_SAODO_BACKUP";
 const SCHEMA_VERSION = 2;
 const LOPS = ["6A","6B","6C","6D","7A","7B","7C","7D","8A","8B","8C","9A","9B"];
 const LOIS = [
-  {n:"Khăn quàng/Huy hiệu",d:-5},
-  {n:"Đồng phục/Bỏ áo vào quần",d:-5},
-  {n:"Đi trễ",d:-2},{n:"Vắng không phép",d:-5},
-  {n:"Nói tục/Chửi thề",d:-10},{n:"Đánh nhau",d:-50},
-  {n:"Xả rác/Vệ sinh",d:-20},{n:"Trực nhật bẩn",d:-10},
-  {n:"Không thuộc bài",d:-10},
-  {n:"Điểm 7",d:5},
-  {n:"Điểm 8-9",d:7},
-  {n:"Điểm 10",d:10},
-  {n:"Phong trào",d:10}
+  {n:'Không đeo khăn quàng/huy hiệu',d:-5},
+  {n:'Không bỏ áo vào quần',d:-5},
+  {n:'Mặc áo khoác trong trường không đúng quy định',d:-5},
+  {n:'Đồng phục không đúng quy định',d:-5},
+  {n:'Đi chân trần trong sân/trường',d:-5},
+  {n:'Ra khỏi cổng trường không xin phép',d:-5},
+  {n:'Sử dụng điện thoại không đúng nơi quy định',d:-5},
+  {n:'Nam để tóc dài',d:-5},
+  {n:'Nhuộm tóc/đánh phấn/tô son/sơn móng tay',d:-10},
+  {n:'Nói tục, chửi thề',d:-10},
+  {n:'Đánh nhau',d:-10},
+  {n:'Không vỗ tay hoặc vỗ tay sai động tác trong tuyên dương',d:-5},
+  {n:'Chống đối Sao Đỏ',d:-10},
+  {n:'Sao Đỏ ghi lỗi không hợp lý/không đúng (trừ lớp Sao Đỏ)',d:-20},
+  {n:'Hút thuốc/sử dụng chất kích thích/chất cấm',d:-50},
+  {n:'Uống rượu, bia',d:-50},
+  {n:'Đi trễ',d:-2},
+  {n:'Vắng không phép',d:-5},
+  {n:'Trốn tiết',d:-10},
+  {n:'Nói chuyện riêng',d:-5},
+  {n:'Không sinh hoạt 15 phút đầu giờ',d:-5},
+  {n:'Không tập thể dục giữa giờ',d:-5},
+  {n:'Tập thể dục giữa giờ không nghiêm túc',d:-5},
+  {n:'Không làm bài tập',d:-10},
+  {n:'Không chuẩn bị bài/dụng cụ học tập',d:-10},
+  {n:'Làm mất hoặc xé bài kiểm tra',d:-20},
+  {n:'Xếp hàng không ngay thẳng',d:-5},
+  {n:'Ăn uống không đúng nơi quy định',d:-10},
+  {n:'Bỏ rác không đúng nơi quy định (cá nhân)',d:-20},
+  {n:'Để dép lộn xộn/không để dép trên kệ',d:-5},
+  {n:'Viết vẽ lên tường/bàn ghế/bảng hoặc cố ý làm bẩn',d:-10},
+  {n:'Cố ý làm mất/hư hỏng tài sản nhà trường',d:-30},
+  {n:'Đứng lên bàn ghế/ngồi lên bàn',d:-5},
+  {n:'Mang vật dụng nguy hiểm/không phù hợp vào trường',d:-20},
+  {n:'Nhặt của rơi trả lại: 1.000–9.000 đồng',d:3},
+  {n:'Nhặt của rơi trả lại: 10.000–29.000 đồng',d:5},
+  {n:'Nhặt của rơi trả lại: 30.000–99.000 đồng',d:10},
+  {n:'Nhặt của rơi trả lại: 100.000–299.000 đồng',d:20},
+  {n:'Nhặt của rơi trả lại: 300.000–999.000 đồng',d:30},
+  {n:'Nhặt của rơi trả lại: từ 1.000.000 đồng',d:50},
+  {n:'Một tiết tốt 10 điểm',d:10},
+  {n:'Một tiết tốt 9 điểm',d:5},
+  {n:'Một tiết trung bình',d:-5},
+  {n:'Một tiết yếu',d:-10},
+  {n:'Giới thiệu sách hay/gương việc tốt (tối đa 4 điểm)',d:1 ,maxTotal:4},
+  {n:'Hát/múa hoặc sân khấu hóa (tối đa 10 điểm)',d:1 ,maxTotal:10},
+  {n:'Sinh hoạt 15 phút đầu giờ sai nội dung theo lịch (lỗi lớp)',d:-50},
+  {n:'Phong trào xếp hạng nhất',d:50},
+  {n:'Phong trào xếp hạng nhì',d:40},
+  {n:'Phong trào xếp hạng ba',d:30},
+  {n:'Không hoàn thành phong trào/phần việc đúng hạn',d:-30},
+  {n:'Lớp không hoàn thành chào cờ đầu tuần',d:-50},
+  {n:'Lớp dự chào cờ không đúng giờ',d:-20},
+  {n:'Mất trật tự giờ chào cờ',d:-5},
+  {n:'Lớp hát Quốc ca/Đội ca nhỏ hoặc không hát',d:-20},
+  {n:'Lớp không đáp khẩu hiệu Đội hoặc đáp nhỏ',d:-20},
+  {n:'Bỏ rác không đúng nơi quy định (lỗi lớp)',d:-100},
+  {n:'Trực vệ sinh bẩn (lỗi lớp)',d:-20},
+  {n:'Lớp chưa đổ rác',d:-10},
+  {n:'Không tắt quạt/điện khi ra khỏi lớp',d:-5},
+  {n:'Để xe không ngay hàng/không sát nhau',d:-5},
+  {n:'Không đội mũ bảo hiểm khi tham gia giao thông',d:-30},
+  {n:'Điều khiển xe mô tô/xe gắn máy khi chưa đủ tuổi',d:-50},
+  {n:'Phát hiện vi phạm giao thông và báo thầy cô xác minh đúng',d:50},
+  {n:'Sao Đỏ không đeo băng',d:-10},
+  {n:'Sao Đỏ đi trực trễ',d:-10},
+  {n:'Sao Đỏ không đi trực',d:-50},
+  {n:'Sao Đỏ tổng kết không đúng',d:-20},
+  {n:'Sao Đỏ không tổng kết cuối tuần',d:-50}
 ];
 const $ = id => document.getElementById(id);
 let loadIssue = null;
@@ -235,10 +294,10 @@ function dateStamp(){return localDate().replaceAll("-","")}
 function displayDate(value){if(!value)return "—";const d=new Date(value);return Number.isNaN(d.getTime())?String(value):localDateTime(d)}
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]))}
 function csvCell(value){let s=String(value??"");if(typeof value==="string"&&/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
-function newClass(total=100){return {total}}
+function newClass(total=0){return {total}}
 function defaultDB(){const classes={};LOPS.forEach(l=>classes[l]=newClass());return {schemaVersion:SCHEMA_VERSION,revision:0,updatedAt:null,meta:{closedWeeksTotal:0,monthsCreatedTotal:0,yearsCreatedTotal:0},activeWeek:{id:"week_1",number:1,startedAt:new Date().toISOString()},classes,sessions:[],weeks:[],monthQueue:[],months:[],years:[],legacy:null}}
 
-function migrateClass(raw){const c=isObject(raw)?raw:{};const score=safeNumber(c.total,100);return newClass(score)}
+function migrateClass(raw){const c=isObject(raw)?raw:{};const score=safeNumber(c.total,0);return newClass(score)}
 function migrateLegacy(parsed,sourceKey){
   if(!isObject(parsed))throw new Error("Cấu trúc dữ liệu cũ không phải một đối tượng JSON.");
   const root=isObject(parsed.data)?parsed.data:parsed;
@@ -314,12 +373,12 @@ function renderDataAlert(){
 }
 function renderStats(){
   const scores={};LOPS.forEach(l=>scores[l]=DB.classes[l].total);const ordered=rankClasses(scores);const activeSessions=DB.sessions.filter(s=>s.periodId===DB.activeWeek.id).length;const monthProgress=DB.meta.closedWeeksTotal%4;const top=ordered[0];
-  $("stats").innerHTML='<div class="stat"><span class="muted">Dẫn đầu tuần</span><b>'+escapedName(top)+'</b><small>'+safeNumber(DB.classes[top].total)+' điểm</small></div><div class="stat"><span class="muted">Phiên kỳ hiện tại</span><b>'+activeSessions+'</b><small>Tuần '+DB.activeWeek.number+'</small></div><div class="stat"><span class="muted">Tiến độ tháng</span><b>'+monthProgress+'/4 tuần</b><small>'+DB.meta.monthsCreatedTotal+' kỳ tháng đã chốt</small></div><div class="stat"><span class="muted">Lớp quản lý</span><b>'+LOPS.length+'</b><small>Điểm mới: 100 điểm/lớp</small></div>';
+  $("stats").innerHTML='<div class="stat"><span class="muted">Dẫn đầu tuần</span><b>'+escapedName(top)+'</b><small>'+safeNumber(DB.classes[top].total)+' điểm</small></div><div class="stat"><span class="muted">Phiên kỳ hiện tại</span><b>'+activeSessions+'</b><small>Tuần '+DB.activeWeek.number+'</small></div><div class="stat"><span class="muted">Tiến độ tháng</span><b>'+monthProgress+'/4 tuần</b><small>'+DB.meta.monthsCreatedTotal+' kỳ tháng đã chốt</small></div><div class="stat"><span class="muted">Lớp quản lý</span><b>'+LOPS.length+'</b><small>Điểm mới: 0 điểm/lớp</small></div>';
 }
 function renderRank(){
   const rows=rankClasses(Object.fromEntries(LOPS.map(l=>[l,DB.classes[l].total])));
   const alreadyClosed=DB.weeks.some(w=>w.activePeriodId===DB.activeWeek.id);
-  let html='<div class="rank-title" id="weekHeading">BẢNG XẾP HẠNG TUẦN</div><div class="notice">Kỳ tuần đang mở: <b>Tuần '+DB.activeWeek.number+'</b> · '+DB.sessions.filter(s=>s.periodId===DB.activeWeek.id).length+' phiên đã lưu. Mỗi kỳ tuần của ứng dụng chỉ chốt một lần; sau khi chốt, hệ thống tự mở kỳ tuần mới và đặt điểm các lớp về 100.</div>';
+  let html='<div class="rank-title" id="weekHeading">BẢNG XẾP HẠNG TUẦN</div><div class="notice">Kỳ tuần đang mở: <b>Tuần '+DB.activeWeek.number+'</b> · '+DB.sessions.filter(s=>s.periodId===DB.activeWeek.id).length+' phiên đã lưu. Mỗi kỳ tuần của ứng dụng chỉ chốt một lần; sau khi chốt, hệ thống tự mở kỳ tuần mới và đặt điểm các lớp về 0.</div>';
   if(alreadyClosed)html+='<div class="notice success-notice">Kỳ tuần này đã được chốt. Hệ thống đã chuyển sang kỳ tuần tiếp theo.</div>';
   html+='<div class="toolbar"><input id="weekSearch" type="search" placeholder="Tìm kiếm lớp..." aria-label="Tìm kiếm lớp">'+(can("exportCSV")?'<button class="btn secondary" data-action="export-week">Xuất BXH CSV</button>':'')+'<button class="btn secondary" data-action="open-weekly-archive">Lịch sử tuần đã chốt</button><span class="toolbar-spacer"></span>'+(can("closeWeek")&&!alreadyClosed?'<button class="btn warning" data-action="close-week">CHỐT TUẦN MỚI</button>':'')+'</div><div class="table-wrap"><table id="weekTable"><thead><tr><th>Hạng</th><th>Lớp</th><th>Điểm BXH</th><th>Phiên kỳ này</th><th>Lịch sử</th></tr></thead><tbody>';
   rows.forEach((l,i)=>{const medal=medals(i);const count=DB.sessions.filter(s=>s.periodId===DB.activeWeek.id&&s.className===l).length;html+='<tr><td class="'+(i===0?'rank-1':'')+'">'+(medal?'<span class="medal">'+medal+'</span> ':'')+(i+1)+'</td><td><b>'+escapedName(l)+'</b></td><td><b class="'+(DB.classes[l].total>0?'':'minus')+'">'+safeNumber(DB.classes[l].total)+'</b></td><td>'+count+'</td><td><button class="btn secondary small" data-action="open-history" data-class="'+l+'">Xem chi tiết</button></td></tr>'});
@@ -339,7 +398,7 @@ function renderMonthRank(){renderPeriodRank("month")}
 function renderYearRank(){renderPeriodRank("year")}
 
 function renderScore(){
-  const lop=selectedScoreClass;const score=DB.classes[lop]?.total??100;let html='<div class="rank-title" id="scoreHeading">SỔ CHẤM ĐIỂM</div><div class="toolbar"><label for="lopSelect"><b>Chọn lớp:</b></label><select id="lopSelect" class="form-control" data-role="score-class">'+LOPS.map(l=>'<option value="'+l+'" '+(l===lop?'selected':'')+'>'+l+'</option>').join("")+'</select><button class="btn ghost" data-action="reset-score">Làm mới phiếu</button><span class="toolbar-spacer"></span><span id="draftIndicator" class="draft-indicator" aria-live="polite"></span></div><div class="score-layout"><div><div class="notice">Điểm nền mỗi lớp đầu kỳ là <b>100</b>. Nhập số lần vi phạm hoặc thành tích. Mỗi tiêu chí có thể ghi nhận riêng nhiều học sinh.</div><form id="scoreForm" novalidate><div class="rule-list">';
+  const lop=selectedScoreClass;const score=DB.classes[lop]?.total??0;let html='<div class="rank-title" id="scoreHeading">SỔ CHẤM ĐIỂM</div><div class="toolbar"><label for="lopSelect"><b>Chọn lớp:</b></label><select id="lopSelect" class="form-control" data-role="score-class">'+LOPS.map(l=>'<option value="'+l+'" '+(l===lop?'selected':'')+'>'+l+'</option>').join("")+'</select><button class="btn ghost" data-action="reset-score">Làm mới phiếu</button><span class="toolbar-spacer"></span><span id="draftIndicator" class="draft-indicator" aria-live="polite"></span></div><div class="score-layout"><div><div class="notice">Điểm tuần bắt đầu từ <b>0</b>. Nhập số lần vi phạm hoặc thành tích; mỗi tiêu chí có thể ghi nhận nhiều học sinh. Các tiêu chí có mức cộng tối đa sẽ tự giới hạn điểm.</div><form id="scoreForm" novalidate><div class="rule-list">';
   LOIS.forEach((rule,i)=>{const nameId='student-'+i+'-0-name',countId='student-'+i+'-0-count';html+='<div class="rule" data-rule-card data-rule-index="'+i+'"><strong>'+escapeHTML(rule.n)+' <span class="'+(rule.d>=0?'plus':'minus')+'">('+(rule.d>0?'+':'')+rule.d+')</span></strong><div class="student-entries" id="entries'+i+'"><div class="row student-entry" data-student-entry><label class="sr-only" for="'+nameId+'">Tên học sinh – '+escapeHTML(rule.n)+'</label><input id="'+nameId+'" class="student-name" type="text" maxlength="120" autocomplete="off" placeholder="Tên HS (nếu có)" aria-label="Tên học sinh – '+escapeHTML(rule.n)+'"><label class="sr-only" for="'+countId+'">Số lần – '+escapeHTML(rule.n)+'</label><input id="'+countId+'" class="student-count" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Số lần – '+escapeHTML(rule.n)+'"><button type="button" class="btn ghost small remove-student" data-action="remove-student-row" data-rule-index="'+i+'" aria-label="Xóa dòng học sinh" hidden>×</button></div></div><button type="button" class="btn ghost small add-student" data-action="add-student-row" data-rule-index="'+i+'" '+(!canWrite()?'disabled':'')+'>Thêm học sinh</button><div class="muted" id="diemHint'+i+'">Tổng điểm tiêu chí: <span id="diem'+i+'">0</span></div></div>'});
   html+='</div><p id="scoreError" class="danger-text" aria-live="polite"></p></form></div><aside class="total-box"><div class="stat score-total-card"><span class="muted">Lớp đang chọn</span><b>'+lop+'</b><div class="muted">Điểm hiện tại: <span id="currentScore">'+score+'</span></div><hr><span class="muted">Điểm phiên chấm</span><div id="tongPhien" class="big-score">0</div><div class="muted">Điểm dự kiến sau khi lưu: <b id="afterScore">'+score+'</b></div><button id="saveSessionBtn" class="btn success" data-action="save-session" style="width:100%;margin-top:12px;padding:12px" '+(!canWrite()?'disabled':'')+'>XÁC NHẬN LƯU PHIÊN</button><p class="score-note muted">Mỗi học sinh được lưu thành dòng riêng. Phiếu trống không tạo phiên. Lưu phiên không đồng nghĩa chốt tuần; BXH tuần cập nhật ngay sau khi lưu.</p></div></aside></div>';
   $("score").innerHTML=html;updateStudentRemoveButtons();calc();
@@ -349,11 +408,38 @@ function addStudentRow(ruleIndex){if(!can("scoring")){deny();return}const i=Numb
 function removeStudentRow(button){if(!can("scoring")){deny();return}const i=Number(button.dataset.ruleIndex),host=$("entries"+i);if(!host||host.querySelectorAll("[data-student-entry]").length<=1)return;button.closest("[data-student-entry]")?.remove();updateStudentRemoveButtons(i);const draft=$("draftIndicator");if(draft)draft.textContent="Phiếu có thay đổi chưa lưu";calc()}
 function scoreFromForm(){
   let total=0,valid=true;const details=[];
-  document.querySelectorAll("#scoreForm [data-rule-card]").forEach(card=>{const i=Number(card.dataset.ruleIndex),rule=LOIS[i];if(!rule)return;let ruleTotal=0,ruleValid=true;card.querySelectorAll("[data-student-entry]").forEach(row=>{const input=row.querySelector(".student-count"),raw=(input?.value??"0").trim(),count=raw===""?0:Number(raw),isValid=/^\d+$/.test(raw||"0")&&Number.isSafeInteger(count)&&count>=0&&Number.isSafeInteger(count*rule.d);if(!isValid){valid=false;ruleValid=false;return}const student=(row.querySelector(".student-name")?.value||"").trim(),point=count*rule.d;ruleTotal+=point;total+=point;if(!Number.isSafeInteger(ruleTotal)||!Number.isSafeInteger(total)){valid=false;ruleValid=false;return}if(count>0)details.push({rule:rule.n,count,student,point})});const line=$("diem"+i);if(line)line.textContent=ruleValid?String(ruleTotal):"—"});
-  const current=DB.classes[selectedScoreClass]?.total??100;const after=current+total;if(!Number.isSafeInteger(after))valid=false;return {total,details,valid,after};
+  document.querySelectorAll("#scoreForm [data-rule-card]").forEach(card=>{
+    const i=Number(card.dataset.ruleIndex),rule=LOIS[i];if(!rule)return;
+    let rawTotal=0,ruleValid=true;const pending=[];
+    card.querySelectorAll("[data-student-entry]").forEach(row=>{
+      const input=row.querySelector(".student-count"),raw=(input?.value??"0").trim(),count=raw===""?0:Number(raw);
+      const isValid=/^\\d+$/.test(raw||"0")&&Number.isSafeInteger(count)&&count>=0&&Number.isSafeInteger(count*rule.d);
+      if(!isValid){valid=false;ruleValid=false;return}
+      const student=(row.querySelector(".student-name")?.value||"").trim(),point=count*rule.d;
+      rawTotal+=point;pending.push({count,student,point});
+    });
+    let effectiveTotal=rawTotal;
+    if(rule.maxTotal!==undefined)effectiveTotal=Math.min(rawTotal,rule.maxTotal);
+    if(!Number.isSafeInteger(effectiveTotal)||!Number.isSafeInteger(total+effectiveTotal)){valid=false;ruleValid=false}
+    if(ruleValid){
+      let remaining=effectiveTotal;
+      for(const item of pending){
+        let applied=item.point;
+        if(rule.maxTotal!==undefined){
+          if(rule.d>=0){applied=Math.max(0,Math.min(item.point,remaining));remaining-=applied}
+          else {applied=item.point}
+        }
+        if(item.count>0)details.push({rule:rule.n,count:item.count,student:item.student,point:applied});
+      }
+      total+=effectiveTotal;
+    }
+    const line=$("diem"+i);if(line)line.textContent=ruleValid?String(effectiveTotal):"—";
+  });
+  const current=DB.classes[selectedScoreClass]?.total??0,after=current+total;if(!Number.isSafeInteger(after))valid=false;
+  return {total,details,valid,after};
 }
 function calc(){
-  const result=scoreFromForm();const total=$("tongPhien"),after=$("afterScore"),current=$("currentScore"),save=$("saveSessionBtn"),error=$("scoreError");const score=DB.classes[selectedScoreClass]?.total??100;
+  const result=scoreFromForm();const total=$("tongPhien"),after=$("afterScore"),current=$("currentScore"),save=$("saveSessionBtn"),error=$("scoreError");const score=DB.classes[selectedScoreClass]?.total??0;
   if(total)total.textContent=result.valid?String(result.total):"—";if(after)after.textContent=result.valid?String(result.after):"—";if(current)current.textContent=String(score);if(save)save.disabled=!result.valid||!result.details.length||!canWrite()||saveBusy;
   if(error)error.textContent=result.valid?"":"Số lần phải là số nguyên không âm và điểm phải nằm trong giới hạn an toàn.";return result;
 }
@@ -377,7 +463,7 @@ function closeWeek(){
     return false;
   }
   const scores=Object.fromEntries(LOPS.map(l=>[l,DB.classes[l].total]));const periodSessions=DB.sessions.filter(s=>s.periodId===DB.activeWeek.id);const weekNo=DB.meta.closedWeeksTotal+1;
-  const confirmed=window.confirm("XÁC NHẬN CHỐT TUẦN TOÀN TRƯỜNG\n\nKỳ: Tuần "+weekNo+" ("+key+")\nLưu điểm cuối của đủ "+LOPS.length+" lớp, sau đó khởi tạo điểm tuần mới về 100 cho mọi lớp.\n\nThao tác này chỉ có thể chốt một lần cho kỳ tuần đang mở.");if(!confirmed)return false;
+  const confirmed=window.confirm("XÁC NHẬN CHỐT TUẦN TOÀN TRƯỜNG\n\nKỳ: Tuần "+weekNo+" ("+key+")\nLưu điểm cuối của đủ "+LOPS.length+" lớp, sau đó khởi tạo điểm tuần mới về 0 cho mọi lớp.\n\nThao tác này chỉ có thể chốt một lần cho kỳ tuần đang mở.");if(!confirmed)return false;
   saveBusy=true;const candidate=cloneForUpdate();const snapshot={id:newId("week"),activePeriodId:candidate.activeWeek.id,number:weekNo,weekKey:key,label:"Tuần "+weekNo,closedAt:new Date().toISOString(),scores,sessionIds:periodSessions.map(s=>s.id),closedBy:auditIdentity()};candidate.weeks.push(snapshot);candidate.meta.closedWeeksTotal=weekNo;
   let createdMonth=null,createdYear=null,monthCycleSkipped=false;
   // Hàng đợi tháng độc lập với lịch sử tuần: xóa tuần trong danh sách không làm mất dữ liệu đang chờ.
@@ -405,8 +491,8 @@ function closeWeek(){
     candidate.monthQueue=[];
   }
   if(createdMonth&&candidate.meta.monthsCreatedTotal%12===0){const lastTwelve=candidate.months.slice(-12);if(lastTwelve.length===12){const yearNo=candidate.meta.yearsCreatedTotal+1;createdYear={id:newId("year"),number:yearNo,label:"Kỳ năm "+String(yearNo).padStart(2,"0"),createdAt:new Date().toISOString(),monthIds:lastTwelve.map(m=>m.id),months:deepClone(lastTwelve),scores:Object.fromEntries(LOPS.map(l=>[l,lastTwelve.reduce((sum,m)=>sum+safeNumber(m.scores[l]),0)]))};candidate.years.push(createdYear);candidate.meta.yearsCreatedTotal=yearNo;while(candidate.years.length>5)candidate.years.shift();}}
-  while(candidate.weeks.length>35)candidate.weeks.shift();LOPS.forEach(l=>candidate.classes[l].total=100);candidate.activeWeek={id:newId("week_live"),number:weekNo+1,startedAt:new Date().toISOString()};
-  const ok=saveAndRender(candidate);saveBusy=false;if(!ok)return false;let message="Đã chốt tuần "+weekNo+" cho toàn trường; điểm 13 lớp đã trở về 100.";if(createdMonth)message+=" Đã tạo "+createdMonth.label+".";if(createdYear)message+=" Đã tạo "+createdYear.label+".";if(monthCycleSkipped)message+=" Chu kỳ tháng cũ chưa đủ 4 tuần nên được bỏ qua; 4 tuần tiếp theo sẽ tạo kỳ tháng mới.";toast(message);return true;
+  while(candidate.weeks.length>35)candidate.weeks.shift();LOPS.forEach(l=>candidate.classes[l].total=0);candidate.activeWeek={id:newId("week_live"),number:weekNo+1,startedAt:new Date().toISOString()};
+  const ok=saveAndRender(candidate);saveBusy=false;if(!ok)return false;let message="Đã chốt tuần "+weekNo+" cho toàn trường; điểm 13 lớp đã trở về 0.";if(createdMonth)message+=" Đã tạo "+createdMonth.label+".";if(createdYear)message+=" Đã tạo "+createdYear.label+".";if(monthCycleSkipped)message+=" Chu kỳ tháng cũ chưa đủ 4 tuần nên được bỏ qua; 4 tuần tiếp theo sẽ tạo kỳ tháng mới.";toast(message);return true;
 }
 
 function getLegacyRoot(){const original=DB.legacy?.original;if(!isObject(original))return null;return isObject(original.data)?original.data:original}
