@@ -716,7 +716,7 @@ function internalUsername(){return "user"+newId("x").replace(/[^a-z0-9]/gi,"").t
 function accountRecord({username,displayName,role,pin,mustChangePIN=false,active=true}){
   const salt=randomSalt(),now=new Date().toISOString();return derivePIN(pin,salt,PIN_ITERATIONS).then(hash=>({id:newId("acct"),username:username||internalUsername(),displayName:displayName.trim(),role,salt,hash,iterations:PIN_ITERATIONS,active,mustChangePIN,failedAttempts:0,lockedUntil:0,createdAt:now,updatedAt:now,lastLoginAt:null}));
 }
-function setLoginBusy(busy){authBusy=busy;const button=$("loginSubmit");if(button)button.disabled=busy||loginMode==="error"}
+function setLoginBusy(busy){authBusy=busy;const button=$("loginSubmit");if(!button)return;button.disabled=busy||loginMode==="error";if(busy)button.textContent="Đang xác minh…";else button.textContent=loginMode==="setup"?"Tạo Tổng phụ trách":loginMode==="must-change"?"Lưu mã PIN mới":loginMode==="error"?"Không khả dụng":"Đăng nhập"}
 async function setupFirstAdmin(){
   if(accountStore.length||accountIssue)throw new Error("Kho tài khoản đã có dữ liệu hoặc đang lỗi. Không thể tạo quản trị viên mới.");
   if(!cryptoAvailable())throw new Error(cryptoWarning());
@@ -737,10 +737,9 @@ async function handleLogin(event){
     let matched=null;
     for(const a of accountStore){const computed=await derivePIN(pin,a.salt,a.iterations);if(constantTimeEqual(computed,a.hash)){matched=a;break}}
     const now=Date.now();
-    if(!matched||!matched.active||matched.lockedUntil>now){
-      if(matched){const next=deepClone(accountStore),target=next.find(a=>a.id===matched.id);if(target.lockedUntil<=now){target.failedAttempts=(target.failedAttempts||0)+1;if(target.failedAttempts>=5){target.lockedUntil=now+5*60*1000;target.failedAttempts=5}}target.updatedAt=new Date().toISOString();writeAccountStore(next)}
-      throw new Error("Mã PIN không đúng hoặc tài khoản đã bị khóa.");
-    }
+    if(!matched)throw new Error("Mã PIN chưa đúng. Hãy kiểm tra lại mã PIN từ 5–8 chữ số.");
+    if(!matched.active)throw new Error("Tài khoản này đang bị vô hiệu hóa. Hãy nhờ Tổng phụ trách bật lại tài khoản.");
+    if(matched.lockedUntil>now){const minutes=Math.ceil((matched.lockedUntil-now)/60000);throw new Error("Tài khoản đang tạm khóa sau nhiều lần đăng nhập. Hãy chờ khoảng "+minutes+" phút rồi thử lại.")}
     const next=deepClone(accountStore),target=next.find(a=>a.id===matched.id);target.failedAttempts=0;target.lockedUntil=0;target.lastLoginAt=new Date().toISOString();target.updatedAt=target.lastLoginAt;writeAccountStore(next);
     startSession(accountById(matched.id));if(currentUser.mustChangePIN){showLogin();setLoginMode("must-change","Tài khoản này cần đổi mã PIN trước khi sử dụng.")}else enterApp();
   }catch(e){setLoginMessage(e?.message||"Mã PIN không đúng.")}
