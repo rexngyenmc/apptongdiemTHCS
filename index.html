@@ -294,7 +294,7 @@ function dateStamp(){return localDate().replaceAll("-","")}
 function displayDate(value){if(!value)return "—";const d=new Date(value);return Number.isNaN(d.getTime())?String(value):localDateTime(d)}
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]))}
 function csvCell(value){let s=String(value??"");if(typeof value==="string"&&/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
-function newClass(total=100){return {total}}
+function newClass(total=0){return {total}}
 function defaultDB(){const classes={};LOPS.forEach(l=>classes[l]=newClass());return {schemaVersion:SCHEMA_VERSION,revision:0,updatedAt:null,meta:{closedWeeksTotal:0,monthsCreatedTotal:0,yearsCreatedTotal:0},activeWeek:{id:"week_1",number:1,startedAt:new Date().toISOString()},classes,sessions:[],weeks:[],monthQueue:[],months:[],years:[],legacy:null}}
 
 function migrateClass(raw){const c=isObject(raw)?raw:{};const score=safeNumber(c.total,100);return newClass(score)}
