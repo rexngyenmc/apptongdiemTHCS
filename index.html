@@ -142,7 +142,10 @@ td.text-left{text-align:left}
 .tool-card p{line-height:1.6}
 .account-create-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;background:#f6f8f5;border:1px solid #e1e7e1;border-radius:10px;margin-bottom:14px}
 .account-create-form h3,.account-create-form p{grid-column:1/-1;margin:4px 0}
-.account-create-form label{display:grid;gap:4px}
+  .account-create-form label{display:grid;gap:4px}
+  .assignment-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+  .assignment-summary .stat{padding:14px}
+  .assignment-arrow{font-size:22px;color:var(--primary);font-weight:800}
 
 @media(max-width:1000px){
   #app{padding:16px}
@@ -239,6 +242,12 @@ td.text-left{text-align:left}
           <option value="tongphutrach">Tổng phụ trách Đội</option>
           <option value="hieutruong">Hiệu trưởng</option>
         </select>
+        <label for="registerStudyClass">Lớp đang học</label>
+        <select id="registerStudyClass" class="form-control" required>
+          <option value="">Chọn lớp đang học</option>
+          <option>6A</option><option>6B</option><option>6C</option><option>7A</option><option>7B</option><option>7C</option><option>8A</option><option>8B</option><option>8C</option><option>9A</option><option>9B</option><option>9C</option>
+        </select>
+        <p class="login-help">Hệ thống tự động giao lớp kế tiếp để chấm, không cần chọn nhiều lớp.</p>
         <label for="registerPassword">Mật khẩu (tối thiểu 6 ký tự)</label>
         <div class="password-control">
           <input id="registerPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Tạo mật khẩu" required>
@@ -299,6 +308,9 @@ const LEGACY_KEYS = ["PHUOCAN_SAODO_STABLE_V1", "PHUOCAN_DB"];
 const APP_FORMAT = "PHUOCAN_SAODO_BACKUP";
 const SCHEMA_VERSION = 4;
 const LOPS = ["6A","6B","6C","7A","7B","7C","8A","8B","8C","9A","9B","9C"];
+function nextClassFor(studyClass){const index=LOPS.indexOf(studyClass);return index<0?"":LOPS[(index+1)%LOPS.length]}
+function previousClassFor(assignedClass){const index=LOPS.indexOf(assignedClass);return index<0?"":LOPS[(index+LOPS.length-1)%LOPS.length]}
+function classOptions(selected=""){return '<option value="">Chọn lớp</option>'+LOPS.map(l=>'<option value="'+l+'" '+(l===selected?'selected':'')+'>'+l+'</option>').join('')}
 const LOIS = [
   {n:'Không đeo khăn quàng hoặc huy hiệu',d:-5},
   {n:'Không sơ vin (bỏ áo vào quần)',d:-5},
@@ -596,7 +608,7 @@ function can(permission){
 function scoringClasses(){
   if(!currentUser)return[];
   if(currentUser.role==="tongphutrach")return LOPS.slice();
-  if(currentUser.role==="saodo")return [...new Set((currentUser.classNames||[]).filter(x=>LOPS.includes(x)))];
+  if(currentUser.role==="saodo"){const assigned=currentUser.assignedClass||nextClassFor(currentUser.studyClass);return LOPS.includes(assigned)?[assigned]:[]}
   return[];
 }
 function canScoreClass(className){return scoringClasses().includes(className)}
@@ -713,7 +725,8 @@ function renderScore(){
   }
   if(!allowedClasses.includes(selectedScoreClass))selectedScoreClass=allowedClasses[0];
   const lop=selectedScoreClass,score=DB.classes[lop]?.total??0;
-  let html='<div class="rank-title" id="scoreHeading">SỔ CHẤM ĐIỂM</div><div class="toolbar"><label for="lopSelect"><b>Chọn lớp:</b></label><select id="lopSelect" class="form-control" data-role="score-class">'+allowedClasses.map(l=>'<option value="'+l+'" '+(l===lop?'selected':'')+'>'+l+'</option>').join('')+'</select><input id="scoreRuleSearch" class="score-search" type="search" placeholder="Tìm lỗi hoặc thành tích..." aria-label="Tìm kiếm lỗi hoặc thành tích"><button class="btn" type="button" data-action="add-custom-rule" '+(!canWrite()?'disabled':'')+'>+ Thêm mục khác</button><button class="btn ghost" data-action="reset-score">Làm mới phiếu</button><span class="toolbar-spacer"></span><span id="draftIndicator" class="draft-indicator" aria-live="polite"></span></div><div class="score-layout"><div><form id="scoreForm" novalidate><div id="customRules"></div><div class="rule-list">';
+  const assignmentNotice=currentUser.role==="saodo"?'<div class="notice success-notice"><b>Phân công tự động:</b> Lớp đang học <b>'+escapeHTML(currentUser.studyClass||"—")+'</b> <span class="assignment-arrow">→</span> chấm lớp <b>'+escapeHTML(lop)+'</b>.</div>':'';
+  let html='<div class="rank-title" id="scoreHeading">SỔ CHẤM ĐIỂM</div>'+assignmentNotice+'<div class="toolbar"><input id="scoreRuleSearch" class="score-search" type="search" placeholder="Tìm lỗi hoặc thành tích..." aria-label="Tìm kiếm lỗi hoặc thành tích"><button class="btn" type="button" data-action="add-custom-rule" '+(!canWrite()?'disabled':'')+'>+ Thêm mục khác</button><button class="btn ghost" data-action="reset-score">Làm mới phiếu</button><span class="toolbar-spacer"></span><span id="draftIndicator" class="draft-indicator" aria-live="polite"></span></div><div class="score-layout"><div><form id="scoreForm" novalidate><div id="customRules"></div><div class="rule-list">';
   LOIS.forEach((rule,i)=>{
     const nameId='student-'+i+'-0-name',countId='student-'+i+'-0-count';
     html+='<div class="rule" data-rule-card data-rule-index="'+i+'"><strong>'+escapeHTML(rule.n)+' <span class="'+(rule.d>=0?'plus':'minus')+'">('+(rule.d>0?'+':'')+rule.d+')</span></strong><div class="student-entries" id="entries'+i+'"><div class="row student-entry" data-student-entry><label class="sr-only" for="'+nameId+'">Tên học sinh – '+escapeHTML(rule.n)+'</label><input id="'+nameId+'" class="student-name" type="text" maxlength="120" autocomplete="off" placeholder="Tên HS (nếu có)" aria-label="Tên học sinh – '+escapeHTML(rule.n)+'"><label class="sr-only" for="'+countId+'">Số lần – '+escapeHTML(rule.n)+'</label><input id="'+countId+'" class="student-count" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Số lần – '+escapeHTML(rule.n)+'"><button type="button" class="btn ghost small remove-student" data-action="remove-student-row" data-rule-index="'+i+'" aria-label="Xóa dòng học sinh" hidden>×</button></div></div><button type="button" class="btn ghost small add-student" data-action="add-student-row" data-rule-index="'+i+'" '+(!canWrite()?'disabled':'')+'>Thêm học sinh</button><div class="muted" id="diemHint'+i+'">Điểm tiêu chí: <span id="diem'+i+'">0</span></div></div>';
@@ -1206,18 +1219,24 @@ function enterApp(){
 }
 
 async function loadCloudProfile(user){
-  const {data:profile,error:profileError}=await sb.from("profiles").select("id,email,display_name,role,active").eq("id",user.id).maybeSingle();
+  let {data:profile,error:profileError}=await sb.from("profiles").select("id,email,display_name,role,active,current_class").eq("id",user.id).maybeSingle();
+  if(profileError&&String(profileError.message||"").toLowerCase().includes("current_class")){
+    const fallback=await sb.from("profiles").select("id,email,display_name,role,active").eq("id",user.id).maybeSingle();
+    profile=fallback.data;profileError=fallback.error;
+  }
   if(profileError)throw profileError;
   if(!profile)throw new Error("Chưa tìm thấy hồ sơ tài khoản trên hệ thống. Vui lòng liên hệ Tổng phụ trách Đội.");
   if(!profile.active)throw new Error("Tài khoản đang chờ Tổng phụ trách Đội duyệt và kích hoạt.");
   const {data:assignments,error:assignmentError}=await sb.from("class_assignments").select("class_name").eq("user_id",user.id);
   if(assignmentError)throw assignmentError;
   const classes=(assignments||[]).map(x=>x.class_name).filter(x=>LOPS.includes(x));
+  const studyClass=LOPS.includes(profile.current_class)?profile.current_class:(LOPS.includes(user.user_metadata?.current_class)?user.user_metadata.current_class:previousClassFor(classes[0]||""));
+  const assignedClass=nextClassFor(studyClass)||classes[0]||"";
   currentUser={
     id:profile.id,username:profile.email||"",email:profile.email||"",
     displayName:profile.display_name||profile.email||"Người dùng",
     role:profile.role||"saodo",active:!!profile.active,
-    className:classes[0]||"",classNames:classes
+    studyClass,assignedClass,className:assignedClass,classNames:assignedClass?[assignedClass]:[]
   };
   accountStore=[currentUser];
   const adminButton=$("assignmentNavButton");
@@ -1259,11 +1278,13 @@ async function registerFromLogin(){
   const displayName=String($("registerName").value||"").trim().replace(/\s+/g," ");
   const email=String($("registerEmail").value||"").trim().toLowerCase();
   const password=$("registerPassword").value,confirm=$("registerPasswordConfirm").value;
+  const studyClass=String($("registerStudyClass")?.value||"").trim();
   if(displayName.length<2||displayName.length>80)throw new Error("Họ và tên phải có từ 2 đến 80 ký tự.");
   if(!email)throw new Error("Vui lòng nhập email.");
+  if(!LOPS.includes(studyClass))throw new Error("Vui lòng chọn lớp đang học.");
   if(password.length<6)throw new Error("Mật khẩu phải có ít nhất 6 ký tự.");
   if(password!==confirm)throw new Error("Mật khẩu nhập lại không khớp.");
-  const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:displayName}}});
+  const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:displayName,current_class:studyClass}}});
   if(error)throw error;
   if(data.session)await sb.auth.signOut();
   $("loginForm").reset();paintLoginMode();
@@ -1304,19 +1325,20 @@ async function openScoutAssignment(){
     const rows=data||[];
     if(!rows.length){$("modalBody").innerHTML+='<p class="empty">Chưa có tài khoản Sao Đỏ nào.</p>';return}
     const options=rows.map(r=>'<option value="'+escapeHTML(r.user_id)+'">'+escapeHTML(r.display_name||r.email)+' · '+escapeHTML(r.email)+(r.active?'':' · Chưa kích hoạt')+'</option>').join('');
-    const table=rows.map(r=>'<tr><td>'+escapeHTML(r.display_name||'Chưa đặt tên')+'</td><td>'+escapeHTML(r.email)+'</td><td>'+(r.active?'<span class="success-text">Đang hoạt động</span>':'<span class="danger-text">Chưa kích hoạt</span>')+'</td><td>'+escapeHTML((r.class_names||[]).join(', ')||'Chưa phân công')+'</td></tr>').join('');
-    $("modalBody").innerHTML='<div class="account-create-form"><form id="cloudAssignForm"><label>Tài khoản Sao Đỏ<select id="cloudAssignUser" class="form-control">'+options+'</select></label><label>Các lớp phụ trách<select id="cloudAssignClasses" class="form-control" multiple size="8">'+LOPS.map(c=>'<option value="'+c+'">'+c+'</option>').join('')+'</select></label><p class="muted">Có thể phân công nhiều lớp cho một Sao Đỏ hoặc nhiều Sao Đỏ cho một lớp.</p><button class="btn success" type="submit">Lưu phân công</button><p id="cloudAssignMsg" aria-live="polite"></p></form></div><h3>Danh sách phân công hiện tại</h3><div class="table-wrap"><table><thead><tr><th>Họ tên Sao Đỏ</th><th>Email</th><th>Trạng thái</th><th>Lớp phụ trách</th></tr></thead><tbody>'+table+'</tbody></table></div>';
-    const userSel=$("cloudAssignUser"),classSel=$("cloudAssignClasses");
-    const applyCurrent=()=>{const r=rows.find(x=>x.user_id===userSel.value);const assigned=new Set(r?.class_names||[]);[...classSel.options].forEach(o=>o.selected=assigned.has(o.value))};
-    userSel.addEventListener("change",applyCurrent);applyCurrent();
+    const table=rows.map(r=>{const assigned=(r.class_names||[]).find(x=>LOPS.includes(x))||'';const study=r.current_class||r.study_class||previousClassFor(assigned);const displayedAssigned=nextClassFor(study)||assigned;return '<tr><td>'+escapeHTML(r.display_name||'Chưa đặt tên')+'</td><td>'+escapeHTML(r.email)+'</td><td>'+(r.active?'<span class="success-text">Đang hoạt động</span>':'<span class="danger-text">Chưa kích hoạt</span>')+'</td><td><b>'+escapeHTML(study||'Chưa chọn')+'</b> <span class="assignment-arrow">→</span> <b>'+escapeHTML(displayedAssigned||'—')+'</b></td></tr>'}).join('');
+    $("modalBody").innerHTML='<div class="notice success-notice"><b>Phân công tự động:</b> Sao Đỏ chọn lớp đang học, hệ thống giao lớp kế tiếp theo danh sách. Ví dụ: 6A → 6B.</div><div class="account-create-form"><form id="cloudAssignForm"><label>Tài khoản Sao Đỏ<select id="cloudAssignUser" class="form-control">'+options+'</select></label><label>Lớp đang học<select id="cloudAssignStudyClass" class="form-control">'+classOptions()+'</select></label><div class="assignment-summary"><div class="stat"><span class="muted">Lớp đang học</span><b id="studyClassPreview">—</b></div><div class="stat"><span class="muted">Lớp tự động giao</span><b id="assignedClassPreview">—</b></div></div><button class="btn success" type="submit">Lưu lớp đang học</button><p id="cloudAssignMsg" aria-live="polite"></p></form></div><h3>Danh sách phân công hiện tại</h3><div class="table-wrap"><table><thead><tr><th>Họ tên Sao Đỏ</th><th>Email</th><th>Trạng thái</th><th>Đang học → Được giao</th></tr></thead><tbody>'+table+'</tbody></table></div>';
+    const userSel=$("cloudAssignUser"),classSel=$("cloudAssignStudyClass");
+    const applyCurrent=()=>{const r=rows.find(x=>x.user_id===userSel.value),assigned=(r?.class_names||[]).find(x=>LOPS.includes(x))||'';classSel.value=r?.current_class||r?.study_class||previousClassFor(assigned);const next=nextClassFor(classSel.value)||assigned;$("studyClassPreview").textContent=classSel.value||'—';$("assignedClassPreview").textContent=next||'—'};
+    userSel.addEventListener("change",applyCurrent);classSel.addEventListener("change",applyCurrent);applyCurrent();
     $("cloudAssignForm").addEventListener("submit",saveCloudScoutAssignment);
   }catch(e){$("modalBody").innerHTML+='<p class="danger-text">Không tải được danh sách phân công: '+escapeHTML(e.message||String(e))+'</p>'}
 }
 async function saveCloudScoutAssignment(event){
   event.preventDefault();if(!can("manageAccounts")){deny();return}
-  const userId=$("cloudAssignUser").value,classes=[...$("cloudAssignClasses").selectedOptions].map(o=>o.value),msg=$("cloudAssignMsg");
+  const userId=$("cloudAssignUser").value,studyClass=$("cloudAssignStudyClass").value,msg=$("cloudAssignMsg");
+  if(!LOPS.includes(studyClass)){if(msg){msg.className="danger-text";msg.textContent="Vui lòng chọn lớp đang học."}return}
   try{
-    const {error}=await sb.rpc("admin_set_scout_assignments",{p_user_id:userId,p_classes:classes});
+    const {error}=await sb.rpc("admin_set_scout_assignments",{p_user_id:userId,p_classes:[nextClassFor(studyClass)]});
     if(error)throw error;
     if(msg){msg.className="success-text";msg.textContent="Đã lưu phân công thành công."}
     await openScoutAssignment();
@@ -1388,7 +1410,7 @@ function handleInput(event){
   if(target.matches("#weekSearch")){filterTable("weekTable",target.value);return}
   if(target.matches("#archiveClassSearch")){filterTable("archiveRankTable",target.value);return}
   if(target.matches("#scoreRuleSearch")){filterScoreRules(target.value);return}
-  if(target.matches("#loginUsername,#loginPassword,#registerName,#registerEmail,#registerPassword,#registerPasswordConfirm")){setLoginMessage("");return}
+  if(target.matches("#loginUsername,#loginPassword,#registerName,#registerEmail,#registerStudyClass,#registerPassword,#registerPasswordConfirm")){setLoginMessage("");return}
   if(target.closest("#scoreForm")&&target.matches(".student-count,.student-name,.custom-rule-name,.custom-rule-point")){
     markDraftDirty();calc();
     if(target.matches(".custom-rule-name,.custom-rule-point"))filterScoreRules($("scoreRuleSearch")?.value||"");
