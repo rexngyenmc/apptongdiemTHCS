@@ -1,14 +1,215 @@
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#27664d">
+<title>SAO ĐỎ SỐ </title>
+<style>
+:root{--bg:#0b1220;--card:#162033;--card2:#1e293b;--text:#f8fafc;--muted:#94a3b8;--primary:#3b82f6;--primary2:#2563eb;--success:#22c55e;--danger:#ef4444;--warning:#f59e0b;--border:#334155;--shadow:0 12px 35px rgba(0,0,0,.25)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+body{min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55;transform:none!important;filter:none!important}.hidden{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+#login{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top,#2563eb,#0f172a 65%);padding:20px}
+.login-box{width:min(430px,100%);background:rgba(15,23,42,.94);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:30px;box-shadow:var(--shadow);text-align:center;backdrop-filter:blur(12px)}
+.logo{font-size:46px}.login-box h1{margin:8px 0;font-size:22px}.login-box p{color:#cbd5e1}.login-box label{display:block;text-align:left;margin-top:12px;color:#cbd5e1;font-size:14px}.login-box input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#0f172a;color:#fff;margin-top:6px}.pin-control,.password-control{display:flex;gap:7px;align-items:end}.pin-control input,.password-control input{flex:1;min-width:0}.pin-control button,.password-control button{margin-top:6px;white-space:nowrap}.auth-switch{display:flex;gap:8px;margin:18px 0 10px}.auth-switch .btn{flex:1}.login-box form>label,.login-box form>div>label{display:block;text-align:left;margin-top:12px}.login-box .password-control{margin-top:6px}.login-box .password-control input{margin-top:0}.login-actions{display:grid;gap:9px;margin-top:14px}#loginMsg{min-height:24px;margin:10px 0 0}.user-badge{color:#cbd5e1;font-size:13px;padding:6px 8px}.account-create-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;background:#0f172a;border:1px solid var(--border);border-radius:12px;margin-bottom:14px}.account-create-form h3,.account-create-form p{grid-column:1/-1;margin:4px 0}.account-create-form label{display:grid;gap:4px}.account-actions{min-width:260px}.account-actions .btn{margin:2px}.login-help{font-size:12px;color:var(--muted);line-height:1.45}
+#app{max-width:1500px;margin:auto;padding:16px}.topbar{display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}.brand h2{margin:0}.brand small{color:var(--muted)}.menu{display:flex;gap:7px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:10px 13px;color:#fff;background:var(--primary);font-weight:700;transition:filter .15s,transform .15s,box-shadow .15s}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn:active{transform:translateY(1px);filter:brightness(.94)}.btn.secondary{background:#475569}.btn.success{background:var(--success);color:#052e16}.btn.danger{background:var(--danger)}.btn.warning{background:var(--warning);color:#111827}.btn.ghost{background:transparent;border:1px solid var(--border)}.btn.small{padding:7px 10px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.stat{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:16px;box-shadow:var(--shadow);min-width:0}.stat b{display:block;font-size:25px;margin-top:5px;overflow-wrap:anywhere}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:15px;box-shadow:var(--shadow);animation:fade .18s ease-out}.card .card{box-shadow:none}.section{display:none}.section.active{display:block}.rank-title{font-size:22px;font-weight:800;color:#60a5fa;margin-bottom:12px}.rank-1{font-weight:800;color:#f59e0b}.plus{color:var(--success);font-weight:700}.minus{color:var(--danger);font-weight:700}
+@keyframes fade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.toolbar input,.toolbar select,.form-control,textarea.form-control{background:#0f172a;color:#fff;border:1px solid var(--border);border-radius:9px;padding:10px}.toolbar input::placeholder,.rule input::placeholder{color:#94a3b8}.table-wrap{overflow:auto;max-width:100%;border-radius:9px}table{width:100%;border-collapse:collapse;min-width:650px}th,td{border:1px solid var(--border);padding:9px;text-align:center}th{background:#0f172a;position:sticky;top:0;z-index:1}tbody tr:hover td{background:rgba(255,255,255,.035)}td.text-left{text-align:left}.medal{font-size:18px;white-space:nowrap}
+.notice{padding:11px 12px;border-radius:10px;background:#0f172a;border:1px solid var(--border);margin:8px 0}.notice.danger-notice{border-color:#7f1d1d;background:#2a121a;color:#fecaca}.notice.success-notice{border-color:#14532d;color:#bbf7d0}.danger-text{color:#fca5a5}.success-text{color:#86efac}.empty{text-align:center;padding:22px;color:var(--muted)}.toolbar-spacer{flex:1}
+.score-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:15px;align-items:start}.rule-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rule{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:10px;min-width:0}.rule strong{display:block;margin-bottom:7px;line-height:1.4}.rule .row{display:grid;grid-template-columns:minmax(0,1fr) 82px 34px;gap:7px;align-items:center}.student-entries{display:grid;gap:7px}.student-entry .remove-student{width:34px;height:34px;padding:0}.add-student{margin-top:7px;padding:6px 9px;font-size:12px}.rule input{width:100%;min-width:0;padding:8px;background:#162033;color:#fff;border:1px solid var(--border);border-radius:7px}.rule input[type=number]{text-align:center}.rule .muted{font-size:13px;margin-top:7px}.total-box{position:sticky;top:12px;height:max-content}.big-score{font-size:42px;font-weight:900;margin:8px 0;line-height:1.1}.score-total-card{padding:18px}.score-total-card hr{border:0;border-top:1px solid var(--border);margin:14px 0}.score-note{font-size:13px;line-height:1.5}.draft-indicator{font-size:13px;color:#fde68a;min-height:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:5000;overflow:auto;padding:18px}.modal-content{max-width:1100px;margin:24px auto;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;position:relative;min-height:160px}.close{position:absolute;right:14px;top:8px;font-size:28px;background:none;border:0;color:#fff}.modal-content h2{padding-right:38px}.toast{position:fixed;right:18px;bottom:18px;z-index:10000;max-width:min(420px,calc(100vw - 36px))}.toast-item{margin-top:8px;background:#0f172a;border:1px solid var(--border);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tool-card p{line-height:1.5}.inline-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pin-change-grid{display:grid;gap:10px;max-width:440px}.pin-change-grid input{background:#0f172a;color:#fff;border:1px solid var(--border);border-radius:9px;padding:11px}.footer-note{font-size:12px;color:var(--muted);margin-top:12px}.data-banner{margin:0 0 12px}.data-banner .btn{margin-top:8px}
+@media(max-width:1000px){.score-layout{grid-template-columns:1fr}.total-box{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#app{padding:10px}.topbar{align-items:stretch}.brand{width:100%}.menu .btn{flex:1 1 30%;padding:9px 8px;font-size:13px}.rule-list{grid-template-columns:1fr}.tool-grid{grid-template-columns:1fr}.card{padding:13px}.modal{padding:9px}.modal-content{margin:12px auto;padding:16px}.rank-title{font-size:19px}.toolbar input{flex:1 1 190px}}
+@media(max-width:420px){.grid{gap:8px}.stat{padding:11px}.stat b{font-size:20px}.menu .btn{flex:1 1 44%}.rule .row{grid-template-columns:minmax(0,1fr) 66px 30px}.rule .remove-student{width:30px;height:32px;padding:0}.big-score{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Giao diện mới: bảng điều khiển trường học, tiết chế và ưu tiên khả năng đọc */
+:root{
+  --bg:#f3f5f2;--card:#ffffff;--card2:#f7f8f6;--text:#202b26;--muted:#69766e;
+  --primary:#27664d;--primary2:#1f533e;--success:#dceee4;--danger:#b64b45;
+  --warning:#f2e5bd;--border:#dfe5df;--shadow:0 2px 10px rgba(27,47,36,.055);
+}
+html,body{background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.5}
+body{background:#f3f5f2}
+#app{max-width:1440px;padding:24px 28px 40px}
+#login{background:#f2f5f1;padding:22px}
+.login-box{width:min(440px,100%);background:#fff;border:1px solid #dfe6df;border-radius:14px;padding:34px;box-shadow:0 16px 45px rgba(32,54,41,.10);text-align:left;backdrop-filter:none}
+.login-box .logo{display:grid;place-items:center;width:52px;height:52px;margin:0 0 22px;border-radius:12px;background:#e7f0e9;color:#27664d;font-size:16px;font-weight:800;letter-spacing:.06em}
+.login-box h1{font-size:22px;line-height:1.25;letter-spacing:-.025em;margin:0 0 7px;color:#1e3026}
+.login-box p{color:#68756d}
+.login-box label{color:#35443b;font-weight:600;font-size:13px}
+.login-box input,.login-box select,.pin-change-grid input{width:100%;background:#fff;color:#202b26;border:1px solid #d7dfd8;border-radius:8px;padding:11px 12px;transition:border-color .15s,box-shadow .15s}
+.login-box input:focus,.login-box select:focus,.pin-change-grid input:focus,.toolbar input:focus,.toolbar select:focus,.form-control:focus,.rule input:focus{border-color:#458365;box-shadow:0 0 0 3px rgba(39,102,77,.11);outline:0}
+.login-help,.footer-note{color:#748078;line-height:1.55}
+.login-actions{margin-top:18px}
+#loginMsg{color:#a9403b}
+.topbar{align-items:flex-start;padding:17px 19px;margin:0 0 18px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+.brand h2{font-size:19px;line-height:1.25;letter-spacing:-.02em;color:#1f3027}
+.brand small{display:block;margin-top:4px;color:#718077;font-size:12px;letter-spacing:.045em;text-transform:uppercase}
+.menu{align-items:center;gap:5px}
+.btn{background:var(--primary);border-radius:8px;padding:9px 12px;font-size:13px;font-weight:650;letter-spacing:.005em;box-shadow:none;transition:background-color .15s,border-color .15s,color .15s}
+.btn:hover{filter:none;transform:none;background:var(--primary2);box-shadow:0 2px 6px rgba(31,83,62,.12)}
+.btn:active{transform:none;filter:brightness(.96)}
+.btn.secondary{background:#f0f3f0;color:#34443a;border:1px solid #e0e6e0}
+.btn.secondary:hover{background:#e7ede8;border-color:#d3ddd5}
+.btn.success{background:#e2efe6;color:#245a3f;border:1px solid #d3e6d9}
+.btn.success:hover{background:#d6e9dc}
+.btn.danger{background:#f8e8e5;color:#9b3934;border:1px solid #f0d7d3}
+.btn.danger:hover{background:#f2d9d5}
+.btn.warning{background:#f4edda;color:#715720;border:1px solid #eadfbe}
+.btn.warning:hover{background:#ece2c4}
+.btn.ghost{color:#43534a;border-color:#dce3dd;background:#fff}
+.btn.ghost:hover{background:#f3f6f3}
+.btn.small{padding:6px 9px;font-size:12px}
+.menu .btn:not(.success){background:transparent;border-color:transparent;color:#4e5e54}
+.menu .btn:not(.success):hover{background:#f0f4f0;border-color:#e5ebe5;color:#214b36}
+.menu #logoutBtn{border-color:#e0e6e0;background:#f7f8f6}
+.user-badge{color:#536258;font-size:12px;padding:7px 4px}
+.grid{gap:12px;margin-bottom:16px}
+.stat,.card{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+.stat{padding:17px 18px}
+.stat .muted{font-size:12px;letter-spacing:.02em}
+.stat b{font-size:25px;line-height:1.2;color:#213a2c}
+.stat small{display:block;margin-top:5px;color:#738078}
+.card{padding:21px;margin-bottom:16px;animation:none}
+.rank-title{font-size:18px;font-weight:750;letter-spacing:-.015em;color:#263f31;margin-bottom:13px}
+.notice{background:#f5f7f4;border:1px solid #e3e9e3;border-radius:9px;padding:11px 13px;color:#48574d;line-height:1.55}
+.notice.danger-notice{background:#fcf1ef;border-color:#f0d7d3;color:#8d3833}
+.notice.success-notice{background:#edf6ef;border-color:#d4e7d8;color:#2e6444}
+.danger-text{color:#a4413b}.success-text{color:#34704c}.plus{color:#34704c;font-weight:700}
+.toolbar{gap:8px;margin:13px 0 14px}
+.toolbar input,.toolbar select,.form-control,textarea.form-control{background:#fff;color:#26332a;border:1px solid #d9e1da;border-radius:8px;padding:9px 11px}
+.toolbar input::placeholder,.rule input::placeholder{color:#8a958d}
+.table-wrap{border:1px solid #e1e7e1;border-radius:9px;background:#fff}
+table{min-width:630px;border-collapse:collapse}
+th,td{border:0;border-bottom:1px solid #e8ece8;padding:10px 12px}
+th{background:#f4f6f3;color:#546259;font-size:11px;font-weight:700;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap}
+td{font-size:13px;color:#344139}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#f7f9f6}
+td b{color:#26382d}
+.medal{font-size:13px}
+.rank-1{color:#956f1d}
+.score-layout{gap:18px}
+.rule-list{gap:10px}
+.rule{background:#f8faf7;border:1px solid #e1e7e1;border-radius:9px;padding:12px}
+.rule strong{color:#35453b;font-size:13px}
+.rule .row{gap:7px}
+.rule input{background:#fff;color:#25332a;border:1px solid #d9e1da;border-radius:7px;padding:8px}
+.rule .muted{color:#748078;font-size:12px}.custom-rule-card{border-color:#b9d8c3;background:#f4faf5}.custom-rule-fields{display:grid;grid-template-columns:minmax(0,1fr) 120px 34px;gap:7px;align-items:end;margin-bottom:9px}.custom-rule-fields label{display:grid;gap:4px;font-size:12px;color:#536158;font-weight:650}.custom-rule-fields input{width:100%;background:#fff;color:#25332a;border:1px solid #d9e1da;border-radius:7px;padding:8px}.score-search{min-width:min(360px,100%);flex:1}
+.total-box{top:18px}
+.score-total-card{background:#f8faf7;padding:19px}
+.big-score{font-size:39px;color:#27664d;letter-spacing:-.04em}
+.score-total-card hr{border-color:#dfe6df}
+.score-note{line-height:1.6}
+.tabs{gap:6px;margin:13px 0}
+.modal{background:rgba(24,36,28,.48);backdrop-filter:blur(2px);padding:18px}
+.modal-content{background:#fff;border:1px solid #dfe5df;border-radius:13px;padding:22px;box-shadow:0 20px 55px rgba(20,35,25,.18)}
+.close{color:#536158;font-size:25px}
+.close:hover{color:#18271e}
+.toast-item{background:#fff;border:1px solid #dce4dc;border-radius:9px;color:#304238;box-shadow:0 8px 25px rgba(30,47,36,.12)}
+.tool-grid{gap:12px}
+.tool-card{padding:18px}
+.tool-card b{font-size:16px}
+.tool-card p{line-height:1.6}
+.account-create-form{background:#f6f8f5;border-color:#e1e7e1;border-radius:10px}
+.draft-indicator{color:#8b681f}
+.empty{padding:28px;color:#768179}
+.footer-note{font-size:12px}
+:focus-visible{outline:3px solid rgba(48,119,81,.32);outline-offset:2px}
+@media(max-width:1000px){#app{padding:16px}.score-layout{gap:12px}}
+@media(max-width:700px){#app{padding:10px}.topbar{padding:14px;gap:12px}.menu{width:100%;gap:5px}.menu .btn{flex:1 1 30%;padding:9px 7px;font-size:12px}.menu .user-badge{flex:1 0 100%;padding:4px 2px}.card{padding:14px}.stat{padding:13px}.rank-title{font-size:17px}.login-box{padding:26px 22px}}
+@media(max-width:420px){.grid{gap:8px}.stat{padding:11px}.stat b{font-size:19px}.menu .btn{flex:1 1 42%}.big-score{font-size:34px}.modal-content{padding:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+<div id="login" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="login-box">
+    <div class="logo" aria-hidden="true">PA</div>
+    <h1 id="loginTitle">Đội Sao Đỏ Phước An</h1>
+    <p id="loginSubtitle">Đăng nhập hoặc tạo tài khoản</p>
+    <p id="cryptoWarning" class="notice danger-notice hidden">Trình duyệt không hỗ trợ mã hóa mật khẩu an toàn. Hãy mở ứng dụng bằng HTTPS hoặc http://localhost.</p>
+    <div class="auth-switch">
+      <button id="showLoginBtn" class="btn secondary" type="button" data-action="show-login">Đăng nhập</button>
+      <button id="showRegisterBtn" class="btn success" type="button" data-action="show-register">Tạo tài khoản</button>
+    </div>
+    <form id="loginForm" novalidate>
+      <div id="loginFields">
+        <label for="loginUsername">Họ và tên</label>
+        <input id="loginUsername" type="text" maxlength="80" autocomplete="username" placeholder="Nhập họ tên đã đăng ký" required>
+        <label for="loginPassword">Mật khẩu (chỉ gồm số)</label>
+        <div class="password-control"><input id="loginPassword" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Nhập mật khẩu số" required><button class="btn ghost small" type="button" data-action="toggle-password" data-target="loginPassword">Hiện</button></div>
+      </div>
+      <div id="registerFields" class="hidden">
+        <label for="registerName">Họ và tên</label>
+        <input id="registerName" type="text" maxlength="80" autocomplete="name" placeholder="Nhập họ và tên của bạn" required>
+        <label for="registerRole">Chức vụ</label>
+        <select id="registerRole" class="form-control" required>
+          <option value="saodo">Sao Đỏ</option>
+          <option value="gvcn">Giáo viên chủ nhiệm (GVCN)</option>
+          <option value="tongphutrach">Tổng phụ trách</option>
+          <option value="hieutruong">Hiệu trưởng</option>
+        </select>
+        <label for="registerPassword">Mật khẩu (5–20 chữ số)</label>
+        <div class="password-control"><input id="registerPassword" type="password" inputmode="numeric" maxlength="20" autocomplete="new-password" placeholder="Chỉ nhập số" required><button class="btn ghost small" type="button" data-action="toggle-password" data-target="registerPassword">Hiện</button></div>
+        <label for="registerPasswordConfirm">Nhập lại mật khẩu</label>
+        <input id="registerPasswordConfirm" type="password" inputmode="numeric" maxlength="20" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
+        <p id="registerHelp" class="login-help"></p>
+      </div>
+      <div id="mustChangeFields" class="hidden">
+        <p id="mustChangeWho" class="notice"></p>
+        <label for="requiredNewPin">Mật khẩu mới (5–20 chữ số)</label>
+        <input id="requiredNewPin" type="password" inputmode="numeric" maxlength="20" autocomplete="new-password" required>
+        <label for="requiredNewPinConfirm">Nhập lại mật khẩu mới</label>
+        <input id="requiredNewPinConfirm" type="password" inputmode="numeric" maxlength="20" autocomplete="new-password" required>
+      </div>
+      <div class="login-actions"><button id="loginSubmit" class="btn success" type="submit">Đăng nhập</button></div>
+    </form>
+    <p id="loginMsg" class="danger-text" aria-live="polite"></p>
+    <p class="footer-note">Mật khẩu chỉ gồm chữ số. Tài khoản đang lưu trên trình duyệt/thiết bị hiện tại; muốn dùng chung nhiều thiết bị cần máy chủ hoặc cơ sở dữ liệu đồng bộ.</p>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header class="topbar">
+    <div class="brand"><h2>SAO ĐỎ SỐ </h2><small>ỨNG DỤNG QUẢN LÍ THI ĐUA LIÊN ĐỘI </small></div>
+    <nav class="menu" aria-label="Điều hướng chính">
+      <button class="btn" data-section="week">BXH Tuần</button><button class="btn" data-section="month">BXH Tháng</button><button class="btn" data-section="year">BXH Năm</button><button id="scoreNavButton" class="btn success" data-section="score">Chấm điểm</button><button class="btn secondary" data-section="tools">Tiện ích</button><span id="userBadge" class="user-badge"></span><button id="logoutBtn" class="btn secondary" data-action="logout">Đăng xuất</button>
+    </nav>
+  </header>
+  <div id="dataAlert" class="data-banner" aria-live="polite"></div>
+  <div id="stats" class="grid" aria-live="polite"></div>
+  <section id="week" class="section active card" aria-labelledby="weekHeading"></section>
+  <section id="month" class="section card" aria-labelledby="monthHeading"></section>
+  <section id="year" class="section card" aria-labelledby="yearHeading"></section>
+  <section id="score" class="section card" aria-labelledby="scoreHeading"></section>
+  <section id="tools" class="section card" aria-labelledby="toolsHeading"></section>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-content"><button id="closeModalBtn" class="close" type="button" data-action="close-modal" aria-label="Đóng">&times;</button><h2 id="modalTitle"></h2><div id="modalBody"></div></div>
+</div>
+<div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+<input id="restoreFile" class="hidden" type="file" accept=".json,application/json" aria-label="Chọn tệp sao lưu JSON">
+
+<script>
 "use strict";
 
-const PIN_RECORD_KEY = "PHUOCAN_SAODO_PIN_V2";
 const ACCOUNT_KEY = "PHUOCAN_SAODO_ACCOUNTS_V1";
 const SESSION_KEY = "PHUOCAN_SAODO_SESSION_V1";
 const SESSION_IDLE_MS = 30 * 60 * 1000;
 const STORAGE_KEY = "PHUOCAN_SAODO_DATA_V2";
 const LEGACY_KEYS = ["PHUOCAN_SAODO_STABLE_V1", "PHUOCAN_DB"];
 const APP_FORMAT = "PHUOCAN_SAODO_BACKUP";
-const SCHEMA_VERSION = 3;
-const LOPS = ["6A","6B","6C","6D","7A","7B","7C","7D","8A","8B","8C","9A","9B"];
+const SCHEMA_VERSION = 4;
+const LOPS = ["6A","6B","6C","7A","7B","7C","8A","8B","8C","9A","9B","9C"];
 const LOIS = [
   {n:'Không đeo khăn quàng/huy hiệu',d:-5},
   {n:'Không bỏ áo vào quần',d:-5},
@@ -89,6 +290,8 @@ let selectedScoreClass = LOPS[0];
 let currentClass = "";
 let currentHistoryTab = "sessions";
 let currentHistoryDetail = null;
+let selectedMonthId = "";
+let selectedYearId = "";
 let weeklyArchiveState = {level:"weeks",weekId:null,className:null,ruleIndex:null,sessionId:null};
 let saveBusy = false;
 let accountStore = [];
@@ -99,7 +302,6 @@ let loginMode = "login";
 let authBusy = false;
 let sessionLastActivity = 0;
 let lastSessionWrite = 0;
-let legacyPinExists = false;
 let accountMigrationNotice = "";
 
 function isObject(v){return !!v && typeof v === "object" && !Array.isArray(v)}
@@ -146,15 +348,52 @@ function validateDB(candidate,expectedSchemaVersion=SCHEMA_VERSION){
   for(const year of candidate.years){if(!isObject(year)||typeof year.id!=="string"||!year.id||ids.has("y:"+year.id)||!Array.isArray(year.months)||year.months.length!==12)throw new Error("Kỳ năm không hợp lệ.");ids.add("y:"+year.id);validateScoreMap(year.scores,"Năm")}
   return true;
 }
-function adjustWeekBaseline(snapshot){if(!isObject(snapshot?.scores))return;for(const cls of LOPS)snapshot.scores[cls]=safeNumber(snapshot.scores[cls],0)-100}
-function adjustMonthBaseline(month){if(!isObject(month))return;if(Array.isArray(month.weeks))month.weeks.forEach(adjustWeekBaseline);if(isObject(month.scores))for(const cls of LOPS)month.scores[cls]=Array.isArray(month.weeks)?sumWeekScores(month.weeks,cls):safeNumber(month.scores[cls],0)-400}
+function adjustWeekBaseline(snapshot,legacyClasses){
+  if(!isObject(snapshot?.scores))return;
+  for(const cls of LOPS)snapshot.scores[cls]=legacyClasses.has(cls)?safeNumber(snapshot.scores[cls],0)-100:0;
+}
+function adjustMonthBaseline(month,legacyClasses){
+  if(!isObject(month))return;
+  if(Array.isArray(month.weeks))month.weeks.forEach(week=>adjustWeekBaseline(week,legacyClasses));
+  if(isObject(month.scores))for(const cls of LOPS)month.scores[cls]=legacyClasses.has(cls)?(Array.isArray(month.weeks)?sumWeekScores(month.weeks,cls):safeNumber(month.scores[cls],0)-400):0;
+}
+function normalizeClassSet(candidate){
+  const next=deepClone(candidate),oldClasses=isObject(candidate.classes)?candidate.classes:{};
+  next.classes=Object.fromEntries(LOPS.map(cls=>[cls,newClass(safeNumber(oldClasses[cls]?.total,0))]));
+  next.sessions=(candidate.sessions||[]).filter(session=>LOPS.includes(session.className));
+  const keptSessions=new Map(next.sessions.map(session=>[session.id,session]));
+  const scores=map=>Object.fromEntries(LOPS.map(cls=>[cls,safeNumber(map?.[cls],0)]));
+  const week=s=>({...s,scores:scores(s.scores),sessionIds:(s.sessionIds||[]).filter(id=>keptSessions.has(id))});
+  const month=m=>{
+    const weeks=(m.weeks||[]).map(week);
+    const out={...m,weeks,weekIds:weeks.map(w=>w.id),scores:scores(m.scores)};
+    if(weeks.length===4)out.scores=Object.fromEntries(LOPS.map(cls=>[cls,sumWeekScores(weeks,cls)]));
+    return out;
+  };
+  next.weeks=(candidate.weeks||[]).map(week);
+  next.monthQueue=(candidate.monthQueue||[]).map(week);
+  next.months=(candidate.months||[]).map(month);
+  next.years=(candidate.years||[]).map(y=>{
+    const months=(y.months||[]).map(month);
+    const out={...y,months,monthIds:months.map(m=>m.id),scores:scores(y.scores)};
+    if(months.length===12)out.scores=Object.fromEntries(LOPS.map(cls=>[cls,months.reduce((sum,m)=>sum+safeNumber(m.scores?.[cls]),0)]));
+    return out;
+  });
+  return next;
+}
+function migrateSchema3DB(oldDB){
+  if(!isObject(oldDB)||oldDB.schemaVersion!==3)throw new Error("Dữ liệu phiên bản 3 không hợp lệ.");
+  const next=normalizeClassSet(oldDB);next.schemaVersion=SCHEMA_VERSION;validateDB(next);return next;
+}
+
 function migrateSchema2DB(oldDB){
-  validateDB(oldDB,2);const next=deepClone(oldDB);next.schemaVersion=SCHEMA_VERSION;
-  for(const cls of LOPS)next.classes[cls].total=safeNumber(next.classes[cls].total,0)-100;
+  const legacyClasses=new Set(Object.keys(oldDB?.classes||{}).filter(cls=>LOPS.includes(cls)));
+  const normalized=normalizeClassSet(oldDB);validateDB(normalized,2);const next=deepClone(normalized);next.schemaVersion=SCHEMA_VERSION;
+  for(const cls of LOPS)next.classes[cls].total=legacyClasses.has(cls)?safeNumber(next.classes[cls].total,0)-100:0;
   for(const session of next.sessions){if(session.before!==null&&session.before!==undefined&&Number.isFinite(Number(session.before)))session.before=Number(session.before)-100;if(session.after!==null&&session.after!==undefined&&Number.isFinite(Number(session.after)))session.after=Number(session.after)-100}
-  next.weeks.forEach(adjustWeekBaseline);if(Array.isArray(next.monthQueue))next.monthQueue.forEach(adjustWeekBaseline);
-  next.months.forEach(adjustMonthBaseline);
-  for(const year of next.years){if(Array.isArray(year.months))year.months.forEach(adjustMonthBaseline);if(isObject(year.scores))for(const cls of LOPS)year.scores[cls]=Array.isArray(year.months)?year.months.reduce((sum,m)=>sum+safeNumber(m.scores?.[cls],0),0):safeNumber(year.scores[cls],0)-4800}
+  next.weeks.forEach(week=>adjustWeekBaseline(week,legacyClasses));if(Array.isArray(next.monthQueue))next.monthQueue.forEach(week=>adjustWeekBaseline(week,legacyClasses));
+  next.months.forEach(month=>adjustMonthBaseline(month,legacyClasses));
+  for(const year of next.years){if(Array.isArray(year.months))year.months.forEach(month=>adjustMonthBaseline(month,legacyClasses));if(isObject(year.scores))for(const cls of LOPS)year.scores[cls]=legacyClasses.has(cls)?(Array.isArray(year.months)?year.months.reduce((sum,m)=>sum+safeNumber(m.scores?.[cls],0),0):safeNumber(year.scores[cls],0)-4800):0}
   validateDB(next);return next;
 }
 function loadDB(){
@@ -162,7 +401,7 @@ function loadDB(){
   try{storage=window.localStorage}catch(e){loadIssue={type:"storage",message:"Trình duyệt không cho phép truy cập localStorage. Dữ liệu chưa được đọc hoặc lưu."};return defaultDB()}
   try{
     const current=storage.getItem(STORAGE_KEY);lastPersistedRaw=current;
-    if(current!==null){try{const parsed=JSON.parse(current);if(parsed?.schemaVersion===2){const upgraded=migrateSchema2DB(parsed),raw=JSON.stringify(upgraded);try{storage.setItem(STORAGE_KEY,raw);if(storage.getItem(STORAGE_KEY)!==raw)throw new Error("Không xác nhận được dữ liệu nâng cấp.");lastPersistedRaw=raw}catch(e){lastPersistedRaw=current;loadIssue={type:"storage",message:"Đã chuyển dữ liệu sang thang điểm 0 trong bộ nhớ nhưng chưa thể lưu bản nâng cấp. Hãy kiểm tra quyền lưu trữ và tải bản sao lưu.",raw:current}}return upgraded}validateDB(parsed);return parsed}catch(e){loadIssue={type:"corrupt",message:"Dữ liệu phiên bản mới bị lỗi hoặc không hợp lệ. Bản lưu hiện tại chưa bị ghi đè.",raw:current};return defaultDB()}}
+    if(current!==null){try{const parsed=JSON.parse(current);if(parsed?.schemaVersion===2||parsed?.schemaVersion===3){const upgraded=parsed.schemaVersion===2?migrateSchema2DB(parsed):migrateSchema3DB(parsed),raw=JSON.stringify(upgraded);try{storage.setItem(STORAGE_KEY,raw);if(storage.getItem(STORAGE_KEY)!==raw)throw new Error("Không xác nhận được dữ liệu nâng cấp.");lastPersistedRaw=raw}catch(e){lastPersistedRaw=current;loadIssue={type:"storage",message:"Đã nâng cấp dữ liệu trong bộ nhớ nhưng chưa thể lưu bản mới. Hãy kiểm tra quyền lưu trữ và tải bản sao lưu.",raw:current}}return upgraded}validateDB(parsed);return parsed}catch(e){loadIssue={type:"corrupt",message:"Dữ liệu phiên bản mới bị lỗi hoặc không hợp lệ. Bản lưu hiện tại chưa bị ghi đè.",raw:current};return defaultDB()}}
     for(const key of LEGACY_KEYS){const raw=storage.getItem(key);if(raw===null)continue;sourceLegacyKey=key;try{return migrateLegacy(JSON.parse(raw),key)}catch(e){loadIssue={type:"corrupt",message:"Không thể đọc dữ liệu cũ trong “"+key+"”. Bản gốc vẫn còn nguyên; hãy khôi phục từ tệp sao lưu JSON.",raw};return defaultDB()}}
     return defaultDB();
   }catch(e){loadIssue={type:"storage",message:"Không thể đọc dữ liệu trình duyệt. Hãy kiểm tra quyền lưu trữ trước khi tiếp tục."};return defaultDB()}
@@ -185,17 +424,7 @@ function cloneForUpdate(){const next=deepClone(DB);next.revision=(Number(DB.revi
 function toast(message,type="ok"){const box=document.createElement("div");box.className="toast-item "+(type==="danger"?"danger-text":"success-text");box.textContent=String(message);$("toast").appendChild(box);window.setTimeout(()=>box.remove(),3600)}
 function canWrite(){return !loadIssue&&can("scoring")&&canScoreClass(selectedScoreClass)}
 
-function isGoodLessonRule(name){return name==="Một tiết tốt 10 điểm"||name==="Một tiết tốt 9 điểm"}
-function goodLessonCountsFromSessions(sessions){
-  const counts=Object.fromEntries(LOPS.map(l=>[l,0]));
-  for(const session of sessions||[]){if(!LOPS.includes(session.className))continue;for(const detail of session.details||[]){if(isGoodLessonRule(detail.rule))counts[session.className]+=Math.max(0,safeNumber(detail.count,0))}}
-  return counts;
-}
-function goodLessonCountsFromWeeks(weeks){
-  const ids=new Set((weeks||[]).flatMap(week=>Array.isArray(week?.sessionIds)?week.sessionIds:[]));
-  return goodLessonCountsFromSessions(DB.sessions.filter(session=>ids.has(session.id)));
-}
-function rankClasses(scoreMap,goodLessonCounts={}){return [...LOPS].sort((a,b)=>safeNumber(scoreMap[b],0)-safeNumber(scoreMap[a],0)||safeNumber(goodLessonCounts[b],0)-safeNumber(goodLessonCounts[a],0)||LOPS.indexOf(a)-LOPS.indexOf(b))}
+function rankClasses(scoreMap){return [...LOPS].sort((a,b)=>safeNumber(scoreMap[b],0)-safeNumber(scoreMap[a],0)||LOPS.indexOf(a)-LOPS.indexOf(b))}
 function medals(index){return ""}
 function currentWeekKey(date=new Date()){
   const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));const day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-day);const yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1));const week=Math.ceil((((d-yearStart)/86400000)+1)/7);return d.getUTCFullYear()+"-W"+String(week).padStart(2,"0");
@@ -203,6 +432,23 @@ function currentWeekKey(date=new Date()){
 function sumWeekScores(weeks,className){return weeks.reduce((sum,w)=>sum+safeNumber(w.scores?.[className],0),0)}
 function currentMonth(){return DB.months.length?DB.months[DB.months.length-1]:null}
 function currentYear(){return DB.years.length?DB.years[DB.years.length-1]:null}
+function allStoredMonths(){
+  const map=new Map();
+  for(const year of DB.years||[])for(const month of year.months||[])if(month?.id)map.set(month.id,month);
+  for(const month of DB.months||[])if(month?.id)map.set(month.id,month);
+  return [...map.values()].sort((a,b)=>safeNumber(a.number)-safeNumber(b.number));
+}
+function monthDisplayLabel(month){
+  if(!month)return "Chưa có tháng";
+  const n=Math.max(1,safeNumber(month.number,1));
+  return "Tháng "+String(((n-1)%12)+1).padStart(2,"0")+" · Năm "+String(Math.ceil(n/12)).padStart(2,"0");
+}
+function yearDisplayLabel(year){return year?.label||("Năm "+String(safeNumber(year?.number,0)).padStart(2,"0"))}
+function findStoredWeek(id){
+  const live=DB.weeks.find(w=>w.id===id);if(live)return live;
+  for(const month of allStoredMonths()){const found=(month.weeks||[]).find(w=>w.id===id);if(found)return found;}
+  return null;
+}
 function escapedName(className){return escapeHTML(className)}
 
 function renderDataAlert(){
@@ -211,28 +457,57 @@ function renderDataAlert(){
   host.innerHTML='<div class="notice danger-notice"><b>Không thể xác nhận dữ liệu an toàn.</b><br>'+escapeHTML(loadIssue.message)+'<br>Hệ thống đang chặn thao tác ghi để tránh làm mất dữ liệu. Hãy khôi phục một tệp JSON hợp lệ trong mục Tiện ích. '+rawButton+'<button class="btn warning small" data-action="open-tools">Mở Tiện ích</button></div>';
 }
 function renderStats(){
-  const scores={};LOPS.forEach(l=>scores[l]=DB.classes[l].total);const activeList=DB.sessions.filter(s=>s.periodId===DB.activeWeek.id);const ordered=rankClasses(scores,goodLessonCountsFromSessions(activeList));const activeSessions=activeList.length;const monthProgress=DB.meta.closedWeeksTotal%4;const top=ordered[0];
+  const scores={};LOPS.forEach(l=>scores[l]=DB.classes[l].total);const ordered=rankClasses(scores);const activeSessions=DB.sessions.filter(s=>s.periodId===DB.activeWeek.id).length;const monthProgress=DB.meta.closedWeeksTotal%4;const top=ordered[0];
   $("stats").innerHTML='<div class="stat"><span class="muted">Dẫn đầu tuần</span><b>'+escapedName(top)+'</b><small>'+safeNumber(DB.classes[top].total)+' điểm</small></div><div class="stat"><span class="muted">Phiên kỳ hiện tại</span><b>'+activeSessions+'</b><small>Tuần '+DB.activeWeek.number+'</small></div><div class="stat"><span class="muted">Tiến độ tháng</span><b>'+monthProgress+'/4 tuần</b><small>'+DB.meta.monthsCreatedTotal+' kỳ tháng đã chốt</small></div><div class="stat"><span class="muted">Lớp quản lý</span><b>'+LOPS.length+'</b><small>Điểm khởi đầu: 0 điểm/lớp</small></div>';
 }
 function renderRank(){
-  const currentSessions=DB.sessions.filter(s=>s.periodId===DB.activeWeek.id);const goodCounts=goodLessonCountsFromSessions(currentSessions);const rows=rankClasses(Object.fromEntries(LOPS.map(l=>[l,DB.classes[l].total])),goodCounts);
+  const rows=rankClasses(Object.fromEntries(LOPS.map(l=>[l,DB.classes[l].total])));
   const alreadyClosed=DB.weeks.some(w=>w.activePeriodId===DB.activeWeek.id);
-  let html='<div class="rank-title" id="weekHeading">BẢNG XẾP HẠNG TUẦN</div><div class="notice">Kỳ tuần đang mở: <b>Tuần '+DB.activeWeek.number+'</b> · '+DB.sessions.filter(s=>s.periodId===DB.activeWeek.id).length+' phiên đã lưu. Mỗi kỳ tuần của ứng dụng chỉ chốt một lần; sau khi chốt, hệ thống tự mở kỳ tuần mới và đặt điểm các lớp về 0. Nếu bằng điểm, lớp có nhiều tiết tốt 10/9 điểm hơn đứng trước.</div>';
+  let html='<div class="rank-title" id="weekHeading">BẢNG XẾP HẠNG TUẦN</div><div class="notice">Kỳ tuần đang mở: <b>Tuần '+DB.activeWeek.number+'</b> · '+DB.sessions.filter(s=>s.periodId===DB.activeWeek.id).length+' phiên đã lưu. Mỗi kỳ tuần của ứng dụng chỉ chốt một lần; sau khi chốt, hệ thống tự mở kỳ tuần mới và đặt điểm các lớp về 0.</div>';
   if(alreadyClosed)html+='<div class="notice success-notice">Kỳ tuần này đã được chốt. Hệ thống đã chuyển sang kỳ tuần tiếp theo.</div>';
-  html+='<div class="toolbar"><input id="weekSearch" type="search" placeholder="Tìm kiếm lớp..." aria-label="Tìm kiếm lớp">'+(can("exportCSV")?'<button class="btn secondary" data-action="export-week">Xuất BXH CSV</button>':'')+'<button class="btn secondary" data-action="open-weekly-archive">Lịch sử tuần đã chốt</button><span class="toolbar-spacer"></span>'+(can("closeWeek")&&!alreadyClosed?'<button class="btn warning" data-action="close-week">CHỐT TUẦN MỚI</button>':'')+'</div><div class="table-wrap"><table id="weekTable"><thead><tr><th>Hạng</th><th>Lớp</th><th>Điểm BXH</th><th>Tiết tốt</th><th>Phiên kỳ này</th><th>Lịch sử</th></tr></thead><tbody>';
-  rows.forEach((l,i)=>{const medal=medals(i);const count=DB.sessions.filter(s=>s.periodId===DB.activeWeek.id&&s.className===l).length;html+='<tr><td class="'+(i===0?'rank-1':'')+'">'+(medal?'<span class="medal">'+medal+'</span> ':'')+(i+1)+'</td><td><b>'+escapedName(l)+'</b></td><td><b class="'+(DB.classes[l].total>0?'':'minus')+'">'+safeNumber(DB.classes[l].total)+'</b></td><td>'+safeNumber(goodCounts[l])+'</td><td>'+count+'</td><td><button class="btn secondary small" data-action="open-history" data-class="'+l+'">Xem chi tiết</button></td></tr>'});
+  html+='<div class="toolbar"><input id="weekSearch" type="search" placeholder="Tìm kiếm lớp..." aria-label="Tìm kiếm lớp">'+(can("exportCSV")?'<button class="btn secondary" data-action="export-week">Xuất BXH CSV</button>':'')+'<button class="btn secondary" data-action="open-weekly-archive">Lịch sử tuần đã chốt</button><span class="toolbar-spacer"></span>'+(can("closeWeek")&&!alreadyClosed?'<button class="btn warning" data-action="close-week">CHỐT TUẦN MỚI</button>':'')+'</div><div class="table-wrap"><table id="weekTable"><thead><tr><th>Hạng</th><th>Lớp</th><th>Điểm BXH</th><th>Phiên kỳ này</th><th>Lịch sử</th></tr></thead><tbody>';
+  rows.forEach((l,i)=>{const medal=medals(i);const count=DB.sessions.filter(s=>s.periodId===DB.activeWeek.id&&s.className===l).length;html+='<tr><td class="'+(i===0?'rank-1':'')+'">'+(medal?'<span class="medal">'+medal+'</span> ':'')+(i+1)+'</td><td><b>'+escapedName(l)+'</b></td><td><b class="'+(DB.classes[l].total>0?'':'minus')+'">'+safeNumber(DB.classes[l].total)+'</b></td><td>'+count+'</td><td><button class="btn secondary small" data-action="open-history" data-class="'+l+'">Xem chi tiết</button></td></tr>'});
   html+='</tbody></table></div><p class="footer-note">Số phiên chấm không làm tăng số tuần. Việc chốt tuần là thao tác riêng và có xác nhận.</p>';$(("week")).innerHTML=html;
 }
 function renderPeriodRank(type){
-  const isMonth=type==="month";const period=isMonth?currentMonth():currentYear();const list=isMonth?DB.months:DB.years;const label=period?period.label:(isMonth?"Chưa có kỳ tháng":"Chưa có kỳ năm");const scoreMap=period?period.scores:Object.fromEntries(LOPS.map(l=>[l,0]));const goodCounts=period?(isMonth?goodLessonCountsFromWeeks(period.weeks):goodLessonCountsFromWeeks(period.months.flatMap(m=>m.weeks||[]))):Object.fromEntries(LOPS.map(l=>[l,0]));const rows=rankClasses(scoreMap,goodCounts);const title=isMonth?"BẢNG XẾP HẠNG THÁNG":"BẢNG XẾP HẠNG NĂM";const id=isMonth?"month":"year";const heading=isMonth?"monthHeading":"yearHeading";const exp=isMonth?"export-month":"export-year";
-  let html='<div class="rank-title" id="'+heading+'">'+title+'</div><div class="notice">Đang hiển thị: <b>'+escapeHTML(label)+'</b> · '+list.length+' kỳ được lưu. '+(isMonth?'Một kỳ tháng được tạo sau 4 tuần toàn trường đã chốt.':'Một kỳ năm được tạo sau 12 kỳ tháng toàn trường.')+' Nếu bằng điểm, ưu tiên lớp có nhiều tiết tốt 10/9 điểm hơn.</div><div class="toolbar">'+(can("exportCSV")?'<button class="btn secondary" data-action="'+exp+'">Xuất BXH '+(isMonth?'tháng':'năm')+'</button>':'')+(isMonth?'<button class="btn secondary" data-action="open-weekly-archive">Xem lịch sử tuần</button>':'')+'</div>';
-  if(!period)html+='<div class="empty">Chưa có dữ liệu kỳ '+(isMonth?'tháng':'năm')+' mới. Dữ liệu tháng/năm của phiên bản cũ vẫn nằm trong lịch sử lưu trữ.</div>';
-  html+='<div class="table-wrap"><table><thead><tr><th>Hạng</th><th>Lớp</th><th>Điểm '+(isMonth?'tháng':'năm')+'</th><th>Tiết tốt</th><th>Số kỳ đã lưu</th></tr></thead><tbody>';
-  rows.forEach((l,i)=>{html+='<tr><td>'+(medals(i)?'<span class="medal">'+medals(i)+'</span> ':'')+(i+1)+'</td><td><b>'+escapedName(l)+'</b></td><td><b>'+ (period?safeNumber(period.scores[l]):"—")+'</b></td><td>'+safeNumber(goodCounts[l])+'</td><td>'+ (isMonth?DB.meta.monthsCreatedTotal:DB.meta.yearsCreatedTotal)+'</td></tr>'});
+  const isMonth=type==="month",id=isMonth?"month":"year",heading=isMonth?"monthHeading":"yearHeading";
+  const list=isMonth?allStoredMonths():[...(DB.years||[])].sort((a,b)=>a.number-b.number);
+  if(isMonth){if(!list.some(x=>x.id===selectedMonthId))selectedMonthId=list.length?list[list.length-1].id:"";}
+  else if(!list.some(x=>x.id===selectedYearId))selectedYearId=list.length?list[list.length-1].id:"";
+  const period=list.find(x=>x.id===(isMonth?selectedMonthId:selectedYearId))||null;
+  const scoreMap=period?period.scores:Object.fromEntries(LOPS.map(l=>[l,0]));
+  const rows=rankClasses(scoreMap),title=isMonth?"BẢNG XẾP HẠNG THÁNG":"BẢNG XẾP HẠNG NĂM";
+  const periodOptions=list.map(x=>'<option value="'+escapeHTML(x.id)+'" '+(period?.id===x.id?'selected':'')+'>'+(isMonth?escapeHTML(monthDisplayLabel(x)):escapeHTML(yearDisplayLabel(x)))+'</option>').join("");
+  let html='<div class="rank-title" id="'+heading+'">'+title+'</div>';
+  html+='<div class="notice">'+(isMonth?'Chọn một tháng để xem bảng điểm và đủ 4 tuần đã chốt.':'Chọn một năm để xem bảng điểm và các tháng từ 01 đến 12.')+' Dữ liệu hiện lưu: <b>'+list.length+'</b> kỳ.</div>';
+  html+='<div class="toolbar"><label for="periodSelect"><b>'+(isMonth?'Tháng':'Năm')+':</b></label><select id="periodSelect" class="form-control" data-role="'+(isMonth?'month':'year')+'" '+(!list.length?'disabled':'')+'>'+periodOptions+'</select>';
+  if(can("exportCSV"))html+='<button class="btn secondary" data-action="'+(isMonth?'export-month':'export-year')+'">Xuất BXH '+(isMonth?'tháng':'năm')+'</button>';
+  if(isMonth)html+='<button class="btn secondary" data-action="open-weekly-archive">Lịch sử tuần</button>';
+  html+='</div>';
+  if(!period){html+='<div class="empty">Chưa có dữ liệu '+(isMonth?'tháng':'năm')+' được chốt. Sau khi chốt đủ '+(isMonth?'4 tuần':'12 tháng')+', hệ thống sẽ tự tạo kỳ.</div>';$(id).innerHTML=html;return;}
+  html+='<div class="notice">Đang xem: <b>'+escapeHTML(isMonth?monthDisplayLabel(period):yearDisplayLabel(period))+'</b> · '+(isMonth?'Tổng điểm tháng bằng tổng điểm của 4 tuần.':'Tổng điểm năm bằng tổng điểm của 12 tháng.')+'</div>';
+  html+='<div class="table-wrap"><table><thead><tr><th>Hạng</th><th>Lớp</th><th>Điểm '+(isMonth?'tháng':'năm')+'</th><th>Chu kỳ</th></tr></thead><tbody>';
+  rows.forEach((l,i)=>{html+='<tr><td>'+(i+1)+'</td><td><b>'+escapedName(l)+'</b></td><td><b class="'+(safeNumber(scoreMap[l])<0?'minus':'')+'">'+safeNumber(scoreMap[l])+'</b></td><td>'+(isMonth?'4 tuần':'12 tháng')+'</td></tr>';});
   html+='</tbody></table></div>';
-  if(period){html+='<div class="notice">'+(isMonth?'Tuần thuộc kỳ tháng này':'Các tháng thuộc kỳ năm này')+': '+(isMonth?period.weeks.map(w=>escapeHTML(w.label)).join(' · '):period.months.map(m=>escapeHTML(m.label)).join(' · '))+'</div>'}
-  html+='<p class="footer-note">Điểm tháng là tổng điểm 4 tuần đã chốt; điểm năm là tổng điểm 12 kỳ tháng. Các kỳ cũ được giữ tối đa '+(isMonth?'12 tháng':'5 năm')+' gần nhất.</p>';$(id).innerHTML=html;
+  if(isMonth){
+    const weeks=[...(period.weeks||[])].sort((a,b)=>safeNumber(a.number)-safeNumber(b.number));
+    html+='<h3>Chi tiết 4 tuần của '+escapeHTML(monthDisplayLabel(period))+'</h3>';
+    html+=weeks.length?'<div class="table-wrap"><table><thead><tr><th>Tuần trong tháng</th><th>Tuần lịch</th><th>Ngày chốt</th><th>Điểm cao nhất</th><th></th></tr></thead><tbody>'+weeks.map((w,i)=>{
+      const winner=rankClasses(w.scores)[0],top=winner?winner+" · "+safeNumber(w.scores[winner])+" điểm":"—";
+      return '<tr><td><b>Tuần '+(i+1)+'</b></td><td>'+escapeHTML(w.weekKey||"—")+'</td><td>'+escapeHTML(displayDate(w.closedAt))+'</td><td>'+escapeHTML(top)+'</td><td><button class="btn secondary small" data-action="archive-open-week" data-id="'+escapeHTML(w.id)+'">Xem BXH và chi tiết tuần</button></td></tr>';
+    }).join("")+'</tbody></table></div>':'<div class="empty">Kỳ tháng này chưa có ảnh chụp 4 tuần đầy đủ.</div>';
+  }else{
+    const months=[...(period.months||[])].sort((a,b)=>safeNumber(a.number)-safeNumber(b.number));
+    html+='<h3>12 tháng của '+escapeHTML(yearDisplayLabel(period))+'</h3>';
+    html+=months.length?'<div class="table-wrap"><table><thead><tr><th>Tháng</th><th>Lớp dẫn đầu tháng</th><th>Tổng điểm</th><th></th></tr></thead><tbody>'+months.map(m=>{
+      const winner=rankClasses(m.scores)[0];
+      return '<tr><td><b>'+escapeHTML(monthDisplayLabel(m))+'</b></td><td>'+escapeHTML(winner||"—")+'</td><td>'+safeNumber(m.scores?.[winner]??0)+'</td><td><button class="btn secondary small" data-action="select-month-from-year" data-id="'+escapeHTML(m.id)+'">Xem 4 tuần</button></td></tr>';
+    }).join("")+'</tbody></table></div>':'<div class="empty">Năm này chưa lưu đủ 12 tháng.</div>';
+  }
+  html+='<p class="footer-note">Hệ thống giữ tối đa 12 tháng gần nhất và 5 kỳ năm gần nhất. Các tuần nằm trong từng tháng vẫn được lưu kèm để xem lại.</p>';
+  $(id).innerHTML=html;
 }
+
 function renderMonthRank(){renderPeriodRank("month")}
 function renderYearRank(){renderPeriodRank("year")}
 
@@ -308,8 +583,8 @@ function closeWeek(){
     candidate.monthQueue=[];
   }
   if(createdMonth&&candidate.meta.monthsCreatedTotal%12===0){const lastTwelve=candidate.months.slice(-12);if(lastTwelve.length===12){const yearNo=candidate.meta.yearsCreatedTotal+1;createdYear={id:newId("year"),number:yearNo,label:"Kỳ năm "+String(yearNo).padStart(2,"0"),createdAt:new Date().toISOString(),monthIds:lastTwelve.map(m=>m.id),months:deepClone(lastTwelve),scores:Object.fromEntries(LOPS.map(l=>[l,lastTwelve.reduce((sum,m)=>sum+safeNumber(m.scores[l]),0)]))};candidate.years.push(createdYear);candidate.meta.yearsCreatedTotal=yearNo;while(candidate.years.length>5)candidate.years.shift();}}
-  while(candidate.weeks.length>260)candidate.weeks.shift();LOPS.forEach(l=>candidate.classes[l].total=0);candidate.activeWeek={id:newId("week_live"),number:weekNo+1,startedAt:new Date().toISOString()};
-  const ok=saveAndRender(candidate);saveBusy=false;if(!ok)return false;let message="Đã chốt tuần "+weekNo+" cho toàn trường; điểm 13 lớp đã trở về 0.";if(createdMonth)message+=" Đã tạo "+createdMonth.label+".";if(createdYear)message+=" Đã tạo "+createdYear.label+".";if(monthCycleSkipped)message+=" Chu kỳ tháng cũ chưa đủ 4 tuần nên được bỏ qua; 4 tuần tiếp theo sẽ tạo kỳ tháng mới.";toast(message);return true;
+  while(candidate.weeks.length>35)candidate.weeks.shift();LOPS.forEach(l=>candidate.classes[l].total=0);candidate.activeWeek={id:newId("week_live"),number:weekNo+1,startedAt:new Date().toISOString()};
+  const ok=saveAndRender(candidate);saveBusy=false;if(!ok)return false;let message="Đã chốt tuần "+weekNo+" cho toàn trường; điểm 12 lớp đã trở về 0.";if(createdMonth)message+=" Đã tạo "+createdMonth.label+".";if(createdYear)message+=" Đã tạo "+createdYear.label+".";if(monthCycleSkipped)message+=" Chu kỳ tháng cũ chưa đủ 4 tuần nên được bỏ qua; 4 tuần tiếp theo sẽ tạo kỳ tháng mới.";toast(message);return true;
 }
 
 function getLegacyRoot(){const original=DB.legacy?.original;if(!isObject(original))return null;return isObject(original.data)?original.data:original}
@@ -373,15 +648,15 @@ function deleteClosedWeek(id){
   return true;
 }
 function renderWeeklyArchive(){
-  const state=weeklyArchiveState;let html="";const week=state.weekId?DB.weeks.find(w=>w.id===state.weekId):null;
+  const state=weeklyArchiveState;let html="";const week=state.weekId?findStoredWeek(state.weekId):null;
   if(state.level==="weeks"){
-    $("modalTitle").textContent="Lịch sử tuần đã chốt";const weeks=[...DB.weeks].sort((a,b)=>b.number-a.number);html='<h3>Cấp 1 · Danh sách tuần đã chốt</h3><div class="notice">Danh sách giữ tối đa 260 ảnh chụp tuần gần nhất; hiện giữ '+weeks.length+' ảnh trong tổng số '+DB.meta.closedWeeksTotal+' tuần đã chốt. Phiên chấm gốc không bị xóa và vẫn có trong bản sao lưu JSON. Lịch sử cũ hơn có thể còn trong các kỳ tháng/năm đã lưu.</div>';
+    $("modalTitle").textContent="Lịch sử tuần đã chốt";const weeks=[...DB.weeks].sort((a,b)=>b.number-a.number);html='<h3>Cấp 1 · Danh sách tuần đã chốt</h3><div class="notice">Danh sách có tối đa 35 ảnh chụp tuần gần nhất; hiện giữ '+weeks.length+' ảnh trong tổng số '+DB.meta.closedWeeksTotal+' tuần đã chốt. Phiên chấm gốc không bị xóa và vẫn có trong bản sao lưu JSON. Ảnh chụp cũ hơn phạm vi giữ có thể không còn trong danh sách BXH tuần.</div>';
     html+=weeks.length?'<div class="table-wrap"><table><thead><tr><th>Tuần</th><th>Tuần lịch</th><th>Ngày chốt</th><th>Người chốt</th><th>Trạng thái</th><th>Lớp trong ảnh</th><th></th></tr></thead><tbody>'+weeks.map(w=>'<tr><td><b>'+escapeHTML(w.label)+'</b></td><td>'+escapeHTML(w.weekKey||"—")+'</td><td>'+escapeHTML(displayDate(w.closedAt))+'</td><td>'+escapeHTML(w.closedBy?.displayName||"Không rõ")+'</td><td><span class="success-text">Đã lưu · Đã chốt</span></td><td>'+LOPS.length+'</td><td><button class="btn secondary small" data-action="archive-open-week" data-id="'+escapeHTML(w.id)+'">Mở BXH tuần</button>'+(can("closeWeek")?'<button class="btn danger small" data-action="delete-closed-week" data-id="'+escapeHTML(w.id)+'">Xóa tuần</button>':'')+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">Chưa có tuần nào được chốt.</div>';
   }else if(!week){
     $("modalTitle").textContent="Lịch sử tuần đã chốt";html='<div class="notice danger-notice">Không tìm thấy ảnh chụp tuần trong phạm vi lịch sử hiện đang giữ.</div><button class="btn secondary" data-action="archive-back-weeks">← Danh sách tuần</button>';
   }else if(state.level==="ranking"){
-    $("modalTitle").textContent="Lịch sử tuần · "+week.label;const goodCounts=goodLessonCountsFromWeeks([week]);const ordered=rankClasses(week.scores,goodCounts);html='<h3>Cấp 2 · BXH đã lưu · '+escapeHTML(week.label)+'</h3><div class="notice">Tuần lịch '+escapeHTML(week.weekKey)+' · Chốt '+escapeHTML(displayDate(week.closedAt))+' · Người chốt '+escapeHTML(week.closedBy?.displayName||"Không rõ")+' · Ảnh chụp read-only của đủ '+LOPS.length+' lớp.</div><div class="toolbar"><button class="btn secondary" data-action="archive-back-weeks">← Danh sách tuần</button><input id="archiveClassSearch" type="search" placeholder="Tìm lớp trong BXH tuần này" aria-label="Tìm kiếm lớp trong tuần"></div><div class="table-wrap"><table id="archiveRankTable"><thead><tr><th>Hạng</th><th>Lớp</th><th>Tổng điểm tuần</th><th>Tiết tốt</th><th>Phiên trong tuần</th><th></th></tr></thead><tbody>';
-    ordered.forEach((cls,i)=>{const count=weekArchiveSessions(week,cls).length;html+='<tr><td>'+(medals(i)?'<span class="medal">'+medals(i)+'</span> ':'')+(i+1)+'</td><td><b>'+escapeHTML(cls)+'</b></td><td><b class="'+(safeNumber(week.scores[cls])<0?'minus':'')+'">'+safeNumber(week.scores[cls])+'</b></td><td>'+safeNumber(goodCounts[cls])+'</td><td>'+count+'</td><td><button class="btn secondary small" data-action="archive-open-class" data-id="'+escapeHTML(week.id)+'" data-class="'+escapeHTML(cls)+'">Xem chi tiết</button></td></tr>'});html+='</tbody></table></div>';
+    $("modalTitle").textContent="Lịch sử tuần · "+week.label;const ordered=rankClasses(week.scores);html='<h3>Cấp 2 · BXH đã lưu · '+escapeHTML(week.label)+'</h3><div class="notice">Tuần lịch '+escapeHTML(week.weekKey)+' · Chốt '+escapeHTML(displayDate(week.closedAt))+' · Người chốt '+escapeHTML(week.closedBy?.displayName||"Không rõ")+' · Ảnh chụp read-only của đủ '+LOPS.length+' lớp.</div><div class="toolbar"><button class="btn secondary" data-action="archive-back-weeks">← Danh sách tuần</button><input id="archiveClassSearch" type="search" placeholder="Tìm lớp trong BXH tuần này" aria-label="Tìm kiếm lớp trong tuần"></div><div class="table-wrap"><table id="archiveRankTable"><thead><tr><th>Hạng</th><th>Lớp</th><th>Tổng điểm tuần</th><th>Phiên trong tuần</th><th></th></tr></thead><tbody>';
+    ordered.forEach((cls,i)=>{const count=weekArchiveSessions(week,cls).length;html+='<tr><td>'+(medals(i)?'<span class="medal">'+medals(i)+'</span> ':'')+(i+1)+'</td><td><b>'+escapeHTML(cls)+'</b></td><td><b class="'+(safeNumber(week.scores[cls])<0?'minus':'')+'">'+safeNumber(week.scores[cls])+'</b></td><td>'+count+'</td><td><button class="btn secondary small" data-action="archive-open-class" data-id="'+escapeHTML(week.id)+'" data-class="'+escapeHTML(cls)+'">Xem chi tiết</button></td></tr>'});html+='</tbody></table></div>';
   }else if(state.level==="class"&&LOPS.includes(state.className)){
     const cls=state.className,sessions=weekArchiveSessions(week,cls),end=safeNumber(week.scores[cls],0),start=sessions.length?safeNumber(sessions[0].before,0):0,added=sessions.reduce((sum,x)=>sum+x.details.reduce((n,d)=>n+Math.max(0,safeNumber(d.point)),0),0),deducted=sessions.reduce((sum,x)=>sum+x.details.reduce((n,d)=>n+Math.min(0,safeNumber(d.point)),0),0);$("modalTitle").textContent="Lịch sử tuần · "+week.label+" · Lớp "+cls;
     html='<h3>Cấp 3 · Tổng hợp lớp '+escapeHTML(cls)+' · '+escapeHTML(week.label)+'</h3><div class="notice">Tuần lịch '+escapeHTML(week.weekKey)+' · Ngày chốt '+escapeHTML(displayDate(week.closedAt))+' · Dữ liệu chỉ đọc, lấy từ các phiên được tuần này tham chiếu.</div><button class="btn secondary" data-action="archive-back-ranking">← BXH tuần</button><div class="grid archive-stats"><div class="stat"><span class="muted">Điểm đầu tuần</span><b>'+start+'</b></div><div class="stat"><span class="muted">Tổng điểm cộng</span><b class="plus">+'+added+'</b></div><div class="stat"><span class="muted">Tổng điểm trừ</span><b class="minus">'+deducted+'</b></div><div class="stat"><span class="muted">Điểm cuối tuần</span><b>'+end+'</b></div></div><h4>Tổng hợp theo tiêu chí · mọi phiên trong tuần</h4><div class="table-wrap"><table><thead><tr><th>Vi phạm/thành tích</th><th>Tổng số lần</th><th>Tổng điểm</th><th>Số phiên ghi nhận</th><th></th></tr></thead><tbody>';
@@ -398,15 +673,15 @@ function renderWeeklyArchive(){
 }
 function renderTools(){
   const count=DB.sessions.length;const state=loadIssue?'<span class="danger-text">Chưa xác nhận an toàn</span>':'<span class="success-text">Đang hoạt động</span>';const cards=[];
-  if(can("backup"))cards.push('<div class="stat tool-card"><b>Sao lưu dữ liệu</b><p class="muted">Tải JSON dữ liệu điểm; tệp không chứa mã PIN hoặc hash tài khoản.</p><button class="btn success" data-action="backup-json" '+(!canWrite()?'disabled':'')+'>Tải file sao lưu (.JSON)</button></div>');
+  if(can("backup"))cards.push('<div class="stat tool-card"><b>Sao lưu dữ liệu</b><p class="muted">Tải JSON dữ liệu điểm; tệp không chứa mật khẩu hoặc hash tài khoản.</p><button class="btn success" data-action="backup-json" '+(!canWrite()?'disabled':'')+'>Tải file sao lưu (.JSON)</button></div>');
   if(can("restore"))cards.push('<div class="stat tool-card"><b>Khôi phục dữ liệu</b><p class="muted">Kiểm tra cấu trúc trước khi ghi đè dữ liệu điểm; tài khoản không bị thay đổi.</p><button class="btn secondary" data-action="choose-restore">Chọn tệp JSON</button><p class="footer-note">Hỗ trợ tệp sao lưu phiên bản này và cấu trúc cũ TH &amp; THCS PHƯỚC AN.</p></div>');
   if(can("exportCSV"))cards.push('<div class="stat tool-card"><b>Xuất báo cáo Word</b><p class="muted">Tạo báo cáo trình bày đẹp gồm bảng xếp hạng, lịch sử tuần và các phiên chấm để mở bằng Microsoft Word.</p><button class="btn" data-action="export-word">Tải báo cáo Word</button><button class="btn secondary small" data-action="export-all">Xuất CSV dữ liệu</button></div>');
-  if(can("changeOwnPIN"))cards.push('<div class="stat tool-card"><b>Tài khoản của tôi</b><p class="muted">Đổi mã PIN của tài khoản đang đăng nhập.</p><button class="btn secondary" data-action="own-pin">Đổi mã PIN</button></div>');
-  if(can("manageAccounts"))cards.push('<div class="stat tool-card"><b>Quản lý tài khoản</b><p class="muted">Tạo, sửa vai trò, khóa, đặt lại mã PIN hoặc xóa tài khoản.</p><button class="btn secondary" data-action="manage-accounts">Mở quản lý tài khoản</button></div>');
+  if(can("changeOwnPIN"))cards.push('<div class="stat tool-card"><b>Tài khoản của tôi</b><p class="muted">Đổi mật khẩu của tài khoản đang đăng nhập.</p><button class="btn secondary" data-action="own-pin">Đổi mật khẩu</button></div>');
+  if(can("manageAccounts"))cards.push('<div class="stat tool-card"><b>Quản lý tài khoản</b><p class="muted">Tạo, sửa vai trò, khóa, đặt lại mật khẩu hoặc xóa tài khoản.</p><button class="btn secondary" data-action="manage-accounts">Mở quản lý tài khoản</button></div>');
   if(can("reset"))cards.push('<div class="stat tool-card"><b>Đặt lại hệ thống</b><p class="muted">Chỉ xóa dữ liệu điểm trên trình duyệt này; không xóa tài khoản.</p><button class="btn danger" data-action="reset-all" '+(!canWrite()?'disabled':'')+'>Xóa tất cả dữ liệu điểm</button></div>');
   if(can("integrity"))cards.push('<div class="stat tool-card"><b>Kiểm tra cấu trúc dữ liệu</b><p class="muted">Lớp: '+LOPS.length+' · Phiên mới: '+count+' · Tuần đã chốt: '+DB.meta.closedWeeksTotal+' · Tháng: '+DB.meta.monthsCreatedTotal+' · Năm: '+DB.meta.yearsCreatedTotal+'</p><p class="muted">Trạng thái lưu trữ: '+state+'</p><button class="btn secondary" data-action="integrity">Kiểm tra toàn vẹn</button></div>');
   const accountWarning=accountIssue?'<div class="notice danger-notice">'+escapeHTML(accountIssue.message)+'</div>':'';
-  $("tools").innerHTML='<div class="rank-title" id="toolsHeading">Trung tâm quản trị và tiện ích</div>'+accountWarning+'<div class="tool-grid">'+cards.join("")+'</div><div class="notice danger-notice"><b>Cảnh báo bảo mật quan trọng:</b> Đây là ứng dụng tĩnh, tài khoản và phân quyền chỉ ngăn thao tác nhầm trên giao diện. Người có quyền truy cập trình duyệt/DevTools vẫn có thể đọc hoặc sửa localStorage. Tài khoản chỉ có hiệu lực trên thiết bị/trình duyệt hiện tại; không có máy chủ, đồng bộ hoặc bảo mật thật sự. Hãy dùng HTTPS và không dùng mã PIN quan trọng ở nơi khác.</div><div class="notice"><b>Lưu trữ dữ liệu điểm:</b> Dữ liệu nằm trong localStorage của trình duyệt/thiết bị hiện tại. Sao lưu định kỳ. Reset chỉ xóa dữ liệu điểm, không xóa tài khoản.</div>';
+  $("tools").innerHTML='<div class="rank-title" id="toolsHeading">Trung tâm quản trị và tiện ích</div>'+accountWarning+'<div class="tool-grid">'+cards.join("")+'</div><div class="notice danger-notice"><b>Cảnh báo bảo mật quan trọng:</b> Đây là ứng dụng tĩnh, tài khoản và phân quyền chỉ ngăn thao tác nhầm trên giao diện. Người có quyền truy cập trình duyệt/DevTools vẫn có thể đọc hoặc sửa localStorage. Tài khoản chỉ có hiệu lực trên thiết bị/trình duyệt hiện tại; không có máy chủ, đồng bộ hoặc bảo mật thật sự. Hãy dùng HTTPS và không dùng mật khẩu quan trọng ở nơi khác.</div><div class="notice"><b>Lưu trữ dữ liệu điểm:</b> Dữ liệu nằm trong localStorage của trình duyệt/thiết bị hiện tại. Sao lưu định kỳ. Reset chỉ xóa dữ liệu điểm, không xóa tài khoản.</div>';
 }
 
 function updateRoleUI(){
@@ -427,20 +702,20 @@ function renderAll(){updateRoleUI();renderDataAlert();renderStats();renderRank()
 
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1200)}
 function csvDownload(rows,name){const csv="\uFEFF"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n");downloadBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),name)}
-function exportRanking(type){if(!can("exportCSV")){deny();return}const month=currentMonth(),year=currentYear();const source=type==="week"?Object.fromEntries(LOPS.map(l=>[l,DB.classes[l].total])):type==="month"?(month?.scores||Object.fromEntries(LOPS.map(l=>[l,0]))):(year?.scores||Object.fromEntries(LOPS.map(l=>[l,0])));const goodCounts=type==="week"?goodLessonCountsFromSessions(DB.sessions.filter(s=>s.periodId===DB.activeWeek.id)):type==="month"?goodLessonCountsFromWeeks(month?.weeks||[]):goodLessonCountsFromWeeks(year?.months?.flatMap(m=>m.weeks||[])||[]);const rows=[["Hạng","Lớp","Điểm "+(type==="week"?"tuần":type==="month"?"tháng":"năm"),"Tiết tốt"]];rankClasses(source,goodCounts).forEach((l,i)=>rows.push([i+1,l,safeNumber(source[l]),safeNumber(goodCounts[l])]));csvDownload(rows,"BXH_"+type+"_"+dateStamp()+".csv")}
+function exportRanking(type){if(!can("exportCSV")){deny();return}const source=type==="week"?Object.fromEntries(LOPS.map(l=>[l,DB.classes[l].total])):type==="month"?(currentMonth()?.scores||Object.fromEntries(LOPS.map(l=>[l,0]))):(currentYear()?.scores||Object.fromEntries(LOPS.map(l=>[l,0])));const rows=[["Hạng","Lớp","Điểm "+(type==="week"?"tuần":type==="month"?"tháng":"năm")]];rankClasses(source).forEach((l,i)=>rows.push([i+1,l,safeNumber(source[l])]));csvDownload(rows,"BXH_"+type+"_"+dateStamp()+".csv")}
 function exportAllWord(){
   if(!can("exportCSV")){deny();return}
   const now=localDateTime(), currentScores=Object.fromEntries(LOPS.map(l=>[l,DB.classes[l].total]));
-  const scoreTable=(title,scores,periodLabel,goodCounts)=>'<section><h2>'+escapeHTML(title)+'</h2><table><thead><tr><th>Hạng</th><th>Lớp</th><th>Điểm</th><th>Tiết tốt</th><th>Ghi chú</th></tr></thead><tbody>'+rankClasses(scores,goodCounts).map((l,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+escapeHTML(l)+'</b></td><td class="score">'+safeNumber(scores[l])+'</td><td>'+safeNumber(goodCounts?.[l]) +'</td><td>'+escapeHTML(periodLabel||'')+'</td></tr>').join('')+'</tbody></table></section>';
+  const scoreTable=(title,scores,periodLabel)=>'<section><h2>'+escapeHTML(title)+'</h2><table><thead><tr><th>Hạng</th><th>Lớp</th><th>Điểm</th><th>Ghi chú</th></tr></thead><tbody>'+rankClasses(scores).map((l,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+escapeHTML(l)+'</b></td><td class="score">'+safeNumber(scores[l])+'</td><td>'+escapeHTML(periodLabel||'')+'</td></tr>').join('')+'</tbody></table></section>';
   const weekRows=DB.weeks.slice().sort((a,b)=>b.number-a.number).map(w=>'<tr><td>'+escapeHTML(w.label)+'</td><td>'+escapeHTML(w.weekKey||'—')+'</td><td>'+escapeHTML(displayDate(w.closedAt))+'</td><td>'+LOPS.map(l=>safeNumber(w.scores[l])).join(' / ')+'</td></tr>').join('');
   const sessionRows=DB.sessions.slice().sort((a,b)=>String(b.savedAt).localeCompare(String(a.savedAt))).slice(0,200).map(x=>'<tr><td>'+escapeHTML(displayDate(x.savedAt))+'</td><td>'+escapeHTML(x.className)+'</td><td>'+escapeHTML(x.details.map(d=>d.rule+(d.student?' – '+d.student:'')+' ×'+d.count).join('; '))+'</td><td class="score '+(x.delta<0?'negative':'positive')+'">'+(x.delta>=0?'+':'')+safeNumber(x.delta)+'</td><td>'+escapeHTML(x.savedBy?.displayName||'Không rõ')+'</td></tr>').join('');
-  const html='<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Báo cáo Sao Đỏ số</title><style>@page{size:A4;margin:1.6cm}body{font-family:Arial,"Segoe UI",sans-serif;color:#24352b;font-size:10.5pt;line-height:1.45;margin:0}header{border-bottom:3px solid #27664d;padding-bottom:14px;margin-bottom:22px}h1{font-size:22pt;color:#27664d;margin:0 0 4px}h2{font-size:14pt;color:#27664d;border-bottom:1px solid #cfe0d3;padding-bottom:6px;margin:24px 0 9px}p.meta{color:#66756b;margin:0}.summary{display:flex;gap:10px;margin:14px 0}.metric{border:1px solid #d8e5da;background:#f4f8f4;padding:10px 12px;min-width:120px}.metric b{display:block;font-size:15pt;color:#27664d}table{width:100%;border-collapse:collapse;margin:8px 0 16px}th{background:#27664d;color:#fff;text-align:left;font-weight:bold}th,td{border:1px solid #d7e1d8;padding:7px 8px;vertical-align:top}tr:nth-child(even){background:#f6f9f6}.score{text-align:center;font-weight:bold}.positive{color:#28734a}.negative{color:#a3413c}.note{background:#f5f8f4;border-left:4px solid #27664d;padding:9px 11px;margin:10px 0;color:#516158}.small{font-size:9pt}footer{margin-top:24px;border-top:1px solid #d8e1d9;padding-top:8px;color:#748078;font-size:9pt}</style></head><body><header><h1>SAO ĐỎ SỐ – BÁO CÁO THI ĐUA</h1><p class="meta">Liên đội Phước An · Ngày xuất báo cáo: '+escapeHTML(now)+'</p></header><div class="summary"><div class="metric"><span>Tuần hiện tại</span><b>'+DB.activeWeek.number+'</b></div><div class="metric"><span>Phiên chấm</span><b>'+DB.sessions.length+'</b></div><div class="metric"><span>Tuần đã chốt</span><b>'+DB.meta.closedWeeksTotal+'</b></div><div class="metric"><span>Lớp quản lý</span><b>'+LOPS.length+'</b></div></div>'+scoreTable('1. Bảng xếp hạng tuần hiện tại',currentScores,'Điểm đang theo dõi',goodLessonCountsFromSessions(DB.sessions.filter(s=>s.periodId===DB.activeWeek.id)))+(currentMonth()?scoreTable('2. Bảng xếp hạng tháng',currentMonth().scores,currentMonth().label,goodLessonCountsFromWeeks(currentMonth().weeks)):'')+(currentYear()?scoreTable('3. Bảng xếp hạng năm',currentYear().scores,currentYear().label,goodLessonCountsFromWeeks(currentYear().months.flatMap(m=>m.weeks||[]))):'')+'<section><h2>4. Lịch sử các tuần đã chốt</h2>'+(weekRows?'<table><thead><tr><th>Tuần</th><th>Tuần lịch</th><th>Ngày chốt</th><th>Điểm các lớp theo thứ tự '+escapeHTML(LOPS.join(', '))+'</th></tr></thead><tbody>'+weekRows+'</tbody></table>':'<div class="note">Chưa có tuần nào được chốt.</div>')+'</section><section><h2>5. Các phiên chấm gần nhất</h2>'+(sessionRows?'<table><thead><tr><th>Thời gian</th><th>Lớp</th><th>Chi tiết lỗi/thành tích và học sinh</th><th>Điểm</th><th>Người chấm</th></tr></thead><tbody>'+sessionRows+'</tbody></table><p class="small">Báo cáo hiển thị tối đa 200 phiên chấm gần nhất.</p>':'<div class="note">Chưa có phiên chấm nào.</div>')+'</section><footer>SAO ĐỎ SỐ · Báo cáo được tạo tự động từ dữ liệu trên trình duyệt.</footer></body></html>';
+  const html='<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Báo cáo Sao Đỏ số</title><style>@page{size:A4;margin:1.6cm}body{font-family:Arial,"Segoe UI",sans-serif;color:#24352b;font-size:10.5pt;line-height:1.45;margin:0}header{border-bottom:3px solid #27664d;padding-bottom:14px;margin-bottom:22px}h1{font-size:22pt;color:#27664d;margin:0 0 4px}h2{font-size:14pt;color:#27664d;border-bottom:1px solid #cfe0d3;padding-bottom:6px;margin:24px 0 9px}p.meta{color:#66756b;margin:0}.summary{display:flex;gap:10px;margin:14px 0}.metric{border:1px solid #d8e5da;background:#f4f8f4;padding:10px 12px;min-width:120px}.metric b{display:block;font-size:15pt;color:#27664d}table{width:100%;border-collapse:collapse;margin:8px 0 16px}th{background:#27664d;color:#fff;text-align:left;font-weight:bold}th,td{border:1px solid #d7e1d8;padding:7px 8px;vertical-align:top}tr:nth-child(even){background:#f6f9f6}.score{text-align:center;font-weight:bold}.positive{color:#28734a}.negative{color:#a3413c}.note{background:#f5f8f4;border-left:4px solid #27664d;padding:9px 11px;margin:10px 0;color:#516158}.small{font-size:9pt}footer{margin-top:24px;border-top:1px solid #d8e1d9;padding-top:8px;color:#748078;font-size:9pt}</style></head><body><header><h1>SAO ĐỎ SỐ – BÁO CÁO THI ĐUA</h1><p class="meta">Liên đội Phước An · Ngày xuất báo cáo: '+escapeHTML(now)+'</p></header><div class="summary"><div class="metric"><span>Tuần hiện tại</span><b>'+DB.activeWeek.number+'</b></div><div class="metric"><span>Phiên chấm</span><b>'+DB.sessions.length+'</b></div><div class="metric"><span>Tuần đã chốt</span><b>'+DB.meta.closedWeeksTotal+'</b></div><div class="metric"><span>Lớp quản lý</span><b>'+LOPS.length+'</b></div></div>'+scoreTable('1. Bảng xếp hạng tuần hiện tại',currentScores,'Điểm đang theo dõi')+(currentMonth()?scoreTable('2. Bảng xếp hạng tháng',currentMonth().scores,currentMonth().label):'')+(currentYear()?scoreTable('3. Bảng xếp hạng năm',currentYear().scores,currentYear().label):'')+'<section><h2>4. Lịch sử các tuần đã chốt</h2>'+(weekRows?'<table><thead><tr><th>Tuần</th><th>Tuần lịch</th><th>Ngày chốt</th><th>Điểm các lớp theo thứ tự '+escapeHTML(LOPS.join(', '))+'</th></tr></thead><tbody>'+weekRows+'</tbody></table>':'<div class="note">Chưa có tuần nào được chốt.</div>')+'</section><section><h2>5. Các phiên chấm gần nhất</h2>'+(sessionRows?'<table><thead><tr><th>Thời gian</th><th>Lớp</th><th>Chi tiết lỗi/thành tích và học sinh</th><th>Điểm</th><th>Người chấm</th></tr></thead><tbody>'+sessionRows+'</tbody></table><p class="small">Báo cáo hiển thị tối đa 200 phiên chấm gần nhất.</p>':'<div class="note">Chưa có phiên chấm nào.</div>')+'</section><footer>SAO ĐỎ SỐ · Báo cáo được tạo tự động từ dữ liệu trên trình duyệt.</footer></body></html>';
   downloadBlob(new Blob(['\\uFEFF',html],{type:'application/msword;charset=utf-8'}),'SAODO_PHUOCAN_BaoCao_'+dateStamp()+'.doc');
 }
 function exportAllCSV(){if(!can("exportCSV")){deny();return}const rows=[["TỔNG HỢP LỚP"],["Lớp","Điểm tuần hiện tại","Phiên kỳ hiện tại","Kỳ tuần","Điểm tháng gần nhất","Điểm năm gần nhất"]];LOPS.forEach(l=>rows.push([l,DB.classes[l].total,DB.sessions.filter(s=>s.className===l&&s.periodId===DB.activeWeek.id).length,DB.activeWeek.number,currentMonth()?.scores[l]??"",currentYear()?.scores[l]??""]));rows.push([], ["PHIÊN CHẤM"],["ID","Thời gian","Lớp","Kỳ","Điểm trước","Điểm sau","Điểm phiên","Chi tiết","Người chấm"]);DB.sessions.forEach(s=>rows.push([s.id,displayDate(s.savedAt),s.className,s.periodId,s.before,s.after,s.delta,s.details.map(d=>d.rule+" x"+d.count+(d.student?" ("+d.student+")":"")).join("; "),s.savedBy?.displayName||"Không rõ"]));rows.push([], ["TUẦN ĐÃ CHỐT"],["ID","Tuần","Tuần lịch","Ngày chốt",...LOPS]);DB.weeks.forEach(w=>rows.push([w.id,w.label,w.weekKey,displayDate(w.closedAt),...LOPS.map(l=>w.scores[l])]));rows.push([], ["THÁNG ĐÃ CHỐT"],["ID","Kỳ","Ngày tạo",...LOPS]);DB.months.forEach(m=>rows.push([m.id,m.label,displayDate(m.createdAt),...LOPS.map(l=>m.scores[l])]));rows.push([], ["NĂM ĐÃ CHỐT"],["ID","Kỳ","Ngày tạo",...LOPS]);DB.years.forEach(y=>rows.push([y.id,y.label,displayDate(y.createdAt),...LOPS.map(l=>y.scores[l])]));csvDownload(rows,"SAODO_PHUOCAN_BaoCao_"+dateStamp()+".csv")}
 function backupJSON(){if(!can("backup")){deny();return}if(!canWrite()){toast("Không thể tạo bản sao hợp lệ khi dữ liệu hiện tại chưa đọc an toàn.","danger");return}const envelope={format:APP_FORMAT,schemaVersion:SCHEMA_VERSION,exportedAt:new Date().toISOString(),data:DB};downloadBlob(new Blob([JSON.stringify(envelope,null,2)],{type:"application/json;charset=utf-8"}),"SAODO_PHUOCAN_Backup_"+dateStamp()+".json")}
 function downloadRaw(){if(!can("backup")){deny();return}if(!loadIssue?.raw){toast("Không có dữ liệu gốc để tải.","danger");return}downloadBlob(new Blob([loadIssue.raw],{type:"application/json;charset=utf-8"}),"SAODO_PHUOCAN_DataRaw_"+dateStamp()+".json")}
-function parseRestoreObject(value){if(!isObject(value))throw new Error("Tệp JSON phải chứa một đối tượng.");if(value.format===APP_FORMAT){if(value.schemaVersion===2){return migrateSchema2DB(value.data)}if(value.schemaVersion!==SCHEMA_VERSION)throw new Error("Phiên bản tệp sao lưu không được hỗ trợ.");validateDB(value.data);return deepClone(value.data)}if(value.schemaVersion===2)return migrateSchema2DB(value);if(value.schemaVersion===SCHEMA_VERSION){validateDB(value);return deepClone(value)}if(Number.isInteger(value.schemaVersion)&&value.schemaVersion>SCHEMA_VERSION)throw new Error("Tệp được tạo bởi phiên bản mới hơn.");return migrateLegacy(value,"tệp JSON đã khôi phục")}
+function parseRestoreObject(value){if(!isObject(value))throw new Error("Tệp JSON phải chứa một đối tượng.");if(value.format===APP_FORMAT){if(value.schemaVersion===2){return migrateSchema2DB(value.data)}if(value.schemaVersion===3){return migrateSchema3DB(value.data)}if(value.schemaVersion!==SCHEMA_VERSION)throw new Error("Phiên bản tệp sao lưu không được hỗ trợ.");validateDB(value.data);return deepClone(value.data)}if(value.schemaVersion===2)return migrateSchema2DB(value);if(value.schemaVersion===3)return migrateSchema3DB(value);if(value.schemaVersion===SCHEMA_VERSION){validateDB(value);return deepClone(value)}if(Number.isInteger(value.schemaVersion)&&value.schemaVersion>SCHEMA_VERSION)throw new Error("Tệp được tạo bởi phiên bản mới hơn.");return migrateLegacy(value,"tệp JSON đã khôi phục")}
 function restoreJSON(event){if(!can("restore")){deny();event.target.value="";return}const file=event.target.files?.[0];if(!file)return;if(file.size>10*1024*1024){toast("Tệp lớn hơn giới hạn 10 MB.","danger");event.target.value="";return}const reader=new FileReader();reader.onerror=()=>{toast("Không đọc được tệp JSON.","danger");event.target.value=""};reader.onload=()=>{try{const parsed=JSON.parse(String(reader.result||""));const restored=parseRestoreObject(parsed);const ok=window.confirm("Tệp JSON hợp lệ. Khôi phục sẽ thay thế toàn bộ dữ liệu hiện tại trên trình duyệt này. Tiếp tục?");if(!ok)return;restored.revision=(Number(DB.revision)||0)+1;restored.updatedAt=new Date().toISOString();if(saveAndRender(restored,{recovery:true})){toast("Đã khôi phục và lưu dữ liệu thành công.");showSection("week")}}catch(e){window.alert("Không thể khôi phục: "+(e.message||"Tệp JSON không hợp lệ."))}finally{event.target.value=""}};reader.readAsText(file)}
 function runIntegrityCheck(){if(!can("integrity")){deny();return}try{validateDB(DB);const ids=new Set();for(const s of DB.sessions){if(ids.has(s.id))throw new Error("Phát hiện ID phiên bị trùng: "+s.id);ids.add(s.id);const sum=s.details.reduce((n,d)=>n+safeNumber(d.point),0);if(sum!==safeNumber(s.delta))throw new Error("Tổng chi tiết không khớp điểm phiên "+s.id)}toast("Toàn vẹn dữ liệu đạt: "+LOPS.length+" lớp, "+DB.sessions.length+" phiên, "+DB.weeks.length+" tuần gần nhất.");window.alert("Kiểm tra hoàn tất. Không phát hiện lỗi cấu trúc hoặc tổng điểm phiên.")}catch(e){toast("Kiểm tra phát hiện lỗi: "+e.message,"danger");window.alert("Dữ liệu có vấn đề: "+e.message)}}
 function resetAll(){if(!can("reset")){deny();return}if(!canWrite()){toast("Không thể reset khi dữ liệu chưa được đọc an toàn.","danger");return}if(!window.confirm("CẢNH BÁO: Xóa toàn bộ phiên, điểm, tuần/tháng/năm và hồ sơ cũ trong ứng dụng này? Hãy chắc chắn đã tải bản sao lưu."))return;if(!window.confirm("Xác nhận lần cuối: dữ liệu đã xóa không thể phục hồi nếu không có file sao lưu. Tiếp tục?"))return;const fresh=defaultDB();fresh.revision=(Number(DB.revision)||0)+1;if(saveAndRender(fresh)){try{LEGACY_KEYS.forEach(k=>localStorage.removeItem(k))}catch(e){toast("Dữ liệu mới đã reset; không xóa được khóa dữ liệu cũ.","danger")}toast("Hệ thống đã được đặt lại.");showSection("week")}}
@@ -448,24 +723,23 @@ const PIN_ITERATIONS = 210000;
 const MIN_PIN_ITERATIONS = 150000;
 const MAX_PIN_ITERATIONS = 600000;
 const USERNAME_RE = /^[a-z0-9._-]{3,30}$/;
-const VALID_ROLES = ["saodo","giaovien","gvcn","hieutruong","tongphutrach"];
-const ROLE_LABELS = {saodo:"Sao Đỏ",giaovien:"Giáo viên",gvcn:"Giáo viên chủ nhiệm",hieutruong:"Hiệu trưởng",tongphutrach:"Tổng phụ trách"};
+const VALID_ROLES = ["saodo","gvcn","tongphutrach","hieutruong"];
+const ROLE_LABELS = {saodo:"Sao Đỏ",gvcn:"Giáo viên chủ nhiệm",tongphutrach:"Tổng phụ trách",hieutruong:"Hiệu trưởng"};
 const PERMISSIONS = {
   saodo:{view:true,viewErrors:true,scoring:true,closeWeek:false,exportCSV:false,backup:false,restore:false,reset:false,integrity:false,manageAccounts:false,changeOwnPIN:true},
-  giaovien:{view:true,viewErrors:true,scoring:false,closeWeek:false,exportCSV:true,backup:false,restore:false,reset:false,integrity:false,manageAccounts:false,changeOwnPIN:true},
   gvcn:{view:true,viewErrors:true,scoring:false,closeWeek:false,exportCSV:true,backup:false,restore:false,reset:false,integrity:false,manageAccounts:false,changeOwnPIN:true},
   hieutruong:{view:true,viewErrors:true,scoring:false,closeWeek:false,exportCSV:true,backup:false,restore:false,reset:false,integrity:false,manageAccounts:false,changeOwnPIN:true},
   tongphutrach:{view:true,viewErrors:true,scoring:true,closeWeek:true,exportCSV:true,backup:true,restore:true,reset:true,integrity:true,manageAccounts:true,changeOwnPIN:true}
 };
 function cryptoAvailable(){return !!(window.crypto?.subtle&&window.crypto?.getRandomValues&&window.TextEncoder)}
-function cryptoWarning(){return "Trình duyệt này không hỗ trợ Web Crypto an toàn. Hãy mở ứng dụng qua HTTPS hoặc http://localhost (không mở trực tiếp bằng file://); không thể tạo, đổi hoặc xác minh PIN an toàn."}
+function cryptoWarning(){return "Trình duyệt này không hỗ trợ Web Crypto an toàn. Hãy mở ứng dụng qua HTTPS hoặc http://localhost; không thể tạo, đổi hoặc xác minh mật khẩu an toàn."}
 function bytesToHex(bytes){return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")}
 function hexToBytes(hex){if(typeof hex!=="string"||!/^(?:[0-9a-f]{2})+$/i.test(hex))throw new Error("Dữ liệu băm tài khoản không hợp lệ.");const out=new Uint8Array(hex.length/2);for(let i=0;i<out.length;i++)out[i]=parseInt(hex.slice(i*2,i*2+2),16);return out}
 function constantTimeEqual(a,b){if(typeof a!=="string"||typeof b!=="string")return false;let diff=a.length^b.length;const n=Math.max(a.length,b.length);for(let i=0;i<n;i++)diff|=(a.charCodeAt(i%Math.max(1,a.length))||0)^(b.charCodeAt(i%Math.max(1,b.length))||0);return diff===0}
 function randomSalt(){if(!cryptoAvailable())throw new Error(cryptoWarning());const bytes=new Uint8Array(16);window.crypto.getRandomValues(bytes);return bytesToHex(bytes)}
 async function derivePIN(pin,saltHex,iterations=PIN_ITERATIONS){
   if(!cryptoAvailable())throw new Error(cryptoWarning());
-  if(!Number.isInteger(iterations)||iterations<MIN_PIN_ITERATIONS||iterations>MAX_PIN_ITERATIONS)throw new Error("Số vòng băm mã PIN không hợp lệ.");
+  if(!Number.isInteger(iterations)||iterations<MIN_PIN_ITERATIONS||iterations>MAX_PIN_ITERATIONS)throw new Error("Số vòng băm mật khẩu không hợp lệ.");
   const material=await window.crypto.subtle.importKey("raw",new TextEncoder().encode(String(pin)),"PBKDF2",false,["deriveBits"]);
   const bits=await window.crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:hexToBytes(saltHex),iterations},material,256);
   return bytesToHex(new Uint8Array(bits));
@@ -476,17 +750,37 @@ function validateAccountList(list,{allowEmpty=true}={}){
   const ids=new Set(),names=new Set();
   for(const a of list){
     if(!isObject(a)||typeof a.id!=="string"||!a.id||ids.has(a.id))throw new Error("ID tài khoản bị thiếu hoặc trùng.");ids.add(a.id);
-    if(typeof a.username!=="string"||a.username!==a.username.toLowerCase()||!USERNAME_RE.test(a.username)||names.has(a.username))throw new Error("Tài khoản không hợp lệ hoặc bị trùng.");names.add(a.username);
+    if(typeof a.username!=="string"||a.username!==a.username.toLowerCase()||!USERNAME_RE.test(a.username)||names.has(a.username))throw new Error("Tên tài khoản không hợp lệ hoặc bị trùng.");names.add(a.username);
     if(typeof a.displayName!=="string"||!a.displayName.trim()||a.displayName.length>80)throw new Error("Tên hiển thị tài khoản không hợp lệ.");
-    if(!VALID_ROLES.includes(a.role)||typeof a.active!=="boolean"||typeof a.mustChangePIN!=="boolean")throw new Error("Vai trò hoặc trạng thái tài khoản không hợp lệ.");if(a.className!==undefined&&typeof a.className!=="string")throw new Error("Lớp tài khoản không hợp lệ.");if(a.className!==undefined&&a.className!==""&&!LOPS.includes(a.className))throw new Error("Lớp tài khoản không hợp lệ.");if(a.classNames!==undefined&&(!Array.isArray(a.classNames)||new Set(a.classNames).size!==a.classNames.length||a.classNames.some(x=>!LOPS.includes(x))))throw new Error("Danh sách lớp phân công không hợp lệ.");
-    if(typeof a.salt!=="string"||!/^(?:[0-9a-f]{2}){16}$/i.test(a.salt)||typeof a.hash!=="string"||!/^(?:[0-9a-f]{2}){32}$/i.test(a.hash))throw new Error("Thông tin băm tài khoản không hợp lệ.");
-    if(!Number.isInteger(a.iterations)||a.iterations<MIN_PIN_ITERATIONS||a.iterations>MAX_PIN_ITERATIONS)throw new Error("Thông số mã PIN tài khoản không hợp lệ.");
+    if(!VALID_ROLES.includes(a.role)||typeof a.active!=="boolean"||typeof a.mustChangePIN!=="boolean")throw new Error("Vai trò hoặc trạng thái tài khoản không hợp lệ.");
+    if(a.className!==undefined&&typeof a.className!=="string")throw new Error("Lớp tài khoản không hợp lệ.");if(a.className!==undefined&&a.className!==""&&!LOPS.includes(a.className))throw new Error("Lớp tài khoản không hợp lệ.");if(a.classNames!==undefined&&(!Array.isArray(a.classNames)||new Set(a.classNames).size!==a.classNames.length||a.classNames.some(x=>!LOPS.includes(x))))throw new Error("Danh sách lớp phân công không hợp lệ.");
+    if(typeof a.salt!=="string"||!/^(?:[0-9a-f]{2}){16}$/i.test(a.salt)||typeof a.hash!=="string"||!/^(?:[0-9a-f]{2}){32}$/i.test(a.hash))throw new Error("Thông tin mã hóa mật khẩu không hợp lệ.");
+    if(!Number.isInteger(a.iterations)||a.iterations<MIN_PIN_ITERATIONS||a.iterations>MAX_PIN_ITERATIONS)throw new Error("Thông số mã hóa mật khẩu không hợp lệ.");
     if(!Number.isInteger(a.failedAttempts)||a.failedAttempts<0||!Number.isFinite(a.lockedUntil)||a.lockedUntil<0)throw new Error("Trạng thái khóa tài khoản không hợp lệ.");
     if(typeof a.createdAt!=="string"||typeof a.updatedAt!=="string"||!(a.lastLoginAt===null||typeof a.lastLoginAt==="string"))throw new Error("Thời gian tài khoản không hợp lệ.");
   }
   if(list.length&&!list.some(a=>a.role==="tongphutrach"&&a.active))throw new Error("Phải luôn còn ít nhất một Tổng phụ trách đang hoạt động.");
   return true;
 }
+async function migrateStoredAccounts(){
+  const raw=window.localStorage.getItem(ACCOUNT_KEY);if(!raw)return;
+  let list;try{list=JSON.parse(raw)}catch(e){throw new Error("Kho tài khoản cũ không phải JSON hợp lệ; dữ liệu chưa bị ghi đè.")}
+  if(!Array.isArray(list))throw new Error("Kho tài khoản cũ không đúng định dạng.");
+  let changed=false,needsReview=false;
+  for(const account of list){
+    if(!isObject(account))continue;
+    if(account.role==="giaovien"){account.role="gvcn";account.active=false;needsReview=true;changed=true;}
+    if(account.mustChangePIN===undefined&&typeof account.mustChangePassword==="boolean"){
+      account.mustChangePIN=account.mustChangePassword;delete account.mustChangePassword;changed=true;
+    }
+  }
+  if(changed){
+    const nextRaw=JSON.stringify(list);window.localStorage.setItem(ACCOUNT_KEY,nextRaw);
+    if(window.localStorage.getItem(ACCOUNT_KEY)!==nextRaw)throw new Error("Không xác nhận được cập nhật tài khoản cũ.");
+    if(needsReview)accountMigrationNotice="Tài khoản vai trò Giáo viên cũ đã chuyển sang GVCN và tạm khóa để Tổng phụ trách kiểm tra, bật lại.";
+  }
+}
+
 function loadAccountStore(){
   try{
     const raw=window.localStorage.getItem(ACCOUNT_KEY);accountsRaw=raw;
@@ -523,21 +817,48 @@ function updateUserBadge(){const badge=$("userBadge");if(badge)badge.textContent
 function setLoginMessage(message,isError=true){const node=$("loginMsg");if(!node)return;node.textContent=message||"";node.className=isError?"danger-text":"success-text"}
 function setLoginMode(mode,message=""){
   loginMode=mode;
-  $("loginPinField")?.classList.toggle("hidden",mode==="setup"||mode==="must-change"||mode==="error");
-  $("firstAdminFields")?.classList.toggle("hidden",mode!=="setup");
+  const isRegister=mode==="register"||mode==="first-register";
+  $("loginFields")?.classList.toggle("hidden",isRegister||mode==="must-change"||mode==="error");
+  $("registerFields")?.classList.toggle("hidden",!isRegister);
   $("mustChangeFields")?.classList.toggle("hidden",mode!=="must-change");
   $("cryptoWarning")?.classList.toggle("hidden",cryptoAvailable());
+  $("showLoginBtn")?.classList.toggle("hidden",!accountStore.length||mode==="login"||mode==="must-change"||mode==="error");
+  $("showRegisterBtn")?.classList.toggle("hidden",mode==="register"||mode==="first-register"||mode==="must-change"||mode==="error");
   $("loginSubmit").disabled=mode==="error";
-  if(mode==="setup"){$("loginTitle").textContent="Thiết lập Tổng phụ trách";$("loginSubtitle").textContent="Tạo tài khoản quản trị cho thiết bị này";$("loginSubmit").textContent="Tạo Tổng phụ trách";$("pinMigrationNote").classList.toggle("hidden",!legacyPinExists)}
-  else if(mode==="must-change"){$("loginTitle").textContent="Đổi mã PIN bắt buộc";$("loginSubtitle").textContent="Tài khoản phải đổi mã PIN trước khi vào ứng dụng";$("loginSubmit").textContent="Lưu mã PIN mới";$("mustChangeWho").textContent=currentUser?currentUser.displayName+" · "+currentUser.username:""}
-  else if(mode==="error"){$("loginTitle").textContent="Không thể mở tài khoản";$("loginSubtitle").textContent="Hãy kiểm tra dữ liệu tài khoản trong trình duyệt";$("loginSubmit").textContent="Không khả dụng"}
-  else{$("loginTitle").textContent="SAO ĐỎ PHƯỚC AN";$("loginSubtitle").textContent=cryptoAvailable()?"Nhập mã PIN để tiếp tục":"Web Crypto không khả dụng; hãy mở ứng dụng qua HTTPS hoặc http://localhost để đăng nhập PIN an toàn";$("loginSubmit").textContent="Đăng nhập";$("pinMigrationNote").classList.add("hidden")}
+  if(mode==="first-register"){
+    $("loginTitle").textContent="Tạo tài khoản đầu tiên";
+    $("loginSubtitle").textContent="Nhập họ tên, chức vụ và mật khẩu để bắt đầu sử dụng SAO ĐỎ.";
+    $("registerRole").value="tongphutrach";
+    $("registerRole").disabled=true;
+    $("registerHelp").textContent="Tài khoản đầu tiên trên thiết bị được thiết lập là Tổng phụ trách để quản lý và duyệt các tài khoản khác.";
+    $("loginSubmit").textContent="Tạo tài khoản";
+  }else if(mode==="register"){
+    $("loginTitle").textContent="Đăng ký tài khoản";
+    $("loginSubtitle").textContent="Nhập họ tên, chọn chức vụ và tạo mật khẩu gồm 5–20 chữ số.";
+    $("registerRole").disabled=false;
+    $("registerHelp").textContent="Tài khoản mới sẽ chờ Tổng phụ trách duyệt. Chức vụ chỉ có hiệu lực sau khi được duyệt.";
+    $("loginSubmit").textContent="Đăng ký tài khoản";
+  }else if(mode==="must-change"){
+    $("loginTitle").textContent="Đổi mật khẩu bắt buộc";
+    $("loginSubtitle").textContent="Hãy đặt mật khẩu mới trước khi tiếp tục.";
+    $("loginSubmit").textContent="Lưu mật khẩu mới";
+    $("mustChangeWho").textContent=currentUser?currentUser.displayName+" · "+currentUser.username:"";
+  }else if(mode==="error"){
+    $("loginTitle").textContent="Không thể mở tài khoản";
+    $("loginSubtitle").textContent="Hãy kiểm tra dữ liệu tài khoản trong trình duyệt.";
+    $("loginSubmit").textContent="Không khả dụng";
+  }else{
+    $("loginTitle").textContent="SAO ĐỎ PHƯỚC AN";
+    $("loginSubtitle").textContent="Đăng nhập bằng họ tên và mật khẩu đã đăng ký.";
+    $("registerRole").disabled=false;
+    $("loginSubmit").textContent="Đăng nhập";
+  }
   if(message)setLoginMessage(message);else if($("loginMsg"))setLoginMessage("");
 }
-function paintLoginMode(){if(accountIssue){setLoginMode("error",accountIssue.message);return}setLoginMode(accountStore.length?"login":"setup");}
+function paintLoginMode(){if(accountIssue){setLoginMode("error",accountIssue.message);return}setLoginMode(accountStore.length?"login":"first-register");}
 function showLogin(){ $("app").classList.add("hidden");$("login").classList.remove("hidden");updateUserBadge(); }
-function enterApp(){if(!currentUser)return;if(currentUser.mustChangePIN){showLogin();setLoginMode("must-change","Bạn phải đổi mã PIN trước khi tiếp tục.");return}$("login").classList.add("hidden");$("app").classList.remove("hidden");$("loginForm").reset();setLoginMode("login");updateUserBadge();renderAll()}
-function requirePINChange(){if(!currentUser)return;currentUser.mustChangePIN=true;storeSession();closeModal();showLogin();setLoginMode("must-change","Quản trị viên yêu cầu đổi mã PIN trước khi tiếp tục.")}
+function enterApp(){if(!currentUser)return;if(currentUser.mustChangePIN){showLogin();setLoginMode("must-change","Bạn phải đổi mật khẩu trước khi tiếp tục.");return}$("login").classList.add("hidden");$("app").classList.remove("hidden");$("loginForm").reset();setLoginMode("login");updateUserBadge();renderAll()}
+function requirePINChange(){if(!currentUser)return;currentUser.mustChangePIN=true;storeSession();closeModal();showLogin();setLoginMode("must-change","Tổng phụ trách yêu cầu đổi mật khẩu trước khi tiếp tục.")}
 function logout(message=""){
   currentUser=null;sessionLastActivity=0;clearStoredSession();
   try{$("modal").classList.add("hidden");currentHistoryDetail=null}catch(e){}
@@ -557,56 +878,78 @@ function restoreSession(){
   if(!isObject(saved)||typeof saved.userId!=="string"||!Number.isFinite(saved.lastActivity)||Date.now()-saved.lastActivity>=SESSION_IDLE_MS)return false;
   const account=accountById(saved.userId);if(!account||!account.active)return false;
   startSession(account);sessionLastActivity=saved.lastActivity;storeSession();
-  if(account.mustChangePIN){showLogin();setLoginMode("must-change","Bạn phải đổi mã PIN trước khi tiếp tục.")}else enterApp();
+  if(account.mustChangePIN){showLogin();setLoginMode("must-change","Bạn phải đổi mật khẩu trước khi tiếp tục.")}else enterApp();
   return true;
 }
 function touchSession(){if(!currentUser)return;sessionLastActivity=Date.now();if(Date.now()-lastSessionWrite>15000){lastSessionWrite=Date.now();storeSession()}}
 function checkSessionTimeout(){if(currentUser&&Date.now()-sessionLastActivity>=SESSION_IDLE_MS)logout("Phiên đã tự khóa sau 30 phút không thao tác. Hãy đăng nhập lại.")}
-function validatePIN(pin){return typeof pin==="string"&&/^[0-9]{5,8}$/.test(pin)?"":"Mã PIN phải gồm 5–8 chữ số."}
+function validatePIN(password){return typeof password==="string"&&/^\d{5,20}$/.test(password)?"":"Mật khẩu phải gồm 5–20 chữ số, không có chữ cái hoặc ký tự khác."}
 function internalUsername(){return "user"+newId("x").replace(/[^a-z0-9]/gi,"").toLowerCase().slice(-12)}
 function accountRecord({username,displayName,role,classNames=[],className="",pin,mustChangePIN=false,active=true}){
-  const salt=randomSalt(),now=new Date().toISOString();return derivePIN(pin,salt,PIN_ITERATIONS).then(hash=>({id:newId("acct"),username:username||internalUsername(),displayName:displayName.trim(),role,className:(classNames[0]||className||""),classNames:[...new Set((Array.isArray(classNames)?classNames:[]).filter(x=>LOPS.includes(x)))],salt,hash,iterations:PIN_ITERATIONS,active,mustChangePIN,failedAttempts:0,lockedUntil:0,createdAt:now,updatedAt:now,lastLoginAt:null}));
+  const normalized=String(username||"").trim().toLowerCase();
+  const salt=randomSalt(),now=new Date().toISOString();
+  return derivePIN(pin,salt,PIN_ITERATIONS).then(hash=>({id:newId("acct"),username:normalized||internalUsername(),displayName:(displayName||normalized).trim(),role,className:(classNames[0]||className||""),classNames:[...new Set((Array.isArray(classNames)?classNames:[]).filter(x=>LOPS.includes(x)))],salt,hash,iterations:PIN_ITERATIONS,active,mustChangePIN,failedAttempts:0,lockedUntil:0,createdAt:now,updatedAt:now,lastLoginAt:null}));
 }
-function setLoginBusy(busy){authBusy=busy;const button=$("loginSubmit");if(!button)return;button.disabled=busy||loginMode==="error";if(busy)button.textContent="Đang xác minh…";else button.textContent=loginMode==="setup"?"Tạo Tổng phụ trách":loginMode==="must-change"?"Lưu mã PIN mới":loginMode==="error"?"Không khả dụng":"Đăng nhập"}
-async function setupFirstAdmin(){
-  if(accountStore.length||accountIssue)throw new Error("Kho tài khoản đã có dữ liệu hoặc đang lỗi. Không thể tạo quản trị viên mới.");
+function setLoginBusy(busy){authBusy=busy;const button=$("loginSubmit");if(!button)return;button.disabled=busy||loginMode==="error";if(busy)button.textContent="Đang xử lý…";else button.textContent=loginMode==="register"?"Đăng ký tài khoản":loginMode==="first-register"?"Tạo tài khoản":loginMode==="must-change"?"Lưu mật khẩu mới":loginMode==="error"?"Không khả dụng":"Đăng nhập"}
+async function registerFromLogin(){
   if(!cryptoAvailable())throw new Error(cryptoWarning());
-  const displayName=$("firstAdminName").value.trim();if(!displayName||displayName.length>80)throw new Error("Nhập tên hiển thị từ 1 đến 80 ký tự.");
-  const record=await accountRecord({displayName,role:"tongphutrach",pin:"12345",mustChangePIN:false,active:true});record.lastLoginAt=new Date().toISOString();
-  writeAccountStore([record]);try{window.localStorage.removeItem(PIN_RECORD_KEY);legacyPinExists=false}catch(e){}
-  startSession(record);enterApp();toast("Đã tạo tài khoản Tổng phụ trách. PIN mặc định: 12345.");
+  refreshAccountStore();
+  const displayName=String($("registerName").value||"").trim().replace(/\s+/g," ");
+  const selectedRole=$("registerRole").value;
+  const password=$("registerPassword").value,confirm=$("registerPasswordConfirm").value;
+  if(displayName.length<2||displayName.length>80)throw new Error("Họ và tên phải có từ 2 đến 80 ký tự.");
+  if(accountStore.some(a=>String(a.displayName||"").trim().toLocaleLowerCase("vi")===displayName.toLocaleLowerCase("vi")))throw new Error("Tên này đã có tài khoản. Hãy kiểm tra lại họ tên.");
+  if(!VALID_ROLES.includes(selectedRole))throw new Error("Vui lòng chọn một chức vụ hợp lệ.");
+  const problem=validatePIN(password);if(problem)throw new Error(problem);
+  if(password!==confirm)throw new Error("Mật khẩu nhập lại chưa khớp.");
+  const first=accountStore.length===0;
+  const role=first?"tongphutrach":selectedRole;
+  const username=internalUsername();
+  const record=await accountRecord({username,displayName,role,pin:password,mustChangePIN:false,active:first});
+  writeAccountStore([...accountStore,record]);
+  $("loginForm").reset();
+  if(first){startSession(record);enterApp();toast("Đã tạo tài khoản Tổng phụ trách đầu tiên.");}
+  else {setLoginMode("login","Đã đăng ký tài khoản. Tài khoản đang chờ Tổng phụ trách duyệt và phân công.");$("loginUsername").value=displayName;}
 }
 async function handleLogin(event){
   event.preventDefault();if(authBusy)return;setLoginBusy(true);
   try{
-    if(loginMode==="setup"){await setupFirstAdmin();return}
-    if(loginMode==="must-change"){await completeRequiredPasswordChange();return}
+    if(loginMode==="register"||loginMode==="first-register"){await registerFromLogin();return;}
+    if(loginMode==="must-change"){await completeRequiredPasswordChange();return;}
     if(loginMode==="error")throw new Error(accountIssue?.message||"Kho tài khoản đang lỗi.");
     if(!cryptoAvailable())throw new Error(cryptoWarning());
-    refreshAccountStore();const pin=$("loginPin").value;
-    const problem=validatePIN(pin);if(problem)throw new Error(problem);
-    let matched=null;
-    for(const a of accountStore){const computed=await derivePIN(pin,a.salt,a.iterations);if(constantTimeEqual(computed,a.hash)){matched=a;break}}
+    refreshAccountStore();
+    const username=String($("loginUsername").value||"").trim().toLowerCase(),password=$("loginPassword").value;
+    if(!username||!password)throw new Error("Nhập tên tài khoản và mật khẩu.");
+    const passwordProblem=validatePIN(password);if(passwordProblem)throw new Error(passwordProblem);
+    const matched=accountStore.find(a=>a.username===username||String(a.displayName||"").trim().toLowerCase()===username);
+    if(!matched)throw new Error("Tên tài khoản hoặc mật khẩu chưa đúng.");
+    if(!matched.active)throw new Error("Tài khoản đang chờ Tổng phụ trách duyệt hoặc đã bị khóa.");
     const now=Date.now();
-    if(!matched)throw new Error("Mã PIN chưa đúng. Hãy kiểm tra lại mã PIN từ 5–8 chữ số.");
-    if(!matched.active)throw new Error("Tài khoản này đang bị vô hiệu hóa. Hãy nhờ Tổng phụ trách bật lại tài khoản.");
-    if(matched.lockedUntil>now){const minutes=Math.ceil((matched.lockedUntil-now)/60000);throw new Error("Tài khoản đang tạm khóa sau nhiều lần đăng nhập. Hãy chờ khoảng "+minutes+" phút rồi thử lại.")}
+    if(matched.lockedUntil>now){const minutes=Math.ceil((matched.lockedUntil-now)/60000);throw new Error("Tài khoản đang tạm khóa. Hãy thử lại sau khoảng "+minutes+" phút.");}
+    const computed=await derivePIN(password,matched.salt,matched.iterations);
+    if(!constantTimeEqual(computed,matched.hash)){
+      const next=deepClone(accountStore),target=next.find(a=>a.id===matched.id);target.failedAttempts=(target.failedAttempts||0)+1;
+      if(target.failedAttempts>=5){target.lockedUntil=Date.now()+5*60*1000;target.failedAttempts=0;}
+      target.updatedAt=new Date().toISOString();writeAccountStore(next);
+      throw new Error(target.lockedUntil>Date.now()?"Nhập sai nhiều lần. Tài khoản tạm khóa 5 phút.":"Tên tài khoản hoặc mật khẩu chưa đúng.");
+    }
     const next=deepClone(accountStore),target=next.find(a=>a.id===matched.id);target.failedAttempts=0;target.lockedUntil=0;target.lastLoginAt=new Date().toISOString();target.updatedAt=target.lastLoginAt;writeAccountStore(next);
-    startSession(accountById(matched.id));if(currentUser.mustChangePIN){showLogin();setLoginMode("must-change","Tài khoản này cần đổi mã PIN trước khi sử dụng.")}else enterApp();
-  }catch(e){setLoginMessage(e?.message||"Mã PIN không đúng.")}
+    startSession(accountById(matched.id));if(currentUser.mustChangePIN){showLogin();setLoginMode("must-change","Tài khoản này cần đổi mật khẩu trước khi sử dụng.")}else enterApp();
+  }catch(e){setLoginMessage(e?.message||"Không thể đăng nhập.");}
   finally{setLoginBusy(false)}
 }
 async function completeRequiredPasswordChange(){
-  if(!currentUser||!currentUser.mustChangePIN)throw new Error("Không có yêu cầu đổi mã PIN đang chờ.");
+  if(!currentUser||!currentUser.mustChangePIN)throw new Error("Không có yêu cầu đổi mật khẩu đang chờ.");
   if(!cryptoAvailable())throw new Error(cryptoWarning());
-  const pin=$("requiredNewPin").value,confirm=$("requiredNewPinConfirm").value,problem=validatePIN(pin);if(problem)throw new Error(problem);if(pin!==confirm)throw new Error("Hai mã PIN mới chưa khớp.");
-  for(const a of accountStore){if(a.id===currentUser.id)continue;const h=await derivePIN(pin,a.salt,a.iterations);if(constantTimeEqual(h,a.hash))throw new Error("Mã PIN này đã được tài khoản khác sử dụng.")}
+  const password=$("requiredNewPin").value,confirm=$("requiredNewPinConfirm").value,problem=validatePIN(password);if(problem)throw new Error(problem);if(password!==confirm)throw new Error("Hai mật khẩu mới chưa khớp.");
   const next=deepClone(accountStore),target=next.find(a=>a.id===currentUser.id);if(!target||!target.active)throw new Error("Tài khoản không còn hoạt động.");
-  const salt=randomSalt(),hash=await derivePIN(pin,salt,PIN_ITERATIONS);Object.assign(target,{salt,hash,iterations:PIN_ITERATIONS,mustChangePIN:false,failedAttempts:0,lockedUntil:0,updatedAt:new Date().toISOString()});
-  writeAccountStore(next);startSession(accountById(currentUser.id));enterApp();toast("Đã đổi mã PIN.");
+  const salt=randomSalt(),hash=await derivePIN(password,salt,PIN_ITERATIONS);Object.assign(target,{salt,hash,iterations:PIN_ITERATIONS,mustChangePIN:false,failedAttempts:0,lockedUntil:0,updatedAt:new Date().toISOString()});
+  writeAccountStore(next);startSession(accountById(currentUser.id));enterApp();toast("Đã đổi mật khẩu.");
 }
-function openOwnPIN(){if(!can("changeOwnPIN")){deny();return}$("modalTitle").textContent="Đổi mã PIN của tôi";$("modalBody").innerHTML='<form id="ownPinForm" class="pin-change-grid" novalidate><label for="ownCurrentPin">Mã PIN hiện tại</label><input id="ownCurrentPin" type="password" inputmode="numeric" maxlength="8" required><label for="ownNewPin">Mã PIN mới (5–8 chữ số)</label><input id="ownNewPin" type="password" inputmode="numeric" maxlength="8" required><label for="ownNewPinConfirm">Nhập lại mã PIN mới</label><input id="ownNewPinConfirm" type="password" inputmode="numeric" maxlength="8" required><p id="ownPinMsg" class="danger-text" aria-live="polite"></p><button class="btn success" type="submit">Lưu mã PIN</button></form>';$('modal').classList.remove('hidden')}
-async function changeOwnPIN(event){event.preventDefault();if(!can("changeOwnPIN")){deny();return}if(!cryptoAvailable()){$("ownPinMsg").textContent=cryptoWarning();return}const target=accountById(currentUser.id);if(!target)return;const old=$("ownCurrentPin").value,pin=$("ownNewPin").value,confirm=$("ownNewPinConfirm").value,msg=$("ownPinMsg");try{const oldHash=await derivePIN(old,target.salt,target.iterations);if(!constantTimeEqual(oldHash,target.hash))throw new Error("Mã PIN hiện tại chưa đúng.");const err=validatePIN(pin);if(err)throw new Error(err);if(pin!==confirm)throw new Error("Hai mã PIN mới chưa khớp.");for(const other of accountStore){if(other.id===target.id)continue;const h=await derivePIN(pin,other.salt,other.iterations);if(constantTimeEqual(h,other.hash))throw new Error("Mã PIN này đã được tài khoản khác sử dụng.")}const next=deepClone(accountStore),a=next.find(x=>x.id===target.id),salt=randomSalt();a.salt=salt;a.hash=await derivePIN(pin,salt,PIN_ITERATIONS);a.iterations=PIN_ITERATIONS;a.mustChangePIN=false;a.failedAttempts=0;a.lockedUntil=0;a.updatedAt=new Date().toISOString();writeAccountStore(next);startSession(accountById(a.id));closeModal();if($("app").classList.contains("hidden"))enterApp();else toast("Đã đổi mã PIN.")}catch(e){msg.textContent=e.message||"Không thể đổi mã PIN."}}
+function openOwnPIN(){if(!can("changeOwnPIN")){deny();return}$("modalTitle").textContent="Đổi mật khẩu của tôi";$("modalBody").innerHTML='<form id="ownPinForm" class="pin-change-grid" novalidate><label for="ownCurrentPin">Mật khẩu hiện tại</label><input id="ownCurrentPin" type="password" inputmode="numeric" maxlength="20" required><label for="ownNewPin">Mật khẩu mới (5–20 chữ số)</label><input id="ownNewPin" type="password" inputmode="numeric" maxlength="20" required><label for="ownNewPinConfirm">Nhập lại mật khẩu mới</label><input id="ownNewPinConfirm" type="password" inputmode="numeric" maxlength="20" required><p id="ownPinMsg" class="danger-text" aria-live="polite"></p><button class="btn success" type="submit">Lưu mật khẩu</button></form>';$('modal').classList.remove('hidden')}
+async function changeOwnPIN(event){event.preventDefault();if(!can("changeOwnPIN")){deny();return}if(!cryptoAvailable()){$("ownPinMsg").textContent=cryptoWarning();return}const target=accountById(currentUser.id);if(!target)return;const old=$("ownCurrentPin").value,password=$("ownNewPin").value,confirm=$("ownNewPinConfirm").value,msg=$("ownPinMsg");try{const oldHash=await derivePIN(old,target.salt,target.iterations);if(!constantTimeEqual(oldHash,target.hash))throw new Error("Mật khẩu hiện tại chưa đúng.");const err=validatePIN(password);if(err)throw new Error(err);if(password!==confirm)throw new Error("Hai mật khẩu mới chưa khớp.");const next=deepClone(accountStore),a=next.find(x=>x.id===target.id),salt=randomSalt();a.salt=salt;a.hash=await derivePIN(password,salt,PIN_ITERATIONS);a.iterations=PIN_ITERATIONS;a.mustChangePIN=false;a.failedAttempts=0;a.lockedUntil=0;a.updatedAt=new Date().toISOString();writeAccountStore(next);startSession(accountById(a.id));closeModal();if($("app").classList.contains("hidden"))enterApp();else toast("Đã đổi mật khẩu.");}catch(e){msg.textContent=e.message||"Không thể đổi mật khẩu."}}
+
 function deny(){toast("Bạn không có quyền thực hiện thao tác này.","danger");return false}
 function openAccountManager(){if(!can("manageAccounts")){deny();return}$("modalTitle").textContent="Quản lý tài khoản";$("modal").classList.remove("hidden");renderAccountManager()}
 function openScoutAssignment(){
@@ -620,58 +963,70 @@ function openScoutAssignment(){
 function saveScoutAssignment(event){
   event.preventDefault();if(!can("manageAccounts")){deny();return}const msg=$("assignScoutMsg");try{const id=$("assignScoutAccount")?.value||"",classes=classesFromSelect("assignScoutClasses"),next=deepClone(accountStore),target=next.find(a=>a.id===id);if(!target||target.role!=="saodo")throw new Error("Không tìm thấy tài khoản Sao Đỏ.");target.classNames=classes;target.className=classes[0]||"";target.updatedAt=new Date().toISOString();writeAccountStore(next);renderAccountManager();toast("Đã lưu phân công cho "+target.displayName+".")}catch(e){if(msg)msg.textContent=e.message||"Không thể lưu phân công."}}
 function renderAccountManager(){
-  if(!can("manageAccounts")){deny();closeModal();return}
-  const rows=[...accountStore].sort((a,b)=>a.displayName.localeCompare(b.displayName)).map(a=>'<tr><td>'+escapeHTML(a.displayName)+'</td><td><select class="form-control" id="acct-role-'+escapeHTML(a.id)+'" aria-label="Vai trò">'+VALID_ROLES.map(r=>'<option value="'+r+'" '+(r===a.role?'selected':'')+'>'+roleLabel(r)+'</option>').join("")+'</select></td><td><select multiple size="3" class="form-control" id="acct-class-'+escapeHTML(a.id)+'" aria-label="Lớp phụ trách">'+classOptions(accountAssignedClasses(a))+'</select></td><td>'+(a.active?'<span class="success-text">Đang bật</span>':'<span class="danger-text">Đã khóa</span>')+'</td><td>'+escapeHTML(a.lastLoginAt?displayDate(a.lastLoginAt):"Chưa đăng nhập")+'</td><td class="account-actions"><button class="btn small" data-action="save-account-profile" data-id="'+escapeHTML(a.id)+'">Lưu</button> <button class="btn secondary small" data-action="toggle-account" data-id="'+escapeHTML(a.id)+'">'+(a.active?'Khóa':'Bật')+'</button> <button class="btn warning small" data-action="reset-account-pin" data-id="'+escapeHTML(a.id)+'">Đặt lại PIN</button> <button class="btn danger small" data-action="delete-account" data-id="'+escapeHTML(a.id)+'">Xóa</button></td></tr>').join("");
-  $("modalBody").innerHTML='<div class="notice">Mỗi tài khoản có một mã PIN riêng gồm 5–8 chữ số. Sao Đỏ có thể được phân công nhiều lớp; một lớp có thể được phân công cho nhiều tài khoản Sao Đỏ. Không dùng trùng mã PIN giữa các tài khoản. Tài khoản đang khóa: đặt lại PIN trước, sau đó nhấn Bật.</div><form id="createAccountForm" class="account-create-form" novalidate><h3>Tạo tài khoản</h3><label>Tên hiển thị<input id="newAccountDisplay" class="form-control" maxlength="80" required></label><label>Vai trò<select id="newAccountRole" class="form-control"><option value="saodo">Sao Đỏ</option><option value="giaovien">Giáo viên</option><option value="gvcn">Giáo viên chủ nhiệm (GVCN)</option><option value="hieutruong">Hiệu trưởng</option><option value="tongphutrach">Tổng phụ trách</option></select></label><label>Lớp phụ trách (có thể chọn nhiều lớp)<select id="newAccountClasses" class="form-control" multiple size="3">'+classOptions([])+'</select></label><label>Mã PIN (5–8 chữ số)<input id="newAccountPin" class="form-control" type="password" inputmode="numeric" maxlength="8" required></label><button class="btn success" type="submit">Tạo tài khoản</button><p id="createAccountMsg" class="danger-text" aria-live="polite"></p></form><div class="toolbar"><button class="btn success" data-action="assign-scouts">Phân công Sao Đỏ</button><button class="btn secondary" data-action="export-accounts">Xuất danh sách tài khoản (không gồm PIN)</button></div><div class="table-wrap"><table><thead><tr><th>Tên hiển thị</th><th>Vai trò</th><th>Lớp</th><th>Trạng thái</th><th>Lần đăng nhập cuối</th><th>Thao tác</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  if(!can("manageAccounts")){deny();closeModal();return;}
+  const rows=[...accountStore].sort((a,b)=>a.displayName.localeCompare(b.displayName,"vi")).map(a=>'<tr><td><b>'+escapeHTML(a.displayName)+'</b></td><td>'+roleLabel(a.role)+'</td><td><select class="form-control" id="acct-role-'+escapeHTML(a.id)+'" aria-label="Vai trò">'+VALID_ROLES.map(r=>'<option value="'+r+'" '+(r===a.role?'selected':'')+'>'+roleLabel(r)+'</option>').join('')+'</select></td><td><select multiple size="3" class="form-control" id="acct-class-'+escapeHTML(a.id)+'" aria-label="Lớp phụ trách">'+classOptions(accountAssignedClasses(a))+'</select></td><td>'+(a.active?'<span class="success-text">Đang hoạt động</span>':'<span class="danger-text">Chờ duyệt/đã khóa</span>')+'</td><td>'+escapeHTML(a.lastLoginAt?displayDate(a.lastLoginAt):"Chưa đăng nhập")+'</td><td class="account-actions"><button class="btn small" data-action="save-account-profile" data-id="'+escapeHTML(a.id)+'">Lưu</button> <button class="btn secondary small" data-action="toggle-account" data-id="'+escapeHTML(a.id)+'">'+(a.active?'Khóa':'Duyệt/Bật')+'</button> <button class="btn warning small" data-action="reset-account-password" data-id="'+escapeHTML(a.id)+'">Đặt lại mật khẩu</button> <button class="btn danger small" data-action="delete-account" data-id="'+escapeHTML(a.id)+'">Xóa</button></td></tr>').join('');
+  $("modalBody").innerHTML='<div class="notice">Có 4 vai trò: Sao Đỏ, GVCN, Tổng phụ trách và Hiệu trưởng. Chỉ Tổng phụ trách được tạo tài khoản, đổi vai trò, duyệt/bật tài khoản và phân công lớp.</div><form id="createAccountForm" class="account-create-form" novalidate><h3>Tạo tài khoản</h3><label>Họ và tên<input id="newAccountDisplay" class="form-control" maxlength="80" required></label><label>Chức vụ<select id="newAccountRole" class="form-control"><option value="saodo">Sao Đỏ</option><option value="gvcn">Giáo viên chủ nhiệm (GVCN)</option><option value="tongphutrach">Tổng phụ trách</option><option value="hieutruong">Hiệu trưởng</option></select></label><label>Lớp phụ trách (chọn nhiều lớp)<select id="newAccountClasses" class="form-control" multiple size="3">'+classOptions([])+'</select></label><label>Mật khẩu (5–20 chữ số)<input id="newAccountPassword" class="form-control" type="password" inputmode="numeric" maxlength="20" required></label><label>Nhập lại mật khẩu<input id="newAccountPasswordConfirm" class="form-control" type="password" inputmode="numeric" maxlength="20" required></label><button class="btn success" type="submit">Tạo tài khoản</button><p id="createAccountMsg" class="danger-text" aria-live="polite"></p></form><div class="toolbar"><button class="btn success" data-action="assign-scouts">Phân công Sao Đỏ</button><button class="btn secondary" data-action="export-accounts">Xuất danh sách tài khoản (không gồm mật khẩu)</button></div><div class="table-wrap"><table><thead><tr><th>Họ và tên</th><th>Chức vụ hiện tại</th><th>Đổi vai trò</th><th>Lớp</th><th>Trạng thái</th><th>Lần đăng nhập cuối</th><th>Thao tác</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
-async function createManagedAccount(event){event.preventDefault();if(!can("manageAccounts")){deny();return}const msg=$("createAccountMsg");try{if(!cryptoAvailable())throw new Error(cryptoWarning());const displayName=$("newAccountDisplay").value.trim(),role=$("newAccountRole").value,classNames=classesFromSelect("newAccountClasses"),pin=$("newAccountPin").value,problem=validatePIN(pin);if(problem)throw new Error(problem);if(role!=="saodo")classNames=[];if(!displayName||displayName.length>80||!VALID_ROLES.includes(role))throw new Error("Vui lòng kiểm tra tên hiển thị, vai trò và lớp.");for(const a of accountStore){const h=await derivePIN(pin,a.salt,a.iterations);if(constantTimeEqual(h,a.hash))throw new Error("Mã PIN này đã được tài khoản khác sử dụng.")}const a=await accountRecord({displayName,role,classNames,pin,mustChangePIN:false,active:true});writeAccountStore([...accountStore,a]);toast("Đã tạo tài khoản cho "+a.displayName+".");renderAccountManager()}catch(e){if(msg)msg.textContent=e.message||"Không thể tạo tài khoản."}}
+async function createManagedAccount(event){
+  event.preventDefault();if(!can("manageAccounts")){deny();return;}const msg=$("createAccountMsg");
+  try{
+    if(!cryptoAvailable())throw new Error(cryptoWarning());
+    const displayName=String($("newAccountDisplay").value||"").trim().replace(/\s+/g," "),role=$("newAccountRole").value,classNames=classesFromSelect("newAccountClasses"),password=$("newAccountPassword").value,confirm=$("newAccountPasswordConfirm").value;
+    if(displayName.length<2||displayName.length>80)throw new Error("Họ và tên phải có từ 2 đến 80 ký tự.");
+    if(accountStore.some(a=>String(a.displayName||"").trim().toLocaleLowerCase("vi")===displayName.toLocaleLowerCase("vi")))throw new Error("Tên này đã có tài khoản.");
+    const problem=validatePIN(password);if(problem)throw new Error(problem);
+    if(password!==confirm)throw new Error("Mật khẩu nhập lại chưa khớp.");
+    if(!VALID_ROLES.includes(role))throw new Error("Vai trò không hợp lệ.");
+    if(role!=="saodo")classNames=[];
+    const a=await accountRecord({username:internalUsername(),displayName,role,classNames,pin:password,mustChangePIN:false,active:true});
+    writeAccountStore([...accountStore,a]);toast("Đã tạo tài khoản cho "+displayName+".");renderAccountManager();
+  }catch(e){if(msg)msg.textContent=e.message||"Không thể tạo tài khoản.";}
+}
 function saveAccountProfile(id){if(!can("manageAccounts")){deny();return}const next=deepClone(accountStore),a=next.find(x=>x.id===id);if(!a)return;const role=$("acct-role-"+id)?.value;let classNames=classesFromSelect("acct-class-"+id);if(role!=="saodo")classNames=[];if(!VALID_ROLES.includes(role)){toast("Vai trò không hợp lệ.","danger");return}a.role=role;a.classNames=classNames;a.className=classNames[0]||"";a.updatedAt=new Date().toISOString();try{writeAccountStore(next);renderAccountManager();toast("Đã cập nhật tài khoản.")}catch(e){toast(e.message,"danger")}}
 function toggleAccount(id){if(!can("manageAccounts")){deny();return}const a=accountById(id);if(!a)return;if(a.active&&!window.confirm("Khóa tài khoản "+a.displayName+"? Phiên đang đăng nhập ở thẻ khác sẽ bị đăng xuất."))return;const next=deepClone(accountStore),target=next.find(x=>x.id===id);target.active=!target.active;target.updatedAt=new Date().toISOString();try{writeAccountStore(next);renderAccountManager();toast(target.active?"Đã bật tài khoản.":"Đã khóa tài khoản.")}catch(e){toast(e.message,"danger")}}
 function deleteAccount(id){if(!can("manageAccounts")){deny();return}const a=accountById(id);if(!a)return;if(!window.confirm("Xóa tài khoản "+a.displayName+"? Hành động này không thể hoàn tác."))return;try{writeAccountStore(accountStore.filter(x=>x.id!==id));renderAccountManager();toast("Đã xóa tài khoản.")}catch(e){toast(e.message,"danger")}}
-function openResetAccountPIN(id){if(!can("manageAccounts")){deny();return}if(!accountById(id))return;$("modalTitle").textContent="Đặt lại mã PIN";$("modalBody").innerHTML='<div class="notice">Đặt mã PIN mới cho tài khoản đã chọn.</div><form id="resetAccountPinForm" novalidate><input id="resetAccountId" type="hidden" value="'+escapeHTML(id)+'"><label>Mã PIN mới (5–8 chữ số)<input id="resetAccountPin" class="form-control" type="password" inputmode="numeric" maxlength="8" required></label><p id="resetAccountMsg" class="danger-text" aria-live="polite"></p><button class="btn success" type="submit">Lưu PIN mới</button></form>'}
-async function resetManagedPIN(event){event.preventDefault();if(!can("manageAccounts")){deny();return}const msg=$("resetAccountMsg");try{if(!cryptoAvailable())throw new Error(cryptoWarning());const id=$("resetAccountId").value,pin=$("resetAccountPin").value,problem=validatePIN(pin);if(problem)throw new Error(problem);for(const other of accountStore){if(other.id===id)continue;const h=await derivePIN(pin,other.salt,other.iterations);if(constantTimeEqual(h,other.hash))throw new Error("Mã PIN này đã được tài khoản khác sử dụng.")}const next=deepClone(accountStore),a=next.find(x=>x.id===id);if(!a)throw new Error("Không tìm thấy tài khoản.");const salt=randomSalt();a.salt=salt;a.hash=await derivePIN(pin,salt,PIN_ITERATIONS);a.iterations=PIN_ITERATIONS;a.mustChangePIN=false;a.failedAttempts=0;a.lockedUntil=0;a.updatedAt=new Date().toISOString();writeAccountStore(next);closeModal();toast("Đã đặt lại mã PIN.")}catch(e){if(msg)msg.textContent=e.message||"Không thể đặt lại mã PIN."}}
-function exportAccounts(){if(!can("manageAccounts")){deny();return}const rows=[["Tài khoản","Tên hiển thị","Vai trò","Lớp","Trạng thái"]];accountStore.forEach(a=>rows.push([a.username,a.displayName,roleLabel(a.role),a.className||"",a.active?"Đang bật":"Đã khóa"]));csvDownload(rows,"SAODO_DanhSachTaiKhoan_"+dateStamp()+".csv")}
+function openResetAccountPIN(id){if(!can("manageAccounts")){deny();return}if(!accountById(id))return;$("modalTitle").textContent="Đặt lại mật khẩu";$("modalBody").innerHTML='<div class="notice">Đặt mật khẩu số mới cho tài khoản đã chọn.</div><form id="resetAccountPinForm" novalidate><input id="resetAccountId" type="hidden" value="'+escapeHTML(id)+'"><label>Mật khẩu mới (5–20 chữ số)<input id="resetAccountPin" class="form-control" type="password" inputmode="numeric" maxlength="20" required></label><p id="resetAccountMsg" class="danger-text" aria-live="polite"></p><button class="btn success" type="submit">Lưu mật khẩu mới</button></form>'}
+async function resetManagedPIN(event){
+  event.preventDefault();if(!can("manageAccounts")){deny();return;}const msg=$("resetAccountMsg");
+  try{
+    if(!cryptoAvailable())throw new Error(cryptoWarning());
+    const id=$("resetAccountId").value,password=$("resetAccountPin").value,problem=validatePIN(password);if(problem)throw new Error(problem);
+    const next=deepClone(accountStore),a=next.find(x=>x.id===id);if(!a)throw new Error("Không tìm thấy tài khoản.");
+    const salt=randomSalt();a.salt=salt;a.hash=await derivePIN(password,salt,PIN_ITERATIONS);a.iterations=PIN_ITERATIONS;a.mustChangePIN=false;a.failedAttempts=0;a.lockedUntil=0;a.updatedAt=new Date().toISOString();
+    writeAccountStore(next);closeModal();toast("Đã đặt lại mật khẩu.");
+  }catch(e){if(msg)msg.textContent=e.message||"Không thể đặt lại mật khẩu.";}
+}
+function exportAccounts(){if(!can("manageAccounts")){deny();return}const rows=[["Họ và tên","Vai trò","Lớp","Trạng thái"]];accountStore.forEach(a=>rows.push([a.displayName,roleLabel(a.role),a.className||"",a.active?"Đang bật":"Đã khóa"]));csvDownload(rows,"SAODO_DanhSachTaiKhoan_"+dateStamp()+".csv")}
 function handleAccountStorage(event){
   try{if(event.newValue===null){accountStore=[];accountsRaw=null;accountIssue=null}else{const parsed=JSON.parse(event.newValue);validateAccountList(parsed);accountStore=parsed;accountsRaw=event.newValue;accountIssue=null}}
   catch(e){accountIssue={message:"Kho tài khoản thay đổi thành dữ liệu không hợp lệ. Đã khóa phiên để tránh dùng quyền cũ."};if(currentUser)logout(accountIssue.message);else setLoginMode("error",accountIssue.message);return}
   if(currentUser)reconcileCurrentAccount();else paintLoginMode();
 }
-async function migrateLegacyPasswordAccounts(){
-  const raw=window.localStorage.getItem(ACCOUNT_KEY);if(!raw)return;
-  let old;try{old=JSON.parse(raw)}catch(e){return}
-  if(!Array.isArray(old)||!old.length||old.some(a=>!isObject(a)||typeof a.mustChangePassword!=="boolean")||old.some(a=>Object.prototype.hasOwnProperty.call(a,"mustChangePIN")))return;
-  if(!cryptoAvailable())throw new Error(cryptoWarning());
-  const admin=old.find(a=>a.role==="tongphutrach"&&a.active)||old.find(a=>a.role==="tongphutrach");
-  if(!admin)throw new Error("Tài khoản cũ không có Tổng phụ trách. Hãy kiểm tra dữ liệu tài khoản trước khi chuyển sang PIN.");
-  const migrated=[];
-  for(const oldAccount of old){
-    const pin=oldAccount.id===admin.id?"12345":String(10000000+Math.floor(Math.random()*90000000));
-    const salt=randomSalt(),hash=await derivePIN(pin,salt,PIN_ITERATIONS);
-    migrated.push({...oldAccount,salt,hash,iterations:PIN_ITERATIONS,active:oldAccount.id===admin.id,mustChangePIN:false,failedAttempts:0,lockedUntil:0,updatedAt:new Date().toISOString()});
-  }
-  const nextRaw=JSON.stringify(migrated);window.localStorage.setItem(ACCOUNT_KEY,nextRaw);
-  if(window.localStorage.getItem(ACCOUNT_KEY)!==nextRaw)throw new Error("Không xác nhận được quá trình chuyển tài khoản sang PIN.");
-  accountMigrationNotice="Đã chuyển tài khoản cũ sang đăng nhập PIN. Tổng phụ trách dùng PIN 12345; các tài khoản cũ khác đang khóa để quản trị viên đặt PIN mới và bật lại trong Quản lý tài khoản.";
-}
 async function initializeAuth(){
-  try{legacyPinExists=window.localStorage.getItem(PIN_RECORD_KEY)!==null;await migrateLegacyPasswordAccounts()}catch(e){accountIssue={message:e.message||"Không thể chuyển tài khoản sang PIN an toàn."}}
+  try{await migrateStoredAccounts();}catch(e){accountIssue={message:e.message||"Không thể cập nhật kho tài khoản cũ an toàn."};}
   accountStore=loadAccountStore();
-  if(accountIssue){setLoginMode("error",accountIssue.message);renderAll();return}
-  paintLoginMode();const restored=restoreSession();if(!restored){clearStoredSession();showLogin()}
+  if(accountIssue){setLoginMode("error",accountIssue.message);renderAll();return;}
+  paintLoginMode();
+  const restored=restoreSession();
+  if(!restored){clearStoredSession();showLogin();}
   if(accountMigrationNotice)setLoginMessage(accountMigrationNotice,false);
   if(!cryptoAvailable())setLoginMessage(cryptoWarning());
   renderAll();
 }
-
 function handleClick(event){
   const sectionButton=event.target.closest("[data-section]");if(sectionButton){showSection(sectionButton.dataset.section);return}
   const button=event.target.closest("[data-action]");if(!button||button.disabled)return;const action=button.dataset.action;
   if(action==="logout")logout();
-  else if(action==="toggle-pin"){const field=$(button.dataset.target);if(field){field.type=field.type==="password"?"text":"password";const shown=field.type==="text";button.textContent=shown?"Ẩn":"Hiện";button.setAttribute("aria-label",shown?"Ẩn mã PIN":"Hiện mã PIN");button.setAttribute("aria-pressed",String(shown))}}
+  else if(action==="show-login"){setLoginMode("login");}
+  else if(action==="show-register"){setLoginMode(accountStore.length?"register":"first-register");}
+  else if(action==="toggle-password"){const field=$(button.dataset.target);if(field){field.type=field.type==="password"?"text":"password";button.textContent=field.type==="text"?"Ẩn":"Hiện";}}
   else if(action==="close-modal")closeModal();else if(action==="open-tools")showSection("tools");
   else if(action==="reset-score"){if(!can("scoring")){deny();return}renderScore();toast("Đã làm mới phiếu chấm.")}
   else if(action==="save-session")saveSession();else if(action==="close-week")closeWeek();
   else if(action==="open-history")openModal(button.dataset.class);else if(action==="open-weekly-archive")openWeeklyArchive();
+  else if(action==="select-month-from-year"){
+    selectedMonthId=button.dataset.id;showSection("month");renderMonthRank();
+  }
   else if(action==="archive-open-week"){weeklyArchiveState={level:"ranking",weekId:button.dataset.id,className:null,ruleIndex:null,sessionId:null};renderWeeklyArchive()}
   else if(action==="delete-closed-week")deleteClosedWeek(button.dataset.id);
   else if(action==="archive-open-class"){weeklyArchiveState={level:"class",weekId:button.dataset.id,className:button.dataset.class,ruleIndex:null,sessionId:null};renderWeeklyArchive()}
@@ -685,12 +1040,19 @@ function handleClick(event){
   else if(action==="backup-json")backupJSON();else if(action==="choose-restore"){if(!can("restore")){deny();return}$("restoreFile").click()}
   else if(action==="export-all")exportAllCSV();else if(action==="export-word")exportAllWord();else if(action==="reset-all")resetAll();else if(action==="integrity")runIntegrityCheck();else if(action==="download-raw")downloadRaw();
   else if(action==="own-pin")openOwnPIN();else if(action==="manage-accounts")openAccountManager();else if(action==="assign-scouts")openScoutAssignment();else if(action==="export-accounts")exportAccounts();
-  else if(action==="save-account-profile")saveAccountProfile(button.dataset.id);else if(action==="toggle-account")toggleAccount(button.dataset.id);else if(action==="delete-account")deleteAccount(button.dataset.id);else if(action==="reset-account-pin")openResetAccountPIN(button.dataset.id);
+  else if(action==="save-account-profile")saveAccountProfile(button.dataset.id);else if(action==="toggle-account")toggleAccount(button.dataset.id);else if(action==="delete-account")deleteAccount(button.dataset.id);else if(action==="reset-account-password")openResetAccountPIN(button.dataset.id);
 }
 
-function handleInput(event){const target=event.target;if(target.matches("#weekSearch")){filterTable("weekTable",target.value);return}if(target.matches("#archiveClassSearch")){filterTable("archiveRankTable",target.value);return}if(target.matches("#scoreRuleSearch")){filterScoreRules(target.value);return}if(target.matches("#loginPin,#firstAdminName,#firstAdminPin,#requiredNewPin,#requiredNewPinConfirm")){if($("loginMsg"))setLoginMessage("");return}if(target.closest("#scoreForm")&&target.matches(".student-count,.student-name,.custom-rule-name,.custom-rule-point")){const dirty=$("draftIndicator");if(dirty)dirty.textContent="Phiếu có thay đổi chưa lưu";calc();if(target.matches(".custom-rule-name,.custom-rule-point"))filterScoreRules($("scoreRuleSearch")?.value||"")}}
+function handleInput(event){const target=event.target;if(target.matches("#weekSearch")){filterTable("weekTable",target.value);return}if(target.matches("#archiveClassSearch")){filterTable("archiveRankTable",target.value);return}if(target.matches("#scoreRuleSearch")){filterScoreRules(target.value);return}if(target.matches("#loginUsername,#loginPassword,#registerName,#registerRole,#registerPassword,#registerPasswordConfirm,#requiredNewPin,#requiredNewPinConfirm")){if($("loginMsg"))setLoginMessage("");return}if(target.closest("#scoreForm")&&target.matches(".student-count,.student-name,.custom-rule-name,.custom-rule-point")){const dirty=$("draftIndicator");if(dirty)dirty.textContent="Phiếu có thay đổi chưa lưu";calc();if(target.matches(".custom-rule-name,.custom-rule-point"))filterScoreRules($("scoreRuleSearch")?.value||"")}}
 
-function handleChange(event){const target=event.target;if(target.matches("#assignScoutAccount")){const a=accountById(target.value),classes=$("assignScoutClasses");if(a&&classes)classes.innerHTML=classOptions(accountAssignedClasses(a));return}if(target.matches("#lopSelect")){selectedScoreClass=LOPS.includes(target.value)?target.value:LOPS[0];renderScore();return}if(target.matches("#restoreFile")){restoreJSON(event)}}
+function handleChange(event){
+  const target=event.target;
+  if(target.matches("#assignScoutAccount")){const a=accountById(target.value),classes=$("assignScoutClasses");if(a&&classes)classes.innerHTML=classOptions(accountAssignedClasses(a));return;}
+  if(target.matches("#lopSelect")){selectedScoreClass=LOPS.includes(target.value)?target.value:LOPS[0];renderScore();return;}
+  if(target.matches("#periodSelect[data-role=month]")){selectedMonthId=target.value;renderMonthRank();return;}
+  if(target.matches("#periodSelect[data-role=year]")){selectedYearId=target.value;renderYearRank();return;}
+  if(target.matches("#restoreFile")){restoreJSON(event);}
+}
 function filterTable(id,query){const table=$(id);if(!table)return;const term=String(query||"").toLocaleLowerCase("vi");table.querySelectorAll("tbody tr").forEach(row=>row.style.display=row.textContent.toLocaleLowerCase("vi").includes(term)?"":"none")}
 function filterScoreRules(query){const term=String(query||"").trim().toLocaleLowerCase("vi");document.querySelectorAll("#scoreForm [data-rule-card],#scoreForm [data-custom-rule-card]").forEach(card=>{const values=[card.textContent,...Array.from(card.querySelectorAll("input"),input=>input.value)].join(" ").toLocaleLowerCase("vi");card.style.display=!term||values.includes(term)?"":"none"})}
 
@@ -708,5 +1070,6 @@ window.addEventListener("storage",event=>{
 document.addEventListener("pointerdown",touchSession,{passive:true});document.addEventListener("pointermove",touchSession,{passive:true});document.addEventListener("keydown",touchSession);document.addEventListener("touchstart",touchSession,{passive:true});
 document.addEventListener("visibilitychange",checkSessionTimeout);window.setInterval(checkSessionTimeout,10000);
 initializeAuth();
-
-      
+</script>
+</body>
+</html>
