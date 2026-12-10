@@ -229,25 +229,19 @@ td.text-left{text-align:left}
           <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
           <button class="btn ghost small" type="button" data-action="toggle-password" data-target="loginPassword">Hiện</button>
         </div>
+        <button class="btn ghost small" type="button" data-action="reset-password" style="margin-top:8px">Quên mật khẩu?</button>
       </div>
       <div id="registerFields" class="hidden">
         <label for="registerName">Họ và tên</label>
         <input id="registerName" type="text" maxlength="80" autocomplete="name" placeholder="Nhập họ và tên" required>
         <label for="registerEmail">Email</label>
         <input id="registerEmail" type="email" maxlength="254" autocomplete="email" placeholder="Nhập địa chỉ email" required>
-        <label for="registerRole">Vai trò dự kiến</label>
-        <select id="registerRole" class="form-control" disabled>
-          <option value="saodo">Sao Đỏ</option>
-          <option value="gvcn">Giáo viên chủ nhiệm (GVCN)</option>
-          <option value="tongphutrach">Tổng phụ trách Đội</option>
-          <option value="hieutruong">Hiệu trưởng</option>
-        </select>
         <label for="registerStudyClass">Lớp đang học</label>
         <select id="registerStudyClass" class="form-control" required>
           <option value="">Chọn lớp đang học</option>
           <option>6A</option><option>6B</option><option>6C</option><option>7A</option><option>7B</option><option>7C</option><option>8A</option><option>8B</option><option>8C</option><option>9A</option><option>9B</option><option>9C</option>
         </select>
-        <p class="login-help">Hệ thống tự động giao lớp kế tiếp để chấm, không cần chọn nhiều lớp.</p>
+        <p class="login-help">Thông tin này được lưu cùng tài khoản Supabase để dùng lại trên thiết bị khác.</p>
         <label for="registerPassword">Mật khẩu (tối thiểu 6 ký tự)</label>
         <div class="password-control">
           <input id="registerPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Tạo mật khẩu" required>
@@ -255,7 +249,7 @@ td.text-left{text-align:left}
         </div>
         <label for="registerPasswordConfirm">Nhập lại mật khẩu</label>
         <input id="registerPasswordConfirm" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
-        <p id="registerHelp" class="login-help">Tài khoản mới ở trạng thái chờ kích hoạt; vai trò và lớp phụ trách do Tổng phụ trách Đội cấp trong hệ thống.</p>
+        <p id="registerHelp" class="login-help">Sau khi xác minh email, bạn dùng cùng email và mật khẩu để đăng nhập trên điện thoại hoặc máy tính khác. Nếu trường yêu cầu duyệt, Tổng phụ trách sẽ kích hoạt quyền Sao Đỏ.</p>
       </div>
       <div class="login-actions"><button id="loginSubmit" class="btn success" type="submit">Đăng nhập</button></div>
     </form>
@@ -1184,13 +1178,12 @@ function setLoginMessage(message,isError=true){const node=$("loginMsg");if(!node
 function paintLoginMode(){
   loginMode="login";
   $("loginTitle").textContent="SAO ĐỎ PHƯỚC AN";
-  $("loginSubtitle").textContent="Đăng nhập bằng email và mật khẩu tài khoản.";
+  $("loginSubtitle").textContent="Đăng nhập bằng tài khoản Supabase của bạn.";
   $("loginFields").classList.remove("hidden");
   $("registerFields").classList.add("hidden");
   $("showLoginBtn").classList.add("hidden");
   $("showRegisterBtn").classList.remove("hidden");
   $("loginSubmit").textContent="Đăng nhập";
-  $("registerRole").disabled=true;
 }
 function setLoginMode(mode,message=""){
   loginMode=mode;
@@ -1200,7 +1193,7 @@ function setLoginMode(mode,message=""){
   $("showLoginBtn").classList.toggle("hidden",!registering);
   $("showRegisterBtn").classList.toggle("hidden",registering);
   $("loginTitle").textContent=registering?"Tạo tài khoản":"SAO ĐỎ PHƯỚC AN";
-  $("loginSubtitle").textContent=registering?"Đăng ký tài khoản bằng email xác thực.":"Đăng nhập bằng email và mật khẩu tài khoản.";
+  $("loginSubtitle").textContent=registering?"Tạo một lần, đăng nhập trên mọi thiết bị.":"Đăng nhập bằng tài khoản Supabase của bạn.";
   $("loginSubmit").textContent=registering?"Đăng ký tài khoản":"Đăng nhập";
   setLoginMessage(message,true);
 }
@@ -1208,6 +1201,16 @@ function setLoginBusy(busy){
   authBusy=busy;
   const button=$("loginSubmit");
   if(button){button.disabled=busy;button.textContent=busy?"Đang xử lý…":(loginMode==="register"?"Đăng ký tài khoản":"Đăng nhập")}
+}
+async function resetPassword(){
+  if(!sb){setLoginMessage("Không tải được kết nối Supabase.");return}
+  const email=String($("loginUsername").value||"").trim().toLowerCase();
+  if(!email){setLoginMessage("Nhập email ở ô đăng nhập trước khi chọn Quên mật khẩu.");$("loginUsername").focus();return}
+  try{
+    const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+    if(error)throw error;
+    setLoginMessage("Đã gửi email đặt lại mật khẩu. Bạn có thể mở liên kết trên bất kỳ thiết bị nào.",false);
+  }catch(e){setLoginMessage(e?.message||"Không thể gửi email đặt lại mật khẩu.")}
 }
 function showLogin(){$("app").classList.add("hidden");$("login").classList.remove("hidden");updateUserBadge()}
 function enterApp(){
@@ -1288,7 +1291,7 @@ async function registerFromLogin(){
   if(error)throw error;
   if(data.session)await sb.auth.signOut();
   $("loginForm").reset();paintLoginMode();
-  setLoginMessage(data.session?"Đăng ký thành công. Tài khoản đang chờ Tổng phụ trách Đội kích hoạt.":"Đã gửi email xác minh. Vui lòng xác nhận trong hộp thư, sau đó chờ Tổng phụ trách Đội kích hoạt.",false);
+  setLoginMessage(data.session?"Đăng ký thành công. Tài khoản đã lưu trên Supabase; hãy dùng cùng email và mật khẩu trên thiết bị khác.":"Đã gửi email xác minh. Xác nhận một lần, sau đó dùng cùng email và mật khẩu trên mọi thiết bị.",false);
 }
 async function handleLogin(event){
   event.preventDefault();if(authBusy)return;setLoginBusy(true);
@@ -1367,6 +1370,7 @@ function handleClick(event){
   if(action==="logout")logout();
   else if(action==="show-login")setLoginMode("login");
   else if(action==="show-register")setLoginMode("register");
+  else if(action==="reset-password")resetPassword();
   else if(action==="toggle-password"){const field=$(button.dataset.target);if(field){field.type=field.type==="password"?"text":"password";button.textContent=field.type==="text"?"Ẩn":"Hiện"}}
   else if(action==="close-modal")closeModal();
   else if(action==="open-tools")showSection("tools");
@@ -1436,3 +1440,5 @@ initializeAuth();
 </script>
 </body>
 </html>
+
+  
