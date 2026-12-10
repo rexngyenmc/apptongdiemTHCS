@@ -183,7 +183,7 @@ td b{color:#26382d}
   <header class="topbar">
     <div class="brand"><h2>SAO ĐỎ SỐ </h2><small>ỨNG DỤNG QUẢN LÍ THI ĐUA LIÊN ĐỘI </small></div>
     <nav class="menu" aria-label="Điều hướng chính">
-      <button class="btn" data-section="week">BXH Tuần</button><button class="btn" data-section="month">BXH Tháng</button><button class="btn" data-section="year">BXH Năm</button><button id="scoreNavButton" class="btn success" data-section="score">Chấm điểm</button><button class="btn secondary" data-section="tools">Tiện ích</button><span id="userBadge" class="user-badge"></span><button id="logoutBtn" class="btn secondary" data-action="logout">Đăng xuất</button>
+      <button class="btn" data-section="week">BXH Tuần</button><button class="btn" data-section="month">BXH Tháng</button><button class="btn" data-section="year">BXH Năm</button><button id="scoreNavButton" class="btn success" data-section="score">Chấm điểm</button><button class="btn secondary" data-section="tools">Tiện ích</button><button id="assignmentNavButton" class="btn secondary hidden" data-action="assign-scouts">Phân công Sao Đỏ</button><span id="userBadge" class="user-badge"></span><button id="logoutBtn" class="btn secondary" data-action="logout">Đăng xuất</button>
     </nav>
   </header>
   <div id="dataAlert" class="data-banner" aria-live="polite"></div>
@@ -860,7 +860,7 @@ function setLoginMode(mode,message=""){
 }
 function paintLoginMode(){if(accountIssue){setLoginMode("error",accountIssue.message);return}setLoginMode(accountStore.length?"login":"first-register");}
 function showLogin(){ $("app").classList.add("hidden");$("login").classList.remove("hidden");updateUserBadge(); }
-function enterApp(){if(!currentUser)return;if(currentUser.mustChangePIN){showLogin();setLoginMode("must-change","Bạn phải đổi mật khẩu trước khi tiếp tục.");return}$("login").classList.add("hidden");$("app").classList.remove("hidden");$("loginForm").reset();setLoginMode("login");updateUserBadge();renderAll()}
+function enterApp(){if(!currentUser)return;if(currentUser.mustChangePIN){showLogin();setLoginMode("must-change","Bạn phải đổi mật khẩu trước khi tiếp tục.");return}$("login").classList.add("hidden");$("app").classList.remove("hidden");$("loginForm").reset();setLoginMode("login");updateUserBadge();const ab=$("assignmentNavButton");if(ab)ab.classList.toggle("hidden",currentUser.role!=="tongphutrach");renderAll()}
 function requirePINChange(){if(!currentUser)return;currentUser.mustChangePIN=true;storeSession();closeModal();showLogin();setLoginMode("must-change","Tổng phụ trách yêu cầu đổi mật khẩu trước khi tiếp tục.")}
 function logout(message=""){
   currentUser=null;sessionLastActivity=0;clearStoredSession();
@@ -1005,6 +1005,38 @@ function handleAccountStorage(event){
   catch(e){accountIssue={message:"Kho tài khoản thay đổi thành dữ liệu không hợp lệ. Đã khóa phiên để tránh dùng quyền cũ."};if(currentUser)logout(accountIssue.message);else setLoginMode("error",accountIssue.message);return}
   if(currentUser)reconcileCurrentAccount();else paintLoginMode();
 }
+async function openScoutAssignment(){
+  if(!can("manageAccounts")){deny();return;}
+  $("modalTitle").textContent="Bảng phân công Sao Đỏ theo lớp";
+  $("modalBody").innerHTML='<div class="notice">Tổng phụ trách chọn một tài khoản Sao Đỏ, sau đó tích các lớp được giao. Tài khoản chỉ chấm được những lớp được phân công; quyền được kiểm tra lại ở cơ sở dữ liệu.</div><p>Đang tải danh sách tài khoản…</p>';
+  $("modal").classList.remove("hidden");
+  try{
+    const {data,error}=await sb.rpc("admin_list_scout_assignments");
+    if(error)throw error;
+    const rows=data||[];
+    if(!rows.length){$("modalBody").innerHTML+='<p class="empty">Chưa có tài khoản Sao Đỏ nào. Học sinh cần đăng ký tài khoản trước.</p>';return;}
+    const options=rows.map(r=>'<option value="'+escapeHTML(r.user_id)+'">'+escapeHTML(r.display_name||r.email)+' · '+escapeHTML(r.email)+(r.active?'':' · Chưa kích hoạt')+'</option>').join('');
+    const table=rows.map(r=>'<tr><td>'+escapeHTML(r.display_name||'Chưa đặt tên')+'</td><td>'+escapeHTML(r.email)+'</td><td>'+(r.active?'<span class="success-text">Đang hoạt động</span>':'<span class="danger-text">Chưa kích hoạt</span>')+'</td><td>'+escapeHTML((r.class_names||[]).join(', ')||'Chưa phân công')+'</td></tr>').join('');
+    $("modalBody").innerHTML='<div class="account-create-form"><form id="cloudAssignForm"><label>Tài khoản Sao Đỏ<select id="cloudAssignUser" class="form-control">'+options+'</select></label><label>Các lớp được phép chấm<select id="cloudAssignClasses" class="form-control" multiple size="8">'+LOPS.map(c=>'<option value="'+c+'">'+c+'</option>').join('')+'</select></label><p class="muted">Có thể giao nhiều lớp cho một Sao Đỏ. Một lớp cũng có thể có nhiều Sao Đỏ.</p><button class="btn success" type="submit">Lưu phân công</button><p id="cloudAssignMsg" aria-live="polite"></p></form></div><h3>Danh sách phân công hiện tại</h3><div class="table-wrap"><table><thead><tr><th>Tên Sao Đỏ</th><th>Email</th><th>Trạng thái</th><th>Lớp được giao</th></tr></thead><tbody>'+table+'</tbody></table></div>';
+    const userSel=$("cloudAssignUser"), classSel=$("cloudAssignClasses");
+    const applyCurrent=()=>{const r=rows.find(x=>x.user_id===userSel.value);const assigned=new Set(r?.class_names||[]);[...classSel.options].forEach(o=>o.selected=assigned.has(o.value));};
+    userSel.addEventListener("change",applyCurrent);applyCurrent();
+    $("cloudAssignForm").addEventListener("submit",saveCloudScoutAssignment);
+  }catch(e){$("modalBody").innerHTML+='<p class="danger-text">Không tải được bảng phân công: '+escapeHTML(e.message||String(e))+'</p>';}
+}
+async function saveCloudScoutAssignment(event){
+  event.preventDefault();if(!can("manageAccounts")){deny();return;}
+  const userId=$("cloudAssignUser").value;
+  const classes=[...$("cloudAssignClasses").selectedOptions].map(o=>o.value);
+  const msg=$("cloudAssignMsg");
+  try{
+    const {error}=await sb.rpc("admin_set_scout_assignments",{p_user_id:userId,p_classes:classes});
+    if(error)throw error;
+    if(msg){msg.className="success-text";msg.textContent="Đã lưu phân công thành công. Quyền chấm mới có hiệu lực ngay ở lần kiểm tra tiếp theo.";}
+    await openScoutAssignment();
+  }catch(e){if(msg){msg.className="danger-text";msg.textContent=e.message||"Không thể lưu phân công.";}}
+}
+
 async function initializeAuth(){
   try{await migrateStoredAccounts();}catch(e){accountIssue={message:e.message||"Không thể cập nhật kho tài khoản cũ an toàn."};}
   accountStore=loadAccountStore();
@@ -1084,7 +1116,7 @@ function cloudProfileToAccount(profile, assignments=[]) {
 }
 function can(permission) {
   if (!currentUser || !currentUser.active) return false;
-  if (permission === "manageAccounts") return false; // Tài khoản và phân quyền quản trị qua Supabase Dashboard/SQL, không lưu quyền ở trình duyệt.
+  if (permission === "manageAccounts") return currentUser.role === "tongphutrach";
   return PERMISSIONS[currentUser.role]?.[permission] === true;
 }
 function paintLoginMode(){
@@ -1117,6 +1149,8 @@ async function loadCloudProfile(user){
   startSession(accountStore[0]);
   currentUser.email = profile.email;
   currentUser.username = profile.email;
+  const adminButton = $("assignmentNavButton");
+  if (adminButton) adminButton.classList.toggle("hidden", profile.role !== "tongphutrach");
   return profile;
 }
 async function fetchCloudState({seedIfMissing=false}={}){
@@ -1209,6 +1243,38 @@ function setLoginMode(mode,message=""){
   $("registerHelp").textContent = "Tài khoản mới mặc định ở trạng thái chờ duyệt; vai trò và lớp do Tổng phụ trách cấp trong Supabase.";
   if (message) setLoginMessage(message); else setLoginMessage("");
 }
+async function openScoutAssignment(){
+  if(!can("manageAccounts")){deny();return;}
+  $("modalTitle").textContent="Bảng phân công Sao Đỏ theo lớp";
+  $("modalBody").innerHTML='<div class="notice">Tổng phụ trách chọn một tài khoản Sao Đỏ, sau đó tích các lớp được giao. Tài khoản chỉ chấm được những lớp được phân công; quyền được kiểm tra lại ở cơ sở dữ liệu.</div><p>Đang tải danh sách tài khoản…</p>';
+  $("modal").classList.remove("hidden");
+  try{
+    const {data,error}=await sb.rpc("admin_list_scout_assignments");
+    if(error)throw error;
+    const rows=data||[];
+    if(!rows.length){$("modalBody").innerHTML+='<p class="empty">Chưa có tài khoản Sao Đỏ nào. Học sinh cần đăng ký tài khoản trước.</p>';return;}
+    const options=rows.map(r=>'<option value="'+escapeHTML(r.user_id)+'">'+escapeHTML(r.display_name||r.email)+' · '+escapeHTML(r.email)+(r.active?'':' · Chưa kích hoạt')+'</option>').join('');
+    const table=rows.map(r=>'<tr><td>'+escapeHTML(r.display_name||'Chưa đặt tên')+'</td><td>'+escapeHTML(r.email)+'</td><td>'+(r.active?'<span class="success-text">Đang hoạt động</span>':'<span class="danger-text">Chưa kích hoạt</span>')+'</td><td>'+escapeHTML((r.class_names||[]).join(', ')||'Chưa phân công')+'</td></tr>').join('');
+    $("modalBody").innerHTML='<div class="account-create-form"><form id="cloudAssignForm"><label>Tài khoản Sao Đỏ<select id="cloudAssignUser" class="form-control">'+options+'</select></label><label>Các lớp được phép chấm<select id="cloudAssignClasses" class="form-control" multiple size="8">'+LOPS.map(c=>'<option value="'+c+'">'+c+'</option>').join('')+'</select></label><p class="muted">Có thể giao nhiều lớp cho một Sao Đỏ. Một lớp cũng có thể có nhiều Sao Đỏ.</p><button class="btn success" type="submit">Lưu phân công</button><p id="cloudAssignMsg" aria-live="polite"></p></form></div><h3>Danh sách phân công hiện tại</h3><div class="table-wrap"><table><thead><tr><th>Tên Sao Đỏ</th><th>Email</th><th>Trạng thái</th><th>Lớp được giao</th></tr></thead><tbody>'+table+'</tbody></table></div>';
+    const userSel=$("cloudAssignUser"), classSel=$("cloudAssignClasses");
+    const applyCurrent=()=>{const r=rows.find(x=>x.user_id===userSel.value);const assigned=new Set(r?.class_names||[]);[...classSel.options].forEach(o=>o.selected=assigned.has(o.value));};
+    userSel.addEventListener("change",applyCurrent);applyCurrent();
+    $("cloudAssignForm").addEventListener("submit",saveCloudScoutAssignment);
+  }catch(e){$("modalBody").innerHTML+='<p class="danger-text">Không tải được bảng phân công: '+escapeHTML(e.message||String(e))+'</p>';}
+}
+async function saveCloudScoutAssignment(event){
+  event.preventDefault();if(!can("manageAccounts")){deny();return;}
+  const userId=$("cloudAssignUser").value;
+  const classes=[...$("cloudAssignClasses").selectedOptions].map(o=>o.value);
+  const msg=$("cloudAssignMsg");
+  try{
+    const {error}=await sb.rpc("admin_set_scout_assignments",{p_user_id:userId,p_classes:classes});
+    if(error)throw error;
+    if(msg){msg.className="success-text";msg.textContent="Đã lưu phân công thành công. Quyền chấm mới có hiệu lực ngay ở lần kiểm tra tiếp theo.";}
+    await openScoutAssignment();
+  }catch(e){if(msg){msg.className="danger-text";msg.textContent=e.message||"Không thể lưu phân công.";}}
+}
+
 async function initializeAuth(){
   if (!sb) { setLoginMode("login","Không tải được Supabase SDK. Hãy kiểm tra Internet hoặc mở ứng dụng qua HTTPS."); renderAll(); return; }
   try {
