@@ -142,14 +142,16 @@ td b{color:#26382d}
     </div>
     <form id="loginForm" novalidate>
       <div id="loginFields">
-        <label for="loginUsername">Họ và tên</label>
-        <input id="loginUsername" type="text" maxlength="80" autocomplete="username" placeholder="Nhập họ tên đã đăng ký" required>
-        <label for="loginPassword">Mật khẩu (chỉ gồm số)</label>
-        <div class="password-control"><input id="loginPassword" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Nhập mật khẩu số" required><button class="btn ghost small" type="button" data-action="toggle-password" data-target="loginPassword">Hiện</button></div>
+        <label for="loginUsername">Email</label>
+        <input id="loginUsername" type="email" maxlength="254" autocomplete="username" placeholder="Nhập email Supabase Auth" required>
+        <label for="loginPassword">Mật khẩu</label>
+        <div class="password-control"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required><button class="btn ghost small" type="button" data-action="toggle-password" data-target="loginPassword">Hiện</button></div>
       </div>
       <div id="registerFields" class="hidden">
         <label for="registerName">Họ và tên</label>
         <input id="registerName" type="text" maxlength="80" autocomplete="name" placeholder="Nhập họ và tên của bạn" required>
+        <label for="registerEmail">Email</label>
+        <input id="registerEmail" type="email" maxlength="254" autocomplete="email" placeholder="Nhập email cá nhân" required>
         <label for="registerRole">Chức vụ</label>
         <select id="registerRole" class="form-control" required>
           <option value="saodo">Sao Đỏ</option>
@@ -157,8 +159,8 @@ td b{color:#26382d}
           <option value="tongphutrach">Tổng phụ trách</option>
           <option value="hieutruong">Hiệu trưởng</option>
         </select>
-        <label for="registerPassword">Mật khẩu (5–20 chữ số)</label>
-        <div class="password-control"><input id="registerPassword" type="password" inputmode="numeric" maxlength="20" autocomplete="new-password" placeholder="Chỉ nhập số" required><button class="btn ghost small" type="button" data-action="toggle-password" data-target="registerPassword">Hiện</button></div>
+        <label for="registerPassword">Mật khẩu (ít nhất 6 ký tự)</label>
+        <div class="password-control"><input id="registerPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Tạo mật khẩu" required><button class="btn ghost small" type="button" data-action="toggle-password" data-target="registerPassword">Hiện</button></div>
         <label for="registerPasswordConfirm">Nhập lại mật khẩu</label>
         <input id="registerPasswordConfirm" type="password" inputmode="numeric" maxlength="20" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
         <p id="registerHelp" class="login-help"></p>
@@ -173,7 +175,7 @@ td b{color:#26382d}
       <div class="login-actions"><button id="loginSubmit" class="btn success" type="submit">Đăng nhập</button></div>
     </form>
     <p id="loginMsg" class="danger-text" aria-live="polite"></p>
-    <p class="footer-note">Mật khẩu chỉ gồm chữ số. Tài khoản đang lưu trên trình duyệt/thiết bị hiện tại; muốn dùng chung nhiều thiết bị cần máy chủ hoặc cơ sở dữ liệu đồng bộ.</p>
+    <p class="footer-note">Đăng nhập và dữ liệu được quản lý bởi Supabase Auth và cơ sở dữ liệu trực tuyến. Không chia sẻ mật khẩu hoặc khóa quản trị.</p>
   </div>
 </div>
 
@@ -199,6 +201,7 @@ td b{color:#26382d}
 <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
 <input id="restoreFile" class="hidden" type="file" accept=".json,application/json" aria-label="Chọn tệp sao lưu JSON">
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
 
@@ -681,7 +684,7 @@ function renderTools(){
   if(can("reset"))cards.push('<div class="stat tool-card"><b>Đặt lại hệ thống</b><p class="muted">Chỉ xóa dữ liệu điểm trên trình duyệt này; không xóa tài khoản.</p><button class="btn danger" data-action="reset-all" '+(!canWrite()?'disabled':'')+'>Xóa tất cả dữ liệu điểm</button></div>');
   if(can("integrity"))cards.push('<div class="stat tool-card"><b>Kiểm tra cấu trúc dữ liệu</b><p class="muted">Lớp: '+LOPS.length+' · Phiên mới: '+count+' · Tuần đã chốt: '+DB.meta.closedWeeksTotal+' · Tháng: '+DB.meta.monthsCreatedTotal+' · Năm: '+DB.meta.yearsCreatedTotal+'</p><p class="muted">Trạng thái lưu trữ: '+state+'</p><button class="btn secondary" data-action="integrity">Kiểm tra toàn vẹn</button></div>');
   const accountWarning=accountIssue?'<div class="notice danger-notice">'+escapeHTML(accountIssue.message)+'</div>':'';
-  $("tools").innerHTML='<div class="rank-title" id="toolsHeading">Trung tâm quản trị và tiện ích</div>'+accountWarning+'<div class="tool-grid">'+cards.join("")+'</div><div class="notice danger-notice"><b>Cảnh báo bảo mật quan trọng:</b> Đây là ứng dụng tĩnh, tài khoản và phân quyền chỉ ngăn thao tác nhầm trên giao diện. Người có quyền truy cập trình duyệt/DevTools vẫn có thể đọc hoặc sửa localStorage. Tài khoản chỉ có hiệu lực trên thiết bị/trình duyệt hiện tại; không có máy chủ, đồng bộ hoặc bảo mật thật sự. Hãy dùng HTTPS và không dùng mật khẩu quan trọng ở nơi khác.</div><div class="notice"><b>Lưu trữ dữ liệu điểm:</b> Dữ liệu nằm trong localStorage của trình duyệt/thiết bị hiện tại. Sao lưu định kỳ. Reset chỉ xóa dữ liệu điểm, không xóa tài khoản.</div>';
+  $("tools").innerHTML='<div class="rank-title" id="toolsHeading">Trung tâm quản trị và tiện ích</div>'+accountWarning+'<div class="tool-grid">'+cards.join("")+'</div><div class="notice danger-notice"><b>Cảnh báo bảo mật quan trọng:</b> Tài khoản được xác thực bằng Supabase Auth; dữ liệu điểm lưu trên Supabase và quyền ghi được kiểm tra ở máy chủ qua RLS/RPC. Không đưa service_role key vào mã nguồn. Quản lý vai trò và phân công lớp trong Supabase SQL Editor.</div><div class="notice"><b>Lưu trữ dữ liệu điểm:</b> Dữ liệu điểm được đồng bộ qua bảng public.school_state. Tải bản sao lưu JSON định kỳ; dữ liệu khôi phục sẽ được gửi lên máy chủ nếu tài khoản có quyền.</div>';
 }
 
 function updateRoleUI(){
@@ -1018,7 +1021,7 @@ function handleClick(event){
   const button=event.target.closest("[data-action]");if(!button||button.disabled)return;const action=button.dataset.action;
   if(action==="logout")logout();
   else if(action==="show-login"){setLoginMode("login");}
-  else if(action==="show-register"){setLoginMode(accountStore.length?"register":"first-register");}
+  else if(action==="show-register"){setLoginMode("register");}
   else if(action==="toggle-password"){const field=$(button.dataset.target);if(field){field.type=field.type==="password"?"text":"password";button.textContent=field.type==="text"?"Ẩn":"Hiện";}}
   else if(action==="close-modal")closeModal();else if(action==="open-tools")showSection("tools");
   else if(action==="reset-score"){if(!can("scoring")){deny();return}renderScore();toast("Đã làm mới phiếu chấm.")}
@@ -1043,7 +1046,7 @@ function handleClick(event){
   else if(action==="save-account-profile")saveAccountProfile(button.dataset.id);else if(action==="toggle-account")toggleAccount(button.dataset.id);else if(action==="delete-account")deleteAccount(button.dataset.id);else if(action==="reset-account-password")openResetAccountPIN(button.dataset.id);
 }
 
-function handleInput(event){const target=event.target;if(target.matches("#weekSearch")){filterTable("weekTable",target.value);return}if(target.matches("#archiveClassSearch")){filterTable("archiveRankTable",target.value);return}if(target.matches("#scoreRuleSearch")){filterScoreRules(target.value);return}if(target.matches("#loginUsername,#loginPassword,#registerName,#registerRole,#registerPassword,#registerPasswordConfirm,#requiredNewPin,#requiredNewPinConfirm")){if($("loginMsg"))setLoginMessage("");return}if(target.closest("#scoreForm")&&target.matches(".student-count,.student-name,.custom-rule-name,.custom-rule-point")){const dirty=$("draftIndicator");if(dirty)dirty.textContent="Phiếu có thay đổi chưa lưu";calc();if(target.matches(".custom-rule-name,.custom-rule-point"))filterScoreRules($("scoreRuleSearch")?.value||"")}}
+function handleInput(event){const target=event.target;if(target.matches("#weekSearch")){filterTable("weekTable",target.value);return}if(target.matches("#archiveClassSearch")){filterTable("archiveRankTable",target.value);return}if(target.matches("#scoreRuleSearch")){filterScoreRules(target.value);return}if(target.matches("#loginUsername,#loginPassword,#registerName,#registerEmail,#registerRole,#registerPassword,#registerPasswordConfirm,#requiredNewPin,#requiredNewPinConfirm")){if($("loginMsg"))setLoginMessage("");return}if(target.closest("#scoreForm")&&target.matches(".student-count,.student-name,.custom-rule-name,.custom-rule-point")){const dirty=$("draftIndicator");if(dirty)dirty.textContent="Phiếu có thay đổi chưa lưu";calc();if(target.matches(".custom-rule-name,.custom-rule-point"))filterScoreRules($("scoreRuleSearch")?.value||"")}}
 
 function handleChange(event){
   const target=event.target;
@@ -1055,6 +1058,206 @@ function handleChange(event){
 }
 function filterTable(id,query){const table=$(id);if(!table)return;const term=String(query||"").toLocaleLowerCase("vi");table.querySelectorAll("tbody tr").forEach(row=>row.style.display=row.textContent.toLocaleLowerCase("vi").includes(term)?"":"none")}
 function filterScoreRules(query){const term=String(query||"").trim().toLocaleLowerCase("vi");document.querySelectorAll("#scoreForm [data-rule-card],#scoreForm [data-custom-rule-card]").forEach(card=>{const values=[card.textContent,...Array.from(card.querySelectorAll("input"),input=>input.value)].join(" ").toLocaleLowerCase("vi");card.style.display=!term||values.includes(term)?"":"none"})}
+
+/* ================= SUPABASE AUTH + CLOUD DATABASE =================
+   Chỉ dùng publishable/anon key ở trình duyệt. Tuyệt đối không đưa service_role key vào HTML.
+*/
+const SAODO_SUPABASE_URL = "https://jvzfboqcovcfdolbbygg.supabase.co";
+const SAODO_SUPABASE_ANON_KEY = "sb_publishable_b901Uq71CxpT5ad52gKCWA_J0qUi2Gk";
+const sb = window.supabase?.createClient(SAODO_SUPABASE_URL, SAODO_SUPABASE_ANON_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+let cloudRevision = 0;
+let cloudSaveChain = Promise.resolve();
+let cloudChannel = null;
+let cloudBootstrapping = false;
+let cloudReady = false;
+
+function cloudProfileToAccount(profile, assignments=[]) {
+  return {
+    id: profile.id, username: profile.email || "", email: profile.email || "",
+    displayName: profile.display_name || profile.email || "Người dùng",
+    role: profile.role || "saodo", active: !!profile.active,
+    className: assignments[0] || "", classNames: assignments,
+    mustChangePIN: false, lastLoginAt: null
+  };
+}
+function can(permission) {
+  if (!currentUser || !currentUser.active) return false;
+  if (permission === "manageAccounts") return false; // Tài khoản và phân quyền quản trị qua Supabase Dashboard/SQL, không lưu quyền ở trình duyệt.
+  return PERMISSIONS[currentUser.role]?.[permission] === true;
+}
+function paintLoginMode(){
+  loginMode = "login";
+  $("loginTitle").textContent = "SAO ĐỎ PHƯỚC AN";
+  $("loginSubtitle").textContent = "Đăng nhập bằng email và mật khẩu Supabase Auth.";
+  $("loginFields").classList.remove("hidden");
+  $("registerFields").classList.add("hidden");
+  $("mustChangeFields").classList.add("hidden");
+  $("showLoginBtn").classList.add("hidden");
+  $("showRegisterBtn").classList.remove("hidden");
+  $("loginSubmit").textContent = "Đăng nhập";
+  $("registerRole").disabled = true;
+}
+function setLoginBusy(busy){
+  authBusy = busy;
+  const button = $("loginSubmit");
+  if (button) { button.disabled = busy; button.textContent = busy ? "Đang xử lý…" : (loginMode === "register" ? "Tạo tài khoản" : "Đăng nhập"); }
+}
+async function loadCloudProfile(user){
+  const {data: profile, error: profileError} = await sb.from("profiles").select("id,email,display_name,role,active").eq("id", user.id).maybeSingle();
+  if (profileError) throw profileError;
+  if (!profile) throw new Error("Chưa có hồ sơ ứng dụng cho email này. Hãy chạy SQL khởi tạo tài khoản trong gói SAO ĐỎ.");
+  if (!profile.active) throw new Error("Tài khoản đã xác thực nhưng đang chờ Tổng phụ trách duyệt/kích hoạt.");
+  const {data: assignments, error: assignmentError} = await sb.from("class_assignments").select("class_name").eq("user_id", user.id);
+  if (assignmentError) throw assignmentError;
+  const classes = (assignments || []).map(x => x.class_name).filter(x => LOPS.includes(x));
+  accountStore = [cloudProfileToAccount(profile, classes)];
+  accountsRaw = null; accountIssue = null;
+  startSession(accountStore[0]);
+  currentUser.email = profile.email;
+  currentUser.username = profile.email;
+  return profile;
+}
+async function fetchCloudState({seedIfMissing=false}={}){
+  const {data, error} = await sb.from("school_state").select("state,revision,updated_at").eq("id",1).maybeSingle();
+  if (error) throw error;
+  if (data) {
+    validateDB(data.state);
+    DB = data.state; cloudRevision = Number(data.revision) || 0;
+    loadIssue = null; lastPersistedRaw = null; renderAll(); return true;
+  }
+  if (!seedIfMissing) { DB = defaultDB(); cloudRevision = 0; renderAll(); return false; }
+  const fresh = defaultDB();
+  const {data: seeded, error: seedError} = await sb.rpc("save_school_state", {p_state:fresh, p_expected_revision:0});
+  if (seedError) throw seedError;
+  cloudRevision = Number(seeded?.[0]?.new_revision ?? 1);
+  DB = fresh; renderAll(); return true;
+}
+async function activateCloudApp(user){
+  await loadCloudProfile(user);
+  await fetchCloudState({seedIfMissing: currentUser.role === "tongphutrach"});
+  if (!DB || !DB.classes) throw new Error("Không đọc được dữ liệu thi đua trên máy chủ.");
+  cloudReady = true;
+  if (cloudChannel) await sb.removeChannel(cloudChannel);
+  cloudChannel = sb.channel("saodo-school-state")
+    .on("postgres_changes", {event:"UPDATE", schema:"public", table:"school_state", filter:"id=eq.1"}, payload => {
+      if (cloudSaveChain && !cloudReady) return;
+      if (payload.new && payload.new.state) {
+        try { validateDB(payload.new.state); DB = payload.new.state; cloudRevision = Number(payload.new.revision)||cloudRevision; renderAll(); toast("Đã đồng bộ dữ liệu mới từ thiết bị khác."); }
+        catch(e) { toast("Dữ liệu đồng bộ không hợp lệ; đã bỏ qua bản cập nhật.","danger"); }
+      }
+    }).subscribe();
+  enterApp();
+}
+async function handleLogin(event){
+  event.preventDefault(); if (authBusy) return; setLoginBusy(true);
+  try {
+    if (!sb) throw new Error("Không tải được thư viện Supabase. Hãy kiểm tra kết nối Internet.");
+    const email = String($("loginUsername").value||"").trim().toLowerCase();
+    const password = $("loginPassword").value;
+    if (!email || !password) throw new Error("Vui lòng nhập email và mật khẩu.");
+    const {data, error} = await sb.auth.signInWithPassword({email, password});
+    if (error) throw error;
+    await activateCloudApp(data.user);
+  } catch(e) { setLoginMessage(e?.message || "Không thể đăng nhập Supabase Auth."); }
+  finally { setLoginBusy(false); }
+}
+async function registerFromLogin(){
+  const displayName = String($("registerName").value||"").trim().replace(/\s+/g," ");
+  const email = String($("registerEmail").value||"").trim().toLowerCase();
+  const password = $("registerPassword").value;
+  const confirm = $("registerPasswordConfirm").value;
+  if (displayName.length < 2 || displayName.length > 80) throw new Error("Họ tên phải có từ 2 đến 80 ký tự.");
+  if (!email) throw new Error("Vui lòng nhập email.");
+  if (password.length < 6) throw new Error("Mật khẩu phải có ít nhất 6 ký tự.");
+  if (password !== confirm) throw new Error("Mật khẩu nhập lại chưa khớp.");
+  const {data, error} = await sb.auth.signUp({email, password, options:{data:{display_name:displayName}}});
+  if (error) throw error;
+  if (data.session) await sb.auth.signOut();
+  $("loginForm").reset(); paintLoginMode();
+  setLoginMessage(data.session ? "Đăng ký thành công. Tài khoản đang chờ Tổng phụ trách kích hoạt." : "Đã gửi email xác minh. Hãy mở hộp thư để xác minh; sau đó tài khoản chờ Tổng phụ trách kích hoạt.", false);
+}
+async function handleLogin(event){
+  event.preventDefault(); if (authBusy) return; setLoginBusy(true);
+  try {
+    if (!sb) throw new Error("Không tải được thư viện Supabase. Hãy kiểm tra kết nối Internet.");
+    if (loginMode === "register") { await registerFromLogin(); return; }
+    const email = String($("loginUsername").value||"").trim().toLowerCase();
+    const password = $("loginPassword").value;
+    if (!email || !password) throw new Error("Vui lòng nhập email và mật khẩu.");
+    const {data, error} = await sb.auth.signInWithPassword({email, password});
+    if (error) throw error;
+    await activateCloudApp(data.user);
+  } catch(e) {
+    const message = e?.message || "Không thể đăng nhập Supabase Auth.";
+    if (message.includes("chờ Tổng phụ trách")) { try { await sb.auth.signOut(); } catch(_) {} }
+    setLoginMessage(message);
+  } finally { setLoginBusy(false); }
+}
+function setLoginMode(mode,message=""){
+  loginMode = mode;
+  const registering = mode === "register";
+  $("loginFields").classList.toggle("hidden", registering);
+  $("registerFields").classList.toggle("hidden", !registering);
+  $("mustChangeFields").classList.add("hidden");
+  $("showLoginBtn").classList.toggle("hidden", registering);
+  $("showRegisterBtn").classList.toggle("hidden", registering);
+  $("loginTitle").textContent = registering ? "Đăng ký tài khoản" : "SAO ĐỎ PHƯỚC AN";
+  $("loginSubtitle").textContent = registering ? "Tạo tài khoản bằng email xác thực." : "Đăng nhập bằng email và mật khẩu Supabase Auth.";
+  $("loginSubmit").textContent = registering ? "Tạo tài khoản" : "Đăng nhập";
+  $("registerHelp").textContent = "Tài khoản mới mặc định ở trạng thái chờ duyệt; vai trò và lớp do Tổng phụ trách cấp trong Supabase.";
+  if (message) setLoginMessage(message); else setLoginMessage("");
+}
+async function initializeAuth(){
+  if (!sb) { setLoginMode("login","Không tải được Supabase SDK. Hãy kiểm tra Internet hoặc mở ứng dụng qua HTTPS."); renderAll(); return; }
+  try {
+    const {data:{session}, error} = await sb.auth.getSession();
+    if (error) throw error;
+    if (session?.user) await activateCloudApp(session.user);
+    else { currentUser=null; accountStore=[]; DB=defaultDB(); paintLoginMode(); showLogin(); renderAll(); }
+  } catch(e) {
+    try { await sb.auth.signOut(); } catch(_) {}
+    currentUser=null; cloudReady=false; DB=defaultDB(); paintLoginMode(); showLogin(); setLoginMessage(e?.message || "Không thể kết nối Supabase."); renderAll();
+  }
+  sb.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT") { currentUser=null; cloudReady=false; accountStore=[]; showLogin(); }
+    // LOGIN is handled explicitly above; avoid running another async bootstrap inside the auth callback.
+  });
+}
+function persist(candidate){
+  try { validateDB(candidate); return true; }
+  catch(e) { toast(e.message || "Dữ liệu không hợp lệ.","danger"); return false; }
+}
+function saveAndRender(candidate=DB){
+  if (!cloudReady || !currentUser) { toast("Chưa kết nối cơ sở dữ liệu trực tuyến; chưa lưu được.","danger"); return false; }
+  if (!persist(candidate)) return false;
+  const snapshot = deepClone(candidate);
+  DB = snapshot; renderAll();
+  cloudSaveChain = cloudSaveChain.then(async () => {
+    const {data, error} = await sb.rpc("save_school_state", {p_state:snapshot, p_expected_revision:cloudRevision});
+    if (error) throw error;
+    cloudRevision = Number(data?.[0]?.new_revision ?? (cloudRevision+1));
+  }).catch(async e => {
+    toast("Không lưu được lên Supabase: " + (e?.message || "Lỗi không xác định"), "danger");
+    try { await fetchCloudState({seedIfMissing:false}); } catch(readError) { toast("Không tải lại được dữ liệu máy chủ: "+readError.message,"danger"); }
+  });
+  return true;
+}
+function logout(message=""){
+  currentUser=null; sessionLastActivity=0; cloudReady=false;
+  if (cloudChannel) { sb.removeChannel(cloudChannel); cloudChannel=null; }
+  sb?.auth.signOut().catch(()=>{});
+  try { $("modal").classList.add("hidden"); currentHistoryDetail=null; } catch(e) {}
+  $("app").classList.add("hidden"); $("login").classList.remove("hidden"); $("loginForm").reset(); paintLoginMode();
+  if (message) setLoginMessage(message); updateUserBadge(); window.scrollTo(0,0);
+}
+function restoreSession(){ return false; }
+function reconcileCurrentAccount(){ return; }
+function refreshAccountStore(){ return accountStore; }
+function writeAccountStore(){ throw new Error("Quản lý tài khoản đã chuyển sang Supabase. Hãy cấp vai trò/phân công trong SQL Editor; không lưu tài khoản ở trình duyệt."); }
+function accountById(id){ return accountStore.find(a=>a.id===id)||null; }
+function canWrite(){ return cloudReady && !!currentUser && can("scoring") && canScoreClass(selectedScoreClass); }
 
 document.addEventListener("click",handleClick);
 document.addEventListener("input",handleInput);
