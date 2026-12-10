@@ -127,6 +127,69 @@ td b{color:#26382d}
 @media(max-width:420px){.grid{gap:8px}.stat{padding:11px}.stat b{font-size:19px}.menu .btn{flex:1 1 42%}.big-score{font-size:34px}.modal-content{padding:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+/* ===== BỐ CỤC MỚI + GIAO DIỆN ĐIỆN THOẠI ===== */
+.topbar{align-items:center;gap:10px}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.main-menu{display:flex;gap:4px;width:100%;margin-top:4px;padding-top:10px;border-top:1px solid var(--border)}
+.main-menu .btn{background:transparent;color:#4e5e54;border:1px solid transparent;padding:9px 16px;font-size:14px}
+.main-menu .btn:hover{background:#f0f4f0;color:#214b36}
+.main-menu .btn.is-active{background:#e2efe6;color:#1f533e;border-color:#cfe4d6}
+.main-menu .btn:disabled{opacity:.45}
+
+@media(max-width:700px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  #app{padding:10px}
+  .topbar{padding:12px 14px;gap:8px}
+  .brand{flex:1 1 100%}
+  .brand h2{font-size:17px}
+  .topbar-actions{flex:1 1 100%;justify-content:space-between}
+  .user-badge{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  /* Thanh menu dưới đáy màn hình */
+  .main-menu{position:fixed;left:0;right:0;bottom:0;z-index:3000;width:auto;margin:0;gap:2px;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dfe5df;
+    box-shadow:0 -4px 16px rgba(27,47,36,.10)}
+  .main-menu .btn{flex:1 1 0;min-width:0;min-height:46px;padding:6px 2px;font-size:12px;line-height:1.25;
+    border-radius:10px;white-space:normal;text-align:center}
+
+  /* Ô nhập đủ lớn, không bị iPhone tự phóng to */
+  .login-box input,.login-box select,.toolbar input,.toolbar select,.form-control,
+  .rule input,.custom-rule-fields input,.pin-change-grid input{font-size:16px}
+  .btn{min-height:40px}
+  .btn.small{min-height:34px}
+
+  /* Thanh công cụ: ô tìm kiếm/chọn lớp đầy dòng, nút chia đôi */
+  .toolbar input,.toolbar select,.toolbar label,.draft-indicator{flex:1 1 100%}
+  .toolbar .btn{flex:1 1 calc(50% - 8px)}
+  .toolbar-spacer{display:none}
+
+  table{min-width:520px}
+  th,td{padding:8px 9px}
+
+  /* Phiếu chấm */
+  #score{padding-bottom:120px}
+  .rule .row{grid-template-columns:minmax(0,1fr) 70px 38px}
+  .rule .remove-student{width:38px;height:38px}
+  .custom-rule-fields{grid-template-columns:1fr 90px 38px}
+
+  /* Thanh tổng điểm + nút lưu luôn nằm sát đáy, trên menu */
+  .total-box{position:fixed;left:8px;right:8px;top:auto;bottom:calc(64px + env(safe-area-inset-bottom));z-index:2500}
+  .score-total-card{padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;
+    box-shadow:0 -4px 18px rgba(0,0,0,.14)}
+  .score-total-card>*{margin:0}
+  .score-total-card>:nth-child(1),.score-total-card>:nth-child(2),.score-total-card>:nth-child(3),
+  .score-total-card>:nth-child(4),.score-total-card>:nth-child(5),.score-total-card>:nth-child(9){display:none}
+  .score-total-card .big-score{grid-column:1;font-size:26px;margin:0}
+  .score-total-card>:nth-child(7){grid-column:1;font-size:12px}
+  .score-total-card>#saveSessionBtn{grid-column:2;grid-row:1/3;width:auto!important;margin:0!important;padding:12px 16px!important}
+
+  /* Cửa sổ chi tiết chiếm toàn màn hình */
+  .modal{padding:0}
+  .modal-content{margin:0;min-height:100vh;border-radius:0;padding:16px 14px calc(24px + env(safe-area-inset-bottom))}
+  .toast{left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:none}
+  .account-create-form{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -143,7 +206,7 @@ td b{color:#26382d}
     <form id="loginForm" novalidate>
       <div id="loginFields">
         <label for="loginUsername">Email</label>
-        <input id="loginUsername" type="email" maxlength="254" autocomplete="username" placeholder="Nhập email Supabase Auth" required>
+        <input id="loginUsername" type="email" maxlength="254" autocomplete="username" placeholder="Email đăng nhập" required>
         <label for="loginPassword">Mật khẩu</label>
         <div class="password-control"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required><button class="btn ghost small" type="button" data-action="toggle-password" data-target="loginPassword">Hiện</button></div>
       </div>
@@ -151,7 +214,7 @@ td b{color:#26382d}
         <label for="registerName">Họ và tên</label>
         <input id="registerName" type="text" maxlength="80" autocomplete="name" placeholder="Nhập họ và tên của bạn" required>
         <label for="registerEmail">Email</label>
-        <input id="registerEmail" type="email" maxlength="254" autocomplete="email" placeholder="Nhập email cá nhân" required>
+        <input id="registerEmail" type="email" maxlength="254" autocomplete="email" placeholder="Email của bạn" required>
         <label for="registerRole">Chức vụ</label>
         <select id="registerRole" class="form-control" required>
           <option value="saodo">Sao Đỏ</option>
@@ -162,7 +225,7 @@ td b{color:#26382d}
         <label for="registerPassword">Mật khẩu (ít nhất 6 ký tự)</label>
         <div class="password-control"><input id="registerPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Tạo mật khẩu" required><button class="btn ghost small" type="button" data-action="toggle-password" data-target="registerPassword">Hiện</button></div>
         <label for="registerPasswordConfirm">Nhập lại mật khẩu</label>
-        <input id="registerPasswordConfirm" type="password" inputmode="numeric" maxlength="20" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
+        <input id="registerPasswordConfirm" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
         <p id="registerHelp" class="login-help"></p>
       </div>
       <div id="mustChangeFields" class="hidden">
@@ -181,9 +244,18 @@ td b{color:#26382d}
 
 <div id="app" class="hidden">
   <header class="topbar">
-    <div class="brand"><h2>SAO ĐỎ SỐ </h2><small>ỨNG DỤNG QUẢN LÍ THI ĐUA LIÊN ĐỘI </small></div>
-    <nav class="menu" aria-label="Điều hướng chính">
-      <button class="btn" data-section="week">BXH Tuần</button><button class="btn" data-section="month">BXH Tháng</button><button class="btn" data-section="year">BXH Năm</button><button id="scoreNavButton" class="btn success" data-section="score">Chấm điểm</button><button class="btn secondary" data-section="tools">Tiện ích</button><button id="assignmentNavButton" class="btn secondary hidden" data-action="assign-scouts">Phân công Sao Đỏ</button><span id="userBadge" class="user-badge"></span><button id="logoutBtn" class="btn secondary" data-action="logout">Đăng xuất</button>
+    <div class="brand"><h2>SAO ĐỎ SỐ</h2><small>Quản lí thi đua Liên đội</small></div>
+    <div class="topbar-actions">
+      <span id="userBadge" class="user-badge"></span>
+      <button id="assignmentNavButton" class="btn secondary small hidden" data-action="assign-scouts">Phân công lớp</button>
+      <button id="logoutBtn" class="btn ghost small" data-action="logout">Đăng xuất</button>
+    </div>
+    <nav id="mainMenu" class="main-menu" aria-label="Điều hướng chính">
+      <button class="btn is-active" data-section="week">Tuần</button>
+      <button class="btn" data-section="month">Tháng</button>
+      <button class="btn" data-section="year">Năm</button>
+      <button id="scoreNavButton" class="btn" data-section="score">Chấm điểm</button>
+      <button class="btn" data-section="tools">Tiện ích</button>
     </nav>
   </header>
   <div id="dataAlert" class="data-banner" aria-live="polite"></div>
@@ -468,8 +540,8 @@ function renderRank(){
   const alreadyClosed=DB.weeks.some(w=>w.activePeriodId===DB.activeWeek.id);
   let html='<div class="rank-title" id="weekHeading">BẢNG XẾP HẠNG TUẦN</div><div class="notice">Kỳ tuần đang mở: <b>Tuần '+DB.activeWeek.number+'</b> · '+DB.sessions.filter(s=>s.periodId===DB.activeWeek.id).length+' phiên đã lưu. Mỗi kỳ tuần của ứng dụng chỉ chốt một lần; sau khi chốt, hệ thống tự mở kỳ tuần mới và đặt điểm các lớp về 0.</div>';
   if(alreadyClosed)html+='<div class="notice success-notice">Kỳ tuần này đã được chốt. Hệ thống đã chuyển sang kỳ tuần tiếp theo.</div>';
-  html+='<div class="toolbar"><input id="weekSearch" type="search" placeholder="Tìm kiếm lớp..." aria-label="Tìm kiếm lớp">'+(can("exportCSV")?'<button class="btn secondary" data-action="export-week">Xuất BXH CSV</button>':'')+'<button class="btn secondary" data-action="open-weekly-archive">Lịch sử tuần đã chốt</button><span class="toolbar-spacer"></span>'+(can("closeWeek")&&!alreadyClosed?'<button class="btn warning" data-action="close-week">CHỐT TUẦN MỚI</button>':'')+'</div><div class="table-wrap"><table id="weekTable"><thead><tr><th>Hạng</th><th>Lớp</th><th>Điểm BXH</th><th>Phiên kỳ này</th><th>Lịch sử</th></tr></thead><tbody>';
-  rows.forEach((l,i)=>{const medal=medals(i);const count=DB.sessions.filter(s=>s.periodId===DB.activeWeek.id&&s.className===l).length;html+='<tr><td class="'+(i===0?'rank-1':'')+'">'+(medal?'<span class="medal">'+medal+'</span> ':'')+(i+1)+'</td><td><b>'+escapedName(l)+'</b></td><td><b class="'+(DB.classes[l].total>0?'':'minus')+'">'+safeNumber(DB.classes[l].total)+'</b></td><td>'+count+'</td><td><button class="btn secondary small" data-action="open-history" data-class="'+l+'">Xem chi tiết</button></td></tr>'});
+  html+='<div class="toolbar"><input id="weekSearch" type="search" placeholder="Tìm kiếm lớp..." aria-label="Tìm kiếm lớp">'+(can("exportCSV")?'<button class="btn secondary" data-action="export-week">Xuất CSV</button>':'')+'<button class="btn secondary" data-action="open-weekly-archive">Lịch sử tuần</button><span class="toolbar-spacer"></span>'+(can("closeWeek")&&!alreadyClosed?'<button class="btn warning" data-action="close-week">Chốt tuần</button>':'')+'</div><div class="table-wrap"><table id="weekTable"><thead><tr><th>Hạng</th><th>Lớp</th><th>Điểm BXH</th><th>Phiên kỳ này</th><th>Lịch sử</th></tr></thead><tbody>';
+  rows.forEach((l,i)=>{const medal=medals(i);const count=DB.sessions.filter(s=>s.periodId===DB.activeWeek.id&&s.className===l).length;html+='<tr><td class="'+(i===0?'rank-1':'')+'">'+(medal?'<span class="medal">'+medal+'</span> ':'')+(i+1)+'</td><td><b>'+escapedName(l)+'</b></td><td><b class="'+(DB.classes[l].total>0?'':'minus')+'">'+safeNumber(DB.classes[l].total)+'</b></td><td>'+count+'</td><td><button class="btn secondary small" data-action="open-history" data-class="'+l+'">Chi tiết</button></td></tr>'});
   html+='</tbody></table></div><p class="footer-note">Số phiên chấm không làm tăng số tuần. Việc chốt tuần là thao tác riêng và có xác nhận.</p>';$(("week")).innerHTML=html;
 }
 function renderPeriodRank(type){
@@ -515,9 +587,9 @@ function renderMonthRank(){renderPeriodRank("month")}
 function renderYearRank(){renderPeriodRank("year")}
 
 function renderScore(){
-  const allowedClasses=scoringClasses();if(!allowedClasses.length){$("score").innerHTML='<div class="rank-title" id="scoreHeading">SỔ CHẤM ĐIỂM</div><div class="notice danger-notice">Tài khoản Sao Đỏ chưa được phân công lớp. Hãy nhờ Tổng phụ trách phân công trước khi chấm điểm.</div>';return}if(!allowedClasses.includes(selectedScoreClass))selectedScoreClass=allowedClasses[0];const lop=selectedScoreClass;const score=DB.classes[lop]?.total??0;let html='<div class="rank-title" id="scoreHeading">SỔ CHẤM ĐIỂM</div><div class="toolbar"><label for="lopSelect"><b>Chọn lớp:</b></label><select id="lopSelect" class="form-control" data-role="score-class">'+allowedClasses.map(l=>'<option value="'+l+'" '+(l===lop?'selected':'')+'>'+l+'</option>').join('')+'</select><input id="scoreRuleSearch" class="score-search" type="search" placeholder="Tìm lỗi/thành tích..." aria-label="Tìm kiếm lỗi hoặc thành tích"><button class="btn" type="button" data-action="add-custom-rule" '+(!canWrite()?'disabled':'')+'>+ Nhập lỗi mới</button><button class="btn ghost" data-action="reset-score">Làm mới phiếu</button><span class="toolbar-spacer"></span><span id="draftIndicator" class="draft-indicator" aria-live="polite"></span></div><div class="score-layout"><div><form id="scoreForm" novalidate><div id="customRules"></div><div class="rule-list">';
+  const allowedClasses=scoringClasses();if(!allowedClasses.length){$("score").innerHTML='<div class="rank-title" id="scoreHeading">SỔ CHẤM ĐIỂM</div><div class="notice danger-notice">Tài khoản Sao Đỏ chưa được phân công lớp. Hãy nhờ Tổng phụ trách phân công trước khi chấm điểm.</div>';return}if(!allowedClasses.includes(selectedScoreClass))selectedScoreClass=allowedClasses[0];const lop=selectedScoreClass;const score=DB.classes[lop]?.total??0;let html='<div class="rank-title" id="scoreHeading">SỔ CHẤM ĐIỂM</div><div class="toolbar"><label for="lopSelect"><b>Chọn lớp:</b></label><select id="lopSelect" class="form-control" data-role="score-class">'+allowedClasses.map(l=>'<option value="'+l+'" '+(l===lop?'selected':'')+'>'+l+'</option>').join('')+'</select><input id="scoreRuleSearch" class="score-search" type="search" placeholder="Tìm lỗi/thành tích..." aria-label="Tìm kiếm lỗi hoặc thành tích"><button class="btn" type="button" data-action="add-custom-rule" '+(!canWrite()?'disabled':'')+'>+ Thêm mục khác</button><button class="btn ghost" data-action="reset-score">Xóa phiếu</button><span class="toolbar-spacer"></span><span id="draftIndicator" class="draft-indicator" aria-live="polite"></span></div><div class="score-layout"><div><form id="scoreForm" novalidate><div id="customRules"></div><div class="rule-list">';
   LOIS.forEach((rule,i)=>{const nameId='student-'+i+'-0-name',countId='student-'+i+'-0-count';html+='<div class="rule" data-rule-card data-rule-index="'+i+'"><strong>'+escapeHTML(rule.n)+' <span class="'+(rule.d>=0?'plus':'minus')+'">('+(rule.d>0?'+':'')+rule.d+')</span></strong><div class="student-entries" id="entries'+i+'"><div class="row student-entry" data-student-entry><label class="sr-only" for="'+nameId+'">Tên học sinh – '+escapeHTML(rule.n)+'</label><input id="'+nameId+'" class="student-name" type="text" maxlength="120" autocomplete="off" placeholder="Tên HS (nếu có)" aria-label="Tên học sinh – '+escapeHTML(rule.n)+'"><label class="sr-only" for="'+countId+'">Số lần – '+escapeHTML(rule.n)+'</label><input id="'+countId+'" class="student-count" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Số lần – '+escapeHTML(rule.n)+'"><button type="button" class="btn ghost small remove-student" data-action="remove-student-row" data-rule-index="'+i+'" aria-label="Xóa dòng học sinh" hidden>×</button></div></div><button type="button" class="btn ghost small add-student" data-action="add-student-row" data-rule-index="'+i+'" '+(!canWrite()?'disabled':'')+'>Thêm học sinh</button><div class="muted" id="diemHint'+i+'">Tổng điểm tiêu chí: <span id="diem'+i+'">0</span></div></div>'});
-  html+='</div><p id="scoreError" class="danger-text" aria-live="polite"></p></form></div><aside class="total-box"><div class="stat score-total-card"><span class="muted">Lớp đang chọn</span><b>'+lop+'</b><div class="muted">Điểm hiện tại: <span id="currentScore">'+score+'</span></div><hr><span class="muted">Điểm phiên chấm</span><div id="tongPhien" class="big-score">0</div><div class="muted">Điểm dự kiến sau khi lưu: <b id="afterScore">'+score+'</b></div><button id="saveSessionBtn" class="btn success" data-action="save-session" style="width:100%;margin-top:12px;padding:12px" '+(!canWrite()?'disabled':'')+'>XÁC NHẬN LƯU PHIÊN</button><p class="score-note muted">Mỗi học sinh được lưu thành dòng riêng. Phiếu trống không tạo phiên. Lưu phiên không đồng nghĩa chốt tuần; BXH tuần cập nhật ngay sau khi lưu.</p></div></aside></div>';
+  html+='</div><p id="scoreError" class="danger-text" aria-live="polite"></p></form></div><aside class="total-box"><div class="stat score-total-card"><span class="muted">Lớp đang chọn</span><b>'+lop+'</b><div class="muted">Điểm hiện tại: <span id="currentScore">'+score+'</span></div><hr><span class="muted">Điểm phiên chấm</span><div id="tongPhien" class="big-score">0</div><div class="muted">Điểm dự kiến sau khi lưu: <b id="afterScore">'+score+'</b></div><button id="saveSessionBtn" class="btn success" data-action="save-session" style="width:100%;margin-top:12px;padding:12px" '+(!canWrite()?'disabled':'')+'>Lưu phiếu chấm</button><p class="score-note muted">Mỗi học sinh được lưu thành dòng riêng. Phiếu trống không tạo phiên. Lưu phiên không đồng nghĩa chốt tuần; BXH tuần cập nhật ngay sau khi lưu.</p></div></aside></div>';
   $("score").innerHTML=html;updateStudentRemoveButtons();calc();
 }
 function addCustomRule(){
@@ -676,12 +748,12 @@ function renderWeeklyArchive(){
 }
 function renderTools(){
   const count=DB.sessions.length;const state=loadIssue?'<span class="danger-text">Chưa xác nhận an toàn</span>':'<span class="success-text">Đang hoạt động</span>';const cards=[];
-  if(can("backup"))cards.push('<div class="stat tool-card"><b>Sao lưu dữ liệu</b><p class="muted">Tải JSON dữ liệu điểm; tệp không chứa mật khẩu hoặc hash tài khoản.</p><button class="btn success" data-action="backup-json" '+(!canWrite()?'disabled':'')+'>Tải file sao lưu (.JSON)</button></div>');
+  if(can("backup"))cards.push('<div class="stat tool-card"><b>Sao lưu dữ liệu</b><p class="muted">Tải JSON dữ liệu điểm; tệp không chứa mật khẩu hoặc hash tài khoản.</p><button class="btn success" data-action="backup-json" '+(!canWrite()?'disabled':'')+'>Tải bản sao lưu</button></div>');
   if(can("restore"))cards.push('<div class="stat tool-card"><b>Khôi phục dữ liệu</b><p class="muted">Kiểm tra cấu trúc trước khi ghi đè dữ liệu điểm; tài khoản không bị thay đổi.</p><button class="btn secondary" data-action="choose-restore">Chọn tệp JSON</button><p class="footer-note">Hỗ trợ tệp sao lưu phiên bản này và cấu trúc cũ TH &amp; THCS PHƯỚC AN.</p></div>');
   if(can("exportCSV"))cards.push('<div class="stat tool-card"><b>Xuất báo cáo Word</b><p class="muted">Tạo báo cáo trình bày đẹp gồm bảng xếp hạng, lịch sử tuần và các phiên chấm để mở bằng Microsoft Word.</p><button class="btn" data-action="export-word">Tải báo cáo Word</button><button class="btn secondary small" data-action="export-all">Xuất CSV dữ liệu</button></div>');
   if(can("changeOwnPIN"))cards.push('<div class="stat tool-card"><b>Tài khoản của tôi</b><p class="muted">Đổi mật khẩu của tài khoản đang đăng nhập.</p><button class="btn secondary" data-action="own-pin">Đổi mật khẩu</button></div>');
   if(can("manageAccounts"))cards.push('<div class="stat tool-card"><b>Quản lý tài khoản</b><p class="muted">Tạo, sửa vai trò, khóa, đặt lại mật khẩu hoặc xóa tài khoản.</p><button class="btn secondary" data-action="manage-accounts">Mở quản lý tài khoản</button></div>');
-  if(can("reset"))cards.push('<div class="stat tool-card"><b>Đặt lại hệ thống</b><p class="muted">Chỉ xóa dữ liệu điểm trên trình duyệt này; không xóa tài khoản.</p><button class="btn danger" data-action="reset-all" '+(!canWrite()?'disabled':'')+'>Xóa tất cả dữ liệu điểm</button></div>');
+  if(can("reset"))cards.push('<div class="stat tool-card"><b>Đặt lại hệ thống</b><p class="muted">Chỉ xóa dữ liệu điểm trên trình duyệt này; không xóa tài khoản.</p><button class="btn danger" data-action="reset-all" '+(!canWrite()?'disabled':'')+'>Xóa toàn bộ điểm</button></div>');
   if(can("integrity"))cards.push('<div class="stat tool-card"><b>Kiểm tra cấu trúc dữ liệu</b><p class="muted">Lớp: '+LOPS.length+' · Phiên mới: '+count+' · Tuần đã chốt: '+DB.meta.closedWeeksTotal+' · Tháng: '+DB.meta.monthsCreatedTotal+' · Năm: '+DB.meta.yearsCreatedTotal+'</p><p class="muted">Trạng thái lưu trữ: '+state+'</p><button class="btn secondary" data-action="integrity">Kiểm tra toàn vẹn</button></div>');
   const accountWarning=accountIssue?'<div class="notice danger-notice">'+escapeHTML(accountIssue.message)+'</div>':'';
   $("tools").innerHTML='<div class="rank-title" id="toolsHeading">Trung tâm quản trị và tiện ích</div>'+accountWarning+'<div class="tool-grid">'+cards.join("")+'</div><div class="notice danger-notice"><b>Cảnh báo bảo mật quan trọng:</b> Tài khoản được xác thực bằng Supabase Auth; dữ liệu điểm lưu trên Supabase và quyền ghi được kiểm tra ở máy chủ qua RLS/RPC. Không đưa service_role key vào mã nguồn. Quản lý vai trò và phân công lớp trong Supabase SQL Editor.</div><div class="notice"><b>Lưu trữ dữ liệu điểm:</b> Dữ liệu điểm được đồng bộ qua bảng public.school_state. Tải bản sao lưu JSON định kỳ; dữ liệu khôi phục sẽ được gửi lên máy chủ nếu tài khoản có quyền.</div>';
@@ -697,6 +769,7 @@ function showSection(section){
   if(!allowed.includes(section))section="week";
   if(section==="score"&&(!can("scoring")||!scoringClasses().length)){deny();section="week";}
   document.querySelectorAll("#app .section").forEach(node=>node.classList.toggle("active",node.id===section));
+  document.querySelectorAll("#mainMenu [data-section]").forEach(b=>b.classList.toggle("is-active",b.dataset.section===section));
   if(section==="score")renderScore();
   if(section==="tools")renderTools();
   window.scrollTo({top:0,behavior:"smooth"});
