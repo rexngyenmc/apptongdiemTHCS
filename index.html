@@ -249,7 +249,7 @@ td.text-left{text-align:left}
         </div>
         <label for="registerPasswordConfirm">Nhập lại mật khẩu</label>
         <input id="registerPasswordConfirm" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
-        <p id="registerHelp" class="login-help">Sau khi xác minh email, bạn dùng cùng email và mật khẩu để đăng nhập trên điện thoại hoặc máy tính khác. Nếu trường yêu cầu duyệt, Tổng phụ trách sẽ kích hoạt quyền Sao Đỏ.</p>
+        <p id="registerHelp" class="login-help">Tài khoản được tạo tự động với quyền Sao Đỏ và trạng thái hoạt động. Dùng email và mật khẩu này để đăng nhập trên điện thoại hoặc máy tính khác.</p>
       </div>
       <div class="login-actions"><button id="loginSubmit" class="btn success" type="submit">Đăng nhập</button></div>
     </form>
@@ -1222,28 +1222,61 @@ function enterApp(){
 }
 
 async function loadCloudProfile(user){
-  let {data:profile,error:profileError}=await sb.from("profiles").select("id,email,display_name,role,active,current_class").eq("id",user.id).maybeSingle();
-  if(profileError&&String(profileError.message||"").toLowerCase().includes("current_class")){
-    const fallback=await sb.from("profiles").select("id,email,display_name,role,active").eq("id",user.id).maybeSingle();
-    profile=fallback.data;profileError=fallback.error;
-  }
+  // Hồ sơ được tạo tự động bởi trigger trong public.saodo_profiles.
+  // UUID hồ sơ phải trùng với UUID của Supabase Auth.
+  const {data:profile,error:profileError}=await sb
+    .from("saodo_profiles")
+    .select("id,full_name,role,status")
+    .eq("id",user.id)
+    .maybeSingle();
+
   if(profileError)throw profileError;
-  if(!profile)throw new Error("Chưa tìm thấy hồ sơ tài khoản trên hệ thống. Vui lòng liên hệ Tổng phụ trách Đội.");
-  if(!profile.active)throw new Error("Tài khoản đang chờ Tổng phụ trách Đội duyệt và kích hoạt.");
-  const {data:assignments,error:assignmentError}=await sb.from("class_assignments").select("class_name").eq("user_id",user.id);
+  if(!profile){
+    throw new Error("Chưa tìm thấy hồ sơ trong saodo_profiles. Hãy kiểm tra trigger on_auth_user_created và UUID tài khoản.");
+  }
+
+  const role=String(profile.role||"").trim().toLowerCase();
+  const status=String(profile.status||"").trim().toLowerCase();
+
+  if(status!=="active"){
+    throw new Error("Tài khoản chưa ở trạng thái active. Vui lòng kiểm tra cột status trong saodo_profiles.");
+  }
+  if(!VALID_ROLES.includes(role)){
+    throw new Error("Vai trò tài khoản không hợp lệ trong saodo_profiles: "+(role||"chưa được thiết lập")+".");
+  }
+
+  // Lớp được giao chấm vẫn lấy từ bảng phân công hiện có.
+  const {data:assignments,error:assignmentError}=await sb
+    .from("class_assignments")
+    .select("class_name")
+    .eq("user_id",user.id);
   if(assignmentError)throw assignmentError;
-  const classes=(assignments||[]).map(x=>x.class_name).filter(x=>LOPS.includes(x));
-  const studyClass=LOPS.includes(profile.current_class)?profile.current_class:(LOPS.includes(user.user_metadata?.current_class)?user.user_metadata.current_class:previousClassFor(classes[0]||""));
+
+  const classes=(assignments||[])
+    .map(x=>x.class_name)
+    .filter(x=>LOPS.includes(x));
+  const studyClass=LOPS.includes(user.user_metadata?.current_class)
+    ?user.user_metadata.current_class
+    :previousClassFor(classes[0]||"");
   const assignedClass=classes[0]||"";
+  const email=user.email||"";
+
   currentUser={
-    id:profile.id,username:profile.email||"",email:profile.email||"",
-    displayName:profile.display_name||profile.email||"Người dùng",
-    role:profile.role||"saodo",active:!!profile.active,
-    studyClass,assignedClass,className:assignedClass,classNames:assignedClass?[assignedClass]:[]
+    id:user.id,
+    username:email,
+    email,
+    displayName:profile.full_name||email||"Người dùng",
+    role,
+    active:status==="active",
+    studyClass,
+    assignedClass,
+    className:assignedClass,
+    classNames:classes
   };
   accountStore=[currentUser];
+
   const adminButton=$("assignmentNavButton");
-  if(adminButton)adminButton.classList.toggle("hidden",profile.role!=="tongphutrach");
+  if(adminButton)adminButton.classList.toggle("hidden",role!=="tongphutrach");
   return profile;
 }
 async function fetchCloudState({seedIfMissing=false}={}){
@@ -1287,7 +1320,7 @@ async function registerFromLogin(){
   if(!LOPS.includes(studyClass))throw new Error("Vui lòng chọn lớp đang học.");
   if(password.length<6)throw new Error("Mật khẩu phải có ít nhất 6 ký tự.");
   if(password!==confirm)throw new Error("Mật khẩu nhập lại không khớp.");
-  const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:displayName,current_class:studyClass}}});
+  const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:displayName,display_name:displayName,current_class:studyClass}}});
   if(error)throw error;
   if(data.session)await sb.auth.signOut();
   $("loginForm").reset();paintLoginMode();
