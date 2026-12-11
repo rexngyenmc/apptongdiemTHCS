@@ -1222,7 +1222,7 @@ function enterApp(){
 }
 
 async function loadCloudProfile(user){
-  // Hồ sơ được tạo tự động bởi trigger trong public.saodo_profiles.
+  // Hồ sơ tài khoản được tạo tự động trong public.saodo_profiles.
   // UUID hồ sơ phải trùng với UUID của Supabase Auth.
   const {data:profile,error:profileError}=await sb
     .from("saodo_profiles")
@@ -1232,7 +1232,7 @@ async function loadCloudProfile(user){
 
   if(profileError)throw profileError;
   if(!profile){
-    throw new Error("Chưa tìm thấy hồ sơ trong saodo_profiles. Hãy kiểm tra trigger on_auth_user_created và UUID tài khoản.");
+    throw new Error("Chưa tìm thấy hồ sơ tài khoản trên hệ thống. Vui lòng liên hệ Tổng phụ trách Đội.");
   }
 
   const role=String(profile.role||"").trim().toLowerCase();
@@ -1245,16 +1245,20 @@ async function loadCloudProfile(user){
     throw new Error("Vai trò tài khoản không hợp lệ trong saodo_profiles: "+(role||"chưa được thiết lập")+".");
   }
 
-  // Lớp được giao chấm vẫn lấy từ bảng phân công hiện có.
-  const {data:assignments,error:assignmentError}=await sb
-    .from("class_assignments")
-    .select("class_name")
-    .eq("user_id",user.id);
-  if(assignmentError)throw assignmentError;
+  // Chỉ tài khoản Sao Đỏ cần đọc bảng phân công lớp.
+  // GVCN, Hiệu trưởng và Tổng phụ trách không cần bản ghi class_assignments.
+  let classes=[];
+  if(role==="saodo"){
+    const {data:assignments,error:assignmentError}=await sb
+      .from("class_assignments")
+      .select("class_name")
+      .eq("user_id",user.id);
+    if(assignmentError)throw assignmentError;
+    classes=(assignments||[])
+      .map(x=>x.class_name)
+      .filter(x=>LOPS.includes(x));
+  }
 
-  const classes=(assignments||[])
-    .map(x=>x.class_name)
-    .filter(x=>LOPS.includes(x));
   const studyClass=LOPS.includes(user.user_metadata?.current_class)
     ?user.user_metadata.current_class
     :previousClassFor(classes[0]||"");
@@ -1265,9 +1269,9 @@ async function loadCloudProfile(user){
     id:user.id,
     username:email,
     email,
-    displayName:profile.full_name||email||"Người dùng",
+    displayName:profile.full_name||user.user_metadata?.full_name||email||"Người dùng",
     role,
-    active:status==="active",
+    active:true,
     studyClass,
     assignedClass,
     className:assignedClass,
@@ -1338,7 +1342,7 @@ async function handleLogin(event){
     await activateCloudApp(data.user);
   }catch(e){
     const message=e?.message||"Không thể đăng nhập.";
-    if(message.includes("chờ Tổng phụ trách"))try{await sb.auth.signOut()}catch(_){}
+    if(message.includes("active")||message.includes("hồ sơ tài khoản")||message.includes("Vai trò tài khoản"))try{await sb.auth.signOut()}catch(_){}
     setLoginMessage(message);
   }finally{setLoginBusy(false)}
 }
