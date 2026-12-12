@@ -1226,7 +1226,7 @@ async function loadCloudProfile(user){
   // UUID hồ sơ phải trùng với UUID của Supabase Auth.
   const {data:profile,error:profileError}=await sb
     .from("saodo_profiles")
-    .select("id,full_name,role,status")
+    .select("id,full_name,role,status,study_class")
     .eq("id",user.id)
     .maybeSingle();
 
@@ -1259,9 +1259,11 @@ async function loadCloudProfile(user){
       .filter(x=>LOPS.includes(x));
   }
 
-  const studyClass=LOPS.includes(user.user_metadata?.current_class)
-    ?user.user_metadata.current_class
-    :previousClassFor(classes[0]||"");
+  const profileStudyClass=String(profile.study_class||"").trim().toUpperCase();
+  const metadataStudyClass=String(user.user_metadata?.current_class||"").trim().toUpperCase();
+  const studyClass=LOPS.includes(profileStudyClass)
+    ?profileStudyClass
+    :(LOPS.includes(metadataStudyClass)?metadataStudyClass:previousClassFor(classes[0]||""));
   const assignedClass=classes[0]||"";
   const email=user.email||"";
 
@@ -1357,32 +1359,76 @@ async function logout(message=""){
 async function openScoutAssignment(){
   if(!can("manageAccounts")){deny();return}
   $("modalTitle").textContent="Phân công Sao Đỏ theo lớp";
-  $("modalBody").innerHTML='<div class="notice">Chọn tài khoản Sao Đỏ và các lớp phụ trách chấm điểm. Quyền chấm được áp dụng trực tiếp theo phân công trên hệ thống.</div><p>Đang tải danh sách tài khoản…</p>';
+  $("modalBody").innerHTML='<div class="notice">Chọn tài khoản Sao Đỏ, lớp đang học và lớp được giao chấm. Hai thông tin được lưu riêng trên Supabase.</div><p>Đang tải danh sách tài khoản…</p>';
   $("modal").classList.remove("hidden");
   try{
-    const {data,error}=await sb.rpc("admin_list_scout_assignments");
-    if(error)throw error;
-    const rows=data||[];
-    if(!rows.length){$("modalBody").innerHTML+='<p class="empty">Chưa có tài khoản Sao Đỏ nào.</p>';return}
+    const [{data:rowsData,error:rowsError},{data:studyData,error:studyError}]=await Promise.all([
+      sb.rpc("admin_list_scout_assignments"),
+      sb.rpc("admin_get_scout_study_classes")
+    ]);
+    if(rowsError)throw rowsError;
+    if(studyError)throw new Error("Không tải được lớp đang học đã lưu. Hãy chạy SQL cập nhật SAO ĐỎ trước: "+studyError.message);
+    const rows=rowsData||[];
+    const studyByUser=new Map((studyData||[]).map(x=>[x.user_id,String(x.study_class||"").trim().toUpperCase()]));
+    rows.forEach(r=>{
+      const saved=studyByUser.get(r.user_id);
+      if(LOPS.includes(saved))r.study_class=saved;
+    });
+    if(!rows.length){$("modalBody").innerHTML='<p class="empty">Chưa có tài khoản Sao Đỏ nào.</p>';return}
     const options=rows.map(r=>'<option value="'+escapeHTML(r.user_id)+'">'+escapeHTML(r.display_name||r.email)+' · '+escapeHTML(r.email)+(r.active?'':' · Chưa kích hoạt')+'</option>').join('');
-    const table=rows.map(r=>{const assigned=(r.class_names||[]).find(x=>LOPS.includes(x))||'';const study=r.current_class||r.study_class||previousClassFor(assigned);return '<tr><td>'+escapeHTML(r.display_name||'Chưa đặt tên')+'</td><td>'+escapeHTML(r.email)+'</td><td>'+(r.active?'<span class="success-text">Đang hoạt động</span>':'<span class="danger-text">Chưa kích hoạt</span>')+'</td><td><b>'+escapeHTML(study||'Chưa chọn')+'</b> <span class="assignment-arrow">→</span> <b>'+escapeHTML(assigned||'—')+'</b></td></tr>'}).join('');
-    $("modalBody").innerHTML='<div class="notice success-notice"><b>Phân công:</b> Chọn lớp đang học để lưu thông tin và chọn lớp cần chấm riêng cho từng tài khoản.</div><div class="account-create-form"><form id="cloudAssignForm"><label>Tài khoản Sao Đỏ<select id="cloudAssignUser" class="form-control">'+options+'</select></label><label>Lớp đang học<select id="cloudAssignStudyClass" class="form-control">'+classOptions()+'</select></label><label>Lớp cần chấm<select id="cloudAssignTargetClass" class="form-control">'+classOptions()+'</select></label><div class="assignment-summary"><div class="stat"><span class="muted">Lớp đang học</span><b id="studyClassPreview">—</b></div><div class="stat"><span class="muted">Lớp cần chấm</span><b id="assignedClassPreview">—</b></div></div><button class="btn success" type="submit">Lưu phân công</button><p id="cloudAssignMsg" aria-live="polite"></p></form></div><h3>Danh sách phân công hiện tại</h3><div class="table-wrap"><table><thead><tr><th>Họ tên Sao Đỏ</th><th>Email</th><th>Trạng thái</th><th>Đang học → Cần chấm</th></tr></thead><tbody>'+table+'</tbody></table></div>';
+    const getAssigned=r=>(r.class_names||[]).map(x=>String(x||"").trim().toUpperCase()).find(x=>LOPS.includes(x))||"";
+    const getStudy=r=>{
+      const saved=String(r.study_class||r.current_class||"").trim().toUpperCase();
+      return LOPS.includes(saved)?saved:previousClassFor(getAssigned(r));
+    };
+    const table=rows.map(r=>{
+      const assigned=getAssigned(r),study=getStudy(r);
+      return '<tr><td>'+escapeHTML(r.display_name||'Chưa đặt tên')+'</td><td>'+escapeHTML(r.email)+'</td><td>'+(r.active?'<span class="success-text">Đang hoạt động</span>':'<span class="danger-text">Chưa kích hoạt</span>')+'</td><td><b>'+escapeHTML(study||'Chưa chọn')+'</b> <span class="assignment-arrow">→</span> <b>'+escapeHTML(assigned||'—')+'</b></td></tr>';
+    }).join('');
+    $("modalBody").innerHTML='<div class="notice success-notice"><b>Phân công:</b> Chọn lớp đang học và lớp cần chấm. Khi đổi tài khoản, hệ thống chỉ nạp lại dữ liệu; không ghi đè lựa chọn bạn vừa thay đổi.</div><div class="account-create-form"><form id="cloudAssignForm"><label>Tài khoản Sao Đỏ<select id="cloudAssignUser" class="form-control">'+options+'</select></label><label>Lớp đang học<select id="cloudAssignStudyClass" class="form-control" required>'+classOptions()+'</select></label><label>Lớp cần chấm<select id="cloudAssignTargetClass" class="form-control" required>'+classOptions()+'</select></label><div class="assignment-summary"><div class="stat"><span class="muted">Lớp đang học</span><b id="studyClassPreview">—</b></div><div class="stat"><span class="muted">Lớp cần chấm</span><b id="assignedClassPreview">—</b></div></div><button class="btn success" id="cloudAssignSave" type="submit">Lưu phân công</button><p id="cloudAssignMsg" aria-live="polite"></p></form></div><h3>Danh sách phân công hiện tại</h3><div class="table-wrap"><table><thead><tr><th>Họ tên Sao Đỏ</th><th>Email</th><th>Trạng thái</th><th>Đang học → Cần chấm</th></tr></thead><tbody>'+table+'</tbody></table></div>';
     const userSel=$("cloudAssignUser"),classSel=$("cloudAssignStudyClass"),targetSel=$("cloudAssignTargetClass");
-    const applyCurrent=()=>{const r=rows.find(x=>x.user_id===userSel.value),assigned=(r?.class_names||[]).find(x=>LOPS.includes(x))||'';classSel.value=r?.current_class||r?.study_class||previousClassFor(assigned);targetSel.value=assigned;$("studyClassPreview").textContent=classSel.value||'—';$("assignedClassPreview").textContent=targetSel.value||'—'};
-    userSel.addEventListener("change",applyCurrent);classSel.addEventListener("change",applyCurrent);targetSel.addEventListener("change",()=>$("assignedClassPreview").textContent=targetSel.value||'—');applyCurrent();
+    const applyCurrent=()=>{
+      const r=rows.find(x=>x.user_id===userSel.value);
+      classSel.value=r?getStudy(r):"";
+      targetSel.value=r?getAssigned(r):"";
+      $("studyClassPreview").textContent=classSel.value||"—";
+      $("assignedClassPreview").textContent=targetSel.value||"—";
+    };
+    userSel.addEventListener("change",applyCurrent);
+    // Chỉ cập nhật phần xem trước; tuyệt đối không gọi applyCurrent ở đây,
+    // vì applyCurrent sẽ nạp giá trị cũ và làm mất lớp người dùng vừa chọn.
+    classSel.addEventListener("change",()=>$("studyClassPreview").textContent=classSel.value||"—");
+    targetSel.addEventListener("change",()=>$("assignedClassPreview").textContent=targetSel.value||"—");
+    applyCurrent();
     $("cloudAssignForm").addEventListener("submit",saveCloudScoutAssignment);
   }catch(e){$("modalBody").innerHTML+='<p class="danger-text">Không tải được danh sách phân công: '+escapeHTML(e.message||String(e))+'</p>'}
 }
 async function saveCloudScoutAssignment(event){
-  event.preventDefault();if(!can("manageAccounts")){deny();return}
-  const userId=$("cloudAssignUser").value,studyClass=$("cloudAssignStudyClass").value,targetClass=$("cloudAssignTargetClass").value,msg=$("cloudAssignMsg");
-  if(!LOPS.includes(studyClass)||!LOPS.includes(targetClass)){if(msg){msg.className="danger-text";msg.textContent="Vui lòng chọn lớp đang học và lớp cần chấm."}return}
+  event.preventDefault();
+  if(!can("manageAccounts")){deny();return}
+  const userId=$("cloudAssignUser").value;
+  const studyClass=String($("cloudAssignStudyClass").value||"").trim().toUpperCase();
+  const targetClass=String($("cloudAssignTargetClass").value||"").trim().toUpperCase();
+  const msg=$("cloudAssignMsg"),saveButton=$("cloudAssignSave");
+  if(!userId||!LOPS.includes(studyClass)||!LOPS.includes(targetClass)){
+    if(msg){msg.className="danger-text";msg.textContent="Vui lòng chọn tài khoản, lớp đang học và lớp cần chấm."}
+    return;
+  }
   try{
-    const {error}=await sb.rpc("admin_set_scout_assignments",{p_user_id:userId,p_classes:[targetClass]});
+    if(saveButton){saveButton.disabled=true;saveButton.textContent="Đang lưu…"}
+    const {data,error}=await sb.rpc("admin_save_scout_assignment_v2",{
+      p_user_id:userId,
+      p_classes:[targetClass],
+      p_study_class:studyClass
+    });
     if(error)throw error;
-    if(msg){msg.className="success-text";msg.textContent="Đã lưu phân công thành công."}
+    if(data?.ok===false)throw new Error(data.message||"Supabase không xác nhận lưu phân công.");
+    toast("Đã lưu lớp đang học và lớp cần chấm trên Supabase.");
     await openScoutAssignment();
-  }catch(e){if(msg){msg.className="danger-text";msg.textContent=e.message||"Không thể lưu phân công."}}
+  }catch(e){
+    if(msg){msg.className="danger-text";msg.textContent="Không lưu được: "+(e.message||"Lỗi Supabase")}
+    if(saveButton){saveButton.disabled=false;saveButton.textContent="Lưu phân công"}
+  }
 }
 async function initializeAuth(){
   if(!sb){setLoginMode("login","Không tải được thư viện kết nối. Vui lòng kiểm tra kết nối mạng.");renderAll();return}
