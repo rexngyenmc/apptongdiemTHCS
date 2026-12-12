@@ -1368,10 +1368,14 @@ async function openScoutAssignment(){
     ]);
     if(rowsError)throw rowsError;
     if(studyError)throw new Error("Không tải được lớp đang học đã lưu. Hãy chạy SQL cập nhật SAO ĐỎ trước: "+studyError.message);
-    const rows=rowsData||[];
-    const studyByUser=new Map((studyData||[]).map(x=>[x.user_id,String(x.study_class||"").trim().toUpperCase()]));
+    // admin_list_scout_assignments cua ban SQL cu co the tra ca GVCN.
+    // admin_get_scout_study_classes chi tra user_id co role = saodo,
+    // dung danh sach nay lam nguon loc chuan cho hop chon Sao Do.
+    const studyRows=studyData||[];
+    const studyByUser=new Map(studyRows.map(x=>[String(x.user_id),String(x.study_class||"").trim().toUpperCase()]));
+    const rows=(rowsData||[]).filter(r=>studyByUser.has(String(r.user_id)));
     rows.forEach(r=>{
-      const saved=studyByUser.get(r.user_id);
+      const saved=studyByUser.get(String(r.user_id));
       if(LOPS.includes(saved))r.study_class=saved;
     });
     if(!rows.length){$("modalBody").innerHTML='<p class="empty">Chưa có tài khoản Sao Đỏ nào.</p>';return}
