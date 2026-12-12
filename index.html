@@ -575,20 +575,60 @@ function persist(candidate){
   catch(e){toast(e.message||"Dữ liệu không hợp lệ.","danger");return false}
 }
 
-function saveAndRender(candidate=DB){
-  if(!cloudReady||!currentUser){toast("Chưa kết nối cơ sở dữ liệu trực tuyến; chưa lưu được.","danger");return false}
+async function saveAndRender(candidate=DB){
+  if(!cloudReady||!currentUser){
+    toast("Chưa kết nối cơ sở dữ liệu trực tuyến; chưa lưu được.","danger");
+    return false;
+  }
   if(!persist(candidate))return false;
+
   const snapshot=deepClone(candidate);
-  DB=snapshot;renderAll();
-  cloudSaveChain=cloudSaveChain.then(async()=>{
-    const {data,error}=await sb.rpc("save_school_state",{p_state:snapshot,p_expected_revision:cloudRevision});
-    if(error)throw error;
-    cloudRevision=Number(data?.[0]?.new_revision??(cloudRevision+1));
-  }).catch(async e=>{
-    toast("Không lưu được lên máy chủ: "+(e?.message||"Lỗi không xác định"),"danger");
-    try{await fetchCloudState({seedIfMissing:false})}catch(readError){toast("Không tải lại được dữ liệu máy chủ: "+readError.message,"danger")}
+
+  // Xếp hàng các lần ghi để mỗi RPC nhận đúng revision mới nhất.
+  const operation=cloudSaveChain.then(async()=>{
+    try{
+      if(!cloudReady||!currentUser)throw new Error("Phiên đăng nhập đã hết hoặc mất kết nối Supabase.");
+
+      const {data,error}=await sb.rpc("save_school_state",{
+        p_state:snapshot,
+        p_expected_revision:cloudRevision
+      });
+      if(error)throw error;
+
+      const result=Array.isArray(data)?data[0]:data;
+      if(result&&typeof result==="object"&&(result.ok===false||result.success===false)){
+        throw new Error(result.message||"Máy chủ từ chối lưu dữ liệu.");
+      }
+
+      const returnedRevision=Number(
+        result?.new_revision??result?.revision??result?.newRevision
+      );
+      cloudRevision=Number.isFinite(returnedRevision)&&returnedRevision>0
+        ?returnedRevision
+        :cloudRevision+1;
+
+      // Chỉ cập nhật giao diện sau khi RPC đã trả về không có lỗi.
+      DB=snapshot;
+      renderAll();
+      return true;
+    }catch(e){
+      const detail=[e?.message,e?.details,e?.hint,e?.code]
+        .filter(Boolean).join(" | ");
+      toast("KHÔNG LƯU ĐƯỢC LÊN SUPABASE: "+(detail||"Lỗi không xác định"),"danger");
+
+      // Lấy lại trạng thái máy chủ để không giữ điểm chưa được lưu.
+      try{
+        await fetchCloudState({seedIfMissing:false});
+      }catch(readError){
+        toast("Không tải lại được dữ liệu máy chủ: "+(readError?.message||String(readError)),"danger");
+      }
+      return false;
+    }
   });
-  return true;
+
+  // Bảo đảm hàng đợi luôn tiếp tục được sau một lần ghi thất bại.
+  cloudSaveChain=operation.then(()=>undefined,()=>undefined);
+  return await operation;
 }
 
 function cloneForUpdate(){const next=deepClone(DB);next.revision=(Number(DB.revision)||0)+1;next.updatedAt=new Date().toISOString();return next}
@@ -820,28 +860,56 @@ function calc(){
   return result;
 }
 
-function saveSession(){
+async function saveSession(){
   if(!can("scoring")||!canScoreClass(selectedScoreClass)){deny();return}
   if(saveBusy)return;
+
   const result=calc();
   if(!result.valid){toast("Vui lòng kiểm tra lại số lần nhập trước khi lưu.","danger");return}
   if(!result.details.length){toast("Phiếu chưa có mục nào; không thể lưu phiếu trống.","danger");return}
   if(!canWrite()){toast("Dữ liệu đang tạm khóa ghi hoặc chưa kết nối máy chủ.","danger");return}
-  const className=selectedScoreClass,current=DB.classes[className].total,nextScore=current+result.total;
-  const confirmed=window.confirm("XÁC NHẬN LƯU PHIÊN CHẤM\n\nLớp: "+className+"\nĐiểm phiên: "+(result.total>=0?"+":"")+result.total+"\nĐiểm hiện tại: "+current+" → "+nextScore+"\n\nThao tác này lưu phiên chấm và không chốt tuần.");
+
+  const className=selectedScoreClass;
+  const current=DB.classes[className].total;
+  const nextScore=current+result.total;
+  const confirmed=window.confirm(
+    "XÁC NHẬN LƯU PHIÊN CHẤM\n\n"+
+    "Lớp: "+className+"\n"+
+    "Điểm phiên: "+(result.total>=0?"+":"")+result.total+"\n"+
+    "Điểm hiện tại: "+current+" → "+nextScore+
+    "\n\nThao tác này lưu phiên chấm và không chốt tuần."
+  );
   if(!confirmed)return;
+
   saveBusy=true;
+  calc();
   const candidate=cloneForUpdate();
-  const session={id:newId("session"),periodId:candidate.activeWeek.id,className,savedAt:new Date().toISOString(),delta:result.total,before:current,after:nextScore,details:result.details.map(x=>({...x})),savedBy:auditIdentity()};
+  const session={
+    id:newId("session"),
+    periodId:candidate.activeWeek.id,
+    className,
+    savedAt:new Date().toISOString(),
+    delta:result.total,
+    before:current,
+    after:nextScore,
+    details:result.details.map(x=>({...x})),
+    savedBy:auditIdentity()
+  };
   candidate.classes[className].total=nextScore;
   candidate.sessions.push(session);
-  saveBusy=false;
-  const ok=saveAndRender(candidate);
-  if(!ok){if($("score").classList.contains("active"))renderScore();return}
-  toast("Đã lưu phiên chấm lớp "+className+": "+current+" → "+nextScore+" điểm.");
+
+  try{
+    const saved=await saveAndRender(candidate);
+    if(saved){
+      toast("ĐÃ LƯU THÀNH CÔNG lớp "+className+": "+current+" → "+nextScore+" điểm.");
+    }
+  }finally{
+    saveBusy=false;
+    if($("score").classList.contains("active"))calc();
+  }
 }
 
-function closeWeek(){
+async function closeWeek(){
   if(!can("closeWeek")){deny();return false}
   if(saveBusy)return false;
   if(!canWrite()){toast("Không thể chốt tuần khi dữ liệu chưa sẵn sàng.","danger");return false}
@@ -889,7 +957,12 @@ function closeWeek(){
   while(candidate.weeks.length>35)candidate.weeks.shift();
   LOPS.forEach(l=>candidate.classes[l].total=0);
   candidate.activeWeek={id:newId("week_live"),number:weekNo+1,startedAt:new Date().toISOString()};
-  const ok=saveAndRender(candidate);saveBusy=false;
+  let ok=false;
+  try{
+    ok=await saveAndRender(candidate);
+  }finally{
+    saveBusy=false;
+  }
   if(!ok)return false;
   let message="Đã chốt tuần "+weekNo+" cho toàn Liên đội; điểm 12 lớp đã trở về 0.";
   if(createdMonth)message+=" Đã tạo "+createdMonth.label+".";
@@ -963,8 +1036,9 @@ function weekArchiveSessions(week,className=null){
 }
 function openWeeklyArchive(){if(!can("viewErrors")){deny();return}weeklyArchiveState={level:"weeks",weekId:null,className:null,ruleIndex:null,sessionId:null};$("modalTitle").textContent="Lịch sử tuần đã chốt";$("modal").classList.remove("hidden");renderWeeklyArchive()}
 function archiveBack(level){weeklyArchiveState.level=level;weeklyArchiveState.ruleIndex=null;weeklyArchiveState.sessionId=null;renderWeeklyArchive()}
-function deleteClosedWeek(id){
+async function deleteClosedWeek(id){
   if(!can("closeWeek")){deny();return false}
+  if(saveBusy){toast("Đang có thao tác lưu khác. Vui lòng thử lại sau.","danger");return false}
   if(!canWrite()){toast("Không thể xóa tuần khi dữ liệu chưa sẵn sàng.","danger");return false}
   const week=DB.weeks.find(w=>w.id===id);if(!week){toast("Không tìm thấy tuần cần xóa.","danger");return false}
   const linkedSessionIds=new Set(week.sessionIds);
@@ -978,7 +1052,14 @@ function deleteClosedWeek(id){
   candidate.sessions=candidate.sessions.filter(s=>!linkedSessionIds.has(s.id));
   candidate.months=candidate.months.filter(m=>!affectedMonthIds.has(m.id));
   candidate.years=candidate.years.filter(y=>!affectedYears.some(deleted=>deleted.id===y.id));
-  if(!saveAndRender(candidate))return false;
+  saveBusy=true;
+  let saved=false;
+  try{
+    saved=await saveAndRender(candidate);
+  }finally{
+    saveBusy=false;
+  }
+  if(!saved)return false;
   weeklyArchiveState={level:"weeks",weekId:null,className:null,ruleIndex:null,sessionId:null};
   renderWeeklyArchive();
   toast("Đã xóa "+week.label+" cùng "+linkedSessionIds.size+" phiên chấm.");
@@ -1133,19 +1214,26 @@ function parseRestoreObject(value){
 }
 function restoreJSON(event){
   if(!can("restore")){deny();event.target.value="";return}
+  if(saveBusy){toast("Đang có thao tác lưu khác. Vui lòng thử lại sau.","danger");event.target.value="";return}
   const file=event.target.files?.[0];if(!file)return;
   if(file.size>10*1024*1024){toast("Tệp vượt quá giới hạn 10 MB.","danger");event.target.value="";return}
   const reader=new FileReader();
   reader.onerror=()=>{toast("Không đọc được tệp JSON.","danger");event.target.value=""};
-  reader.onload=()=>{
+  reader.onload=async()=>{
+    let locked=false;
     try{
       const restored=parseRestoreObject(JSON.parse(String(reader.result||"")));
       if(!window.confirm("Tệp JSON hợp lệ. Khôi phục sẽ ghi đè dữ liệu thi đua hiện tại. Tiếp tục?"))return;
+      if(saveBusy){toast("Đang có thao tác lưu khác. Vui lòng thử khôi phục lại sau.","danger");return}
+      saveBusy=true;locked=true;
       restored.revision=(Number(DB.revision)||0)+1;restored.updatedAt=new Date().toISOString();
       loadIssue=null;
-      if(saveAndRender(restored)){toast("Đã khôi phục dữ liệu thành công.");showSection("week")}
+      if(await saveAndRender(restored)){toast("Đã khôi phục dữ liệu thành công.");showSection("week")}
     }catch(e){window.alert("Không thể khôi phục: "+(e.message||"Tệp JSON không hợp lệ."))}
-    finally{event.target.value=""}
+    finally{
+      if(locked)saveBusy=false;
+      event.target.value="";
+    }
   };
   reader.readAsText(file);
 }
@@ -1167,15 +1255,22 @@ function runIntegrityCheck(){
     window.alert("Dữ liệu có vấn đề: "+e.message);
   }
 }
-function resetAll(){
+async function resetAll(){
   if(!can("reset")){deny();return}
   if(!cloudReady){toast("Chưa kết nối máy chủ; không thể đặt lại dữ liệu.","danger");return}
   if(!window.confirm("CẢNH BÁO: Xóa toàn bộ điểm, phiên chấm và lịch sử tuần/tháng/năm hiện tại? Hãy đảm bảo đã tải bản sao lưu."))return;
   if(!window.confirm("Xác nhận lần cuối: thao tác này không thể hoàn tác nếu không có tệp sao lưu. Tiếp tục?"))return;
   const fresh=defaultDB();fresh.revision=(Number(DB.revision)||0)+1;
-  if(saveAndRender(fresh)){
-    try{LEGACY_KEYS.forEach(k=>localStorage.removeItem(k))}catch(_){}
-    toast("Đã đặt lại toàn bộ dữ liệu thi đua.");showSection("week");
+  if(saveBusy){toast("Đang có thao tác lưu khác. Vui lòng thử lại sau.","danger");return}
+  saveBusy=true;
+  try{
+    if(await saveAndRender(fresh)){
+      try{LEGACY_KEYS.forEach(k=>localStorage.removeItem(k))}catch(_){}
+      toast("Đã đặt lại toàn bộ dữ liệu thi đua.");
+      showSection("week");
+    }
+  }finally{
+    saveBusy=false;
   }
 }
 
