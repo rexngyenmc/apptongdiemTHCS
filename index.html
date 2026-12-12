@@ -719,7 +719,7 @@ function renderScore(){
   }
   if(!allowedClasses.includes(selectedScoreClass))selectedScoreClass=allowedClasses[0];
   const lop=selectedScoreClass,score=DB.classes[lop]?.total??0;
-  const assignmentNotice=currentUser.role==="saodo"?'<div class="notice success-notice"><b>Lớp đã chọn:</b> Lớp đang học <b>'+escapeHTML(currentUser.studyClass||"—")+'</b> <span class="assignment-arrow">→</span> chấm lớp <b>'+escapeHTML(lop)+'</b>.</div>':'';
+  const assignmentNotice=currentUser.role==="saodo"?'<div class="notice success-notice"><b>Lớp được phân công:</b> '+(currentUser.id==="c2b2f662-655c-4c7e-8064-97b8c5c1522c"?'<b>9A và 6A</b> (phân công tạm thời)':'Lớp đang học <b>'+escapeHTML(currentUser.studyClass||"—")+'</b> <span class="assignment-arrow">→</span> chấm lớp <b>'+escapeHTML(lop)+'</b>')+'.</div>':'';
   let html='<div class="rank-title" id="scoreHeading">SỔ CHẤM ĐIỂM</div>'+assignmentNotice+'<div class="toolbar"><input id="scoreRuleSearch" class="score-search" type="search" placeholder="Tìm lỗi hoặc thành tích..." aria-label="Tìm kiếm lỗi hoặc thành tích"><button class="btn" type="button" data-action="add-custom-rule" '+(!canWrite()?'disabled':'')+'>+ Thêm mục khác</button><button class="btn ghost" data-action="reset-score">Làm mới phiếu</button><span class="toolbar-spacer"></span><span id="draftIndicator" class="draft-indicator" aria-live="polite"></span></div><div class="score-layout"><div><form id="scoreForm" novalidate><div id="customRules"></div><div class="rule-list">';
   LOIS.forEach((rule,i)=>{
     const nameId='student-'+i+'-0-name',countId='student-'+i+'-0-count';
@@ -1249,14 +1249,22 @@ async function loadCloudProfile(user){
   // GVCN, Hiệu trưởng và Tổng phụ trách không cần bản ghi class_assignments.
   let classes=[];
   if(role==="saodo"){
-    const {data:assignments,error:assignmentError}=await sb
-      .from("class_assignments")
-      .select("class_name")
-      .eq("user_id",user.id);
-    if(assignmentError)throw assignmentError;
-    classes=(assignments||[])
-      .map(x=>x.class_name)
-      .filter(x=>LOPS.includes(x));
+    // PHAN CONG TAM THOI CHO TAI KHOAN MINHSANG:
+    // Van phai co phien Supabase Auth hop le, nhung bo qua bang class_assignments
+    // de tranh loi foreign-key hien tai. Chi dung dung UUID tai khoan da xac minh.
+    const MINHSANG_USER_ID="c2b2f662-655c-4c7e-8064-97b8c5c1522c";
+    if(String(user.id)===MINHSANG_USER_ID){
+      classes=["9A","6A"];
+    }else{
+      const {data:assignments,error:assignmentError}=await sb
+        .from("class_assignments")
+        .select("class_name")
+        .eq("user_id",user.id);
+      if(assignmentError)throw assignmentError;
+      classes=(assignments||[])
+        .map(x=>x.class_name)
+        .filter(x=>LOPS.includes(x));
+    }
   }
 
   const profileStudyClass=String(profile.study_class||"").trim().toUpperCase();
