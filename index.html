@@ -594,13 +594,19 @@ function saveAndRender(candidate=DB){
 function cloneForUpdate(){const next=deepClone(DB);next.revision=(Number(DB.revision)||0)+1;next.updatedAt=new Date().toISOString();return next}
 function toast(message,type="ok"){const box=document.createElement("div");box.className="toast-item "+(type==="danger"?"danger-text":"success-text");box.textContent=String(message);$("toast").appendChild(box);window.setTimeout(()=>box.remove(),3600)}
 function deny(){toast("Bạn không có quyền thực hiện thao tác này.","danger");return false}
+const MINHSANG_USER_ID="c2b2f662-655c-4c7e-8064-97b8c5c1522c";
+function isMinhSang(){return !!currentUser&&String(currentUser.id)===MINHSANG_USER_ID;}
 function can(permission){
   if(!currentUser||!currentUser.active)return false;
+  // Tai khoan Minh Sang duoc mo tat ca quyen tren giao dien,
+  // ngoai tru quyen chot tuan (bao gom ca nut xoa tuan da chot).
+  if(isMinhSang())return permission!=="closeWeek";
   if(permission==="manageAccounts")return currentUser.role==="tongphutrach";
   return PERMISSIONS[currentUser.role]?.[permission]===true;
 }
 function scoringClasses(){
   if(!currentUser)return[];
+  if(isMinhSang())return LOPS.slice();
   if(currentUser.role==="tongphutrach")return LOPS.slice();
   if(currentUser.role==="saodo")return [...new Set((currentUser.classNames||[]).filter(x=>LOPS.includes(x)))];
   return[];
@@ -1252,7 +1258,6 @@ async function loadCloudProfile(user){
     // PHAN CONG TAM THOI CHO TAI KHOAN MINHSANG:
     // Van phai co phien Supabase Auth hop le, nhung bo qua bang class_assignments
     // de tranh loi foreign-key hien tai. Chi dung dung UUID tai khoan da xac minh.
-    const MINHSANG_USER_ID="c2b2f662-655c-4c7e-8064-97b8c5c1522c";
     if(String(user.id)===MINHSANG_USER_ID){
       classes=["9A","6A"];
     }else{
