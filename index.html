@@ -638,9 +638,9 @@ const MINHSANG_USER_ID="c2b2f662-655c-4c7e-8064-97b8c5c1522c";
 function isMinhSang(){return !!currentUser&&String(currentUser.id)===MINHSANG_USER_ID;}
 function can(permission){
   if(!currentUser||!currentUser.active)return false;
-  // Tai khoan Minh Sang duoc mo tat ca quyen tren giao dien,
-  // ngoai tru quyen chot tuan (bao gom ca nut xoa tuan da chot).
-  if(isMinhSang())return permission!=="closeWeek";
+  // Minh Sang duoc cap quyen tuong duong Tong phu trach.
+  // Quyen thuc te tren may chu van duoc kiem tra boi RPC/RLS Supabase.
+  if(isMinhSang())return true;
   if(permission==="manageAccounts")return currentUser.role==="tongphutrach";
   return PERMISSIONS[currentUser.role]?.[permission]===true;
 }
